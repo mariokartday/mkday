@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accueil - Tournoi Mario Kart</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ✅ Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Bananes décoratives -->
+    <img src="banane.jpg" class="coin top-left" alt="Banane décorative" />
+    <img src="banane.jpg" class="coin top-right" alt="Banane décorative" />
+
+    <!-- Header dynamique -->
+    <div id="header"></div>
+
+    <!-- Contenu principal avec Bootstrap Grid -->
+    <div class="container-fluid py-4">
+        <div class="row g-4">
+
+            <!-- ✅ Sidebar : en bas sur mobile, à gauche sur desktop -->
+            <aside class="col-12 col-lg-3 order-2 order-lg-1">
+
+                <!-- Classement dernière édition -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0" id="classement-sidebar-titre">🏆 Classement 2025</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classement-sidebar-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Hall of Fame -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">🏆 Hall of Fame</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Titres</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hall-of-fame-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ✅ Contenu principal : en haut sur mobile, à droite sur desktop -->
+            <section class="col-12 col-lg-9 order-1 order-lg-2">
+
+                <h2 class="mb-4">
+                    📅 Plannings
+                </h2>
+
+                <!-- Menu déroulant de navigation -->
+                <div class="materiel-nav-container">
+                    <label for="materiel-select" class="materiel-nav-label">
+                        <i class="bi bi-list-ul"></i> Accéder au planning :
+                    </label>
+                    <select id="materiel-select" class="form-select materiel-select">
+                        <option value="">-- Sélectionner du planning--</option>
+                        <option value="#planning-4consoles-7joueurs-12journees">Planning 7 joueurs, 12
+                            journées, 4 consoles (2 inutilisées par journée)</option>
+                        <option value="#planning-4consoles-8joueurs-12journees">Planning 8 joueurs, 12
+                            journées, 4 consoles (2 inutilisées par journée)</option>
+                        <option value="#planning-4consoles-9joueurs-9journees">Planning 9 joueurs, 9
+                            journées, 4 consoles (1 inutilisée par journée)</option>
+                        <option value="#planning-4consoles-9joueurs-12journees">Planning 9 joueurs, 12
+                            journées, 4 consoles (1 inutilisée par journée)</option>
+                        <option value="#planning-4consoles-10joueurs-10journees">Planning 10 joueurs, 10
+                            journées, 4 consoles (1 inutilisée par journée)</option>
+                        <option value="#planning-4consoles-11joueurs-11journees">Planning 11 joueurs, 11
+                            journées, 4 consoles (1 inutilisée par journée)</option>
+                        <option value="#planning-4consoles-12joueurs-12journees">Planning 12 joueurs, 12
+                            journées, 4 consoles (1 inutilisée par journée)</option>
+                        <option value="#planning-4consoles-13joueurs-12journees">Planning 13 joueurs, 12
+                            journées, 4 consoles</option>
+                    </select>
+                </div>
+
+
+
+                <!-- Planning 1 -->
+                <article id="planning-4consoles-7joueurs-12journees" class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning 7 joueurs, 12 journées, 4 consoles (2 inutilisées par journée)
+                        </h3>
+
+                        <div class="image-container-download">
+                            <img src="planning/Planning_7joueurs_12journées.png" alt="Planning 7 joueurs 12 journées">
+                            <a href="planning/Planning_7joueurs_12journées.png"
+                                download="Planning_7joueurs_12journées.png" class="download-button">
+                                <i class="bi bi-download"></i> Télécharger l'image
+                            </a>
+                        </div>
+
+                        <div class="card-text">
+                            <h4> ✅ Garanties</h4>
+                            <ul class="mb-0">
+                                <li>Chaque joueur joue au exactement <b>3</b> fois sur chaque console</li>
+                                <li>Chaque joueur affronte chaque autre joueur au minimum <b>4</b> fois et au maximum
+                                    <b>6</b> fois
+                                </li>
+                                <li>Aucun joueur n'affronte un même joueur sur une console donnée plus de <b>2</b> fois
+                                </li>
+                                <li>Aucun joueur n'est plus de <b>2</b> fois à 3 sur une même console.</li>
+                                <li>Nombre total de fois qu'un joueur joue deux fois (jamais plus !) de suite sur une
+                                    console : <b>8</b> </li>
+                                <li>Tous les joueurs joueront entre <b>5</b> et <b>7</b> fois dans une poule à 3</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Planning 1 -->
+                <article id="planning-4consoles-8joueurs-12journees" class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning 8 joueurs, 12 journées, 4 consoles (2 inutilisées par journée)
+                        </h3>
+
+                        <div class="image-container-download">
+                            <img src="planning/Planning_8joueurs_12journées.png" alt="Planning 8 joueurs 12 journées">
+                            <a href="planning/Planning_8joueurs_12journées.png"
+                                download="Planning_8joueurs_12journées.png" class="download-button">
+                                <i class="bi bi-download"></i> Télécharger l'image
+                            </a>
+                        </div>
+
+                        <div class="card-text">
+                            <h4> ✅ Garanties</h4>
+                            <ul class="mb-0">
+                                <li>Chaque joueur joue au exactement <b>3</b> fois sur chaque console</li>
+                                <li>Chaque joueur affronte chaque autre joueur au minimum <b>4</b> fois et au maximum
+                                    <b>6</b> fois
+                                </li>
+                                <li>Aucun joueur n'affronte un même joueur sur une console donnée plus de <b>2</b> fois
+                                </li>
+                                <li>Nombre total de fois qu'un joueur joue deux fois (jamais plus !) de suite sur une
+                                    console : <b>8</b> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Planning 1 -->
+                <article id="planning-4consoles-9joueurs-9journees" class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning 9 joueurs, 9 journées, 4 consoles (1 inutilisée par journée)
+                        </h3>
+
+                        <div class="image-container-download">
+                            <img src="planning/Planning_9joueurs_9journées.png" alt="Planning 9 joueurs 9 journées">
+                            <a href="planning/Planning_9joueurs_9journées.png"
+                                download="Planning_9joueurs_9journées.png" class="download-button">
+                                <i class="bi bi-download"></i> Télécharger l'image
+                            </a>
+                        </div>
+
+                        <div class="card-text">
+                            <h4> ✅ Garanties</h4>
+                            <ul class="mb-0">
+                                <li>Chaque joueur joue au minimum <b>2</b> fois et au maximum <b>3</b> fois sur chaque
+                                    console</li>
+                                <li>Chaque joueur affronte chaque autre joueur au minimum <b>2</b> fois et au maximum
+                                    <b>3</b> fois
+                                </li>
+                                <li>Aucun joueur n'affronte un même joueur sur une console donnée plus d'<b>une</b> fois
+                                </li>
+                                <li>Nombre total de fois au qu'un joueur joue deux fois (jamais plus !) de suite sur une
+                                    console : <b>4</b> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Planning 1 -->
+                <article id="planning-4consoles-9joueurs-12journees" class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning 9 joueurs, 12 journées, 4 consoles (1 inutilisée par journée)
+                        </h3>
+
+                        <div class="image-container-download">
+                            <img src="planning/Planning_9joueurs_12journées.png" alt="Planning 9 joueurs 12 journées">
+                            <a href="planning/Planning_9joueurs_12journées.png"
+                                download="Planning_9joueurs_12journées.png" class="download-button">
+                                <i class="bi bi-download"></i> Télécharger l'image
+                            </a>
+                        </div>
+
+                        <div class="card-text">
+                            <h4> ✅ Garanties</h4>
+                            <ul class="mb-0">
+                                <li>Chaque joueur joue exactement <b>3</b> fois sur chaque console</li>
+                                <li>Chaque joueur affronte chaque autre joueur au minimum <b>2</b> fois et au maximum
+                                    <b>4</b> fois
+                                </li>
+                                <li>Aucun joueur n'affronte un même joueur sur une console donnée plus de <b>2</b> fois
+                                </li>
+                                <li>Nombre total de fois qu'un joueur joue deux fois (jamais plus !) de suite sur une
+                                    console : <b>0</b> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Planning 1 -->
+                <article id="planning-4consoles-10joueurs-10journees" class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning 10 joueurs, 10 journées, 4 consoles (1 inutilisée par journée)
+                        </h3>
+
+                        <div class="image-container-download">
+                            <img src="planning/Planning_10joueurs_10journées.png" alt="Planning 10 joueurs 10 journées">
+                            <a href="planning/Planning_10joueurs_10journées.png"
+                                download="Planning_10joueurs_10journées.png" class="download-button">
+                                <i class="bi bi-download"></i> Télécharger l'image
+                            </a>
+                        </div>
+
+                        <div class="card-text">
+                            <h4> ✅ Garanties</h4>
+                            <ul class="mb-0">
+                                <li>Chaque joueur joue au minimum 2 fois et au maximum 3 fois sur chaque console</li>
+                                <li>Chaque joueur affronte chaque autre joueur au minimum 1 fois et au maximum 4 fois
+                                </li>
+                                <li>Aucun joueur n'affronte une même joueur sur une console donnée plus de 2 fois</li>
+                                <li>Tous les joueurs joueront le même nombre de fois dans une poule à 4 (? fois)</li>
+                                <li>Aucun joueur n'est plus de 2 fois à 4 sur une même console.</li>
+                                <li>Les joueurs sont exactement <b>4</b> fois dans une poule à 4. </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Planning 1 -->
+                <article id="planning-4consoles-11joueurs-11journees" class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning 11 joueurs, 11 journées, 4 consoles (1 inutilisée par journée)
+                        </h3>
+
+                        <div class="image-container-download">
+                            <img src="planning/Planning_11joueurs_11journées.png" alt="Planning 11 joueurs 11 journées">
+                            <a href="planning/Planning_11joueurs_11journées.png"
+                                download="Planning_11joueurs_11journées.png" class="download-button">
+                                <i class="bi bi-download"></i> Télécharger l'image
+                            </a>
+                        </div>
+
+                        <div class="card-text">
+                            <h4> ✅ Garanties</h4>
+                            <ul class="mb-0">
+                                <li>Chaque joueur joue au minimum <b>2</b> fois et au maximum 3 fois sur chaque console
+                                </li>
+                                <li>Chaque joueur affronte chaque autre joueur au minimum 1 fois et au maximum 5 fois
+                                </li>
+                                <li>Aucun joueur n'affronte une même joueur sur une console donnée plus de 2 fois</li>
+                                <li>Tous les joueurs joueront le même nombre de fois dans une poule à 3 (3 fois)</li>
+                                <li>Aucun joueur n'est plus de 2 fois à 4 sur une même console.</li>
+                                <li>Nombre total de fois qu'un joueur joue deux fois (jamais plus !) de suite sur une
+                                    console : <b>4</b> </li>
+                                <li>Les joueurs sont exactement <b>3</b> fois dans une poule à 3. </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Planning 2 -->
+                <article id="planning-4consoles-12joueurs-12journees" class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning 12 joueurs, 12 journées, 4 consoles (1 inutilisée par journée)
+                        </h3>
+
+                        <div class="image-container-download">
+                            <img src="planning/Planning_12joueurs_12journées.png" alt="Planning 12 joueurs 12 journées">
+                            <a href="planning/Planning_12joueurs_12journées.png"
+                                download=" Planning_12joueurs_12journées.png" class="download-button">
+                                <i class="bi bi-download"></i> Télécharger l'image
+                            </a>
+                        </div>
+                        <div class="card-text">
+                            <h4> ✅ Garanties</h4>
+                            <ul class="mb-0">
+                                <li>Chaque joueur joue exactement <b>3</b> fois sur chaque console</li>
+                                <li>Chaque joueur affronte chaque autre joueur au minimum <b>2</b> fois et au maximum
+                                    <b>5</b> fois
+                                </li>
+                                <li>Aucun joueur n'affronte une même joueur sur une console donnée plus de <b>2</b> fois
+                                </li>
+                                <li>Nombre total de fois qu'un joueur joue deux fois (jamais plus !) de suite sur une
+                                    console : <b>2</b> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Planning 2 -->
+                <article id="planning-4consoles-13joueurs-12journees" class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning 13 joueurs, 12 journées, 4 consoles
+                        </h3>
+
+                        <div class="image-container-download">
+                            <img src="planning/Planning_13joueurs_12journées.png" alt="Planning 13 joueurs 12 journées">
+                            <a href="planning/Planning_13joueurs_12journées.png"
+                                download=" Planning_13joueurs_12journées.png" class="download-button">
+                                <i class="bi bi-download"></i> Télécharger l'image
+                            </a>
+                        </div>
+                        <div class="card-text">
+                            <h4> ✅ Garanties</h4>
+                            <ul class="mb-0">
+                                <li>Chaque joueur joue exactement <b>3</b> fois sur chaque console</li>
+                                <li>Chaque joueur affronte chaque autre joueur au minimum <b>1</b> fois et au maximum
+                                    <b>4</b> fois
+                                </li>
+                                <li>Aucun joueur n'affronte une même joueur sur une console donnée plus de <b>2</b> fois
+                                </li>
+                                <li>Aucun joueur n'est plus de <b>2</b> fois à 4 sur une même console.</li>
+                                <li>Nombre total de fois qu'un joueur joue deux fois (jamais plus !) de suite sur une
+                                    console : <b>1</b> </li>
+                                <li>Les joueurs sont entre <b>3</b> et <b>5</b> fois dans une poule à 4. </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script personnalisé -->
+    <script src="script.js" defer></script>
+
+
+    <!-- ✅ Chargement des tableaux des éditions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Charger tous les tableaux en séquence
+            await chargerTableauEdition(2025, 'tableau-2025');
+
+            // ✅ Initialiser la lightbox APRÈS le chargement
+            initLightbox();
+
+            // ✅ Scroller vers l'ancre APRÈS que tous les tableaux sont chargés
+            scrollToAnchor();
+        });
+
+    </script>
+
+    <!-- Chargement du header -->
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header').innerHTML = data;
+            });
+    </script>
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button id="btnTop" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #DAA520;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    display: none;
+" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+        ↑
+    </button>
+
+    <script>
+        window.onscroll = function () {
+            const btn = document.getElementById('btnTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+    </script>
+    <script src="sidebar.js" defer></script>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+        <span id="lightbox-close">&times;</span>
+        <span id="lightbox-prev">&#8249;</span>
+        <img id="lightbox-img" src="" alt="Photo agrandie" />
+        <span id="lightbox-next">&#8250;</span>
+        <div id="lightbox-caption"></div>
+    </div>
+
+</body>
+
+</html>

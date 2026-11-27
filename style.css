@@ -1,28 +1,29 @@
-/* Style général */
+/* ========================================
+   STYLE GÉNÉRAL
+   ======================================== */
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #FFD700;
     max-width: 100%;
     overflow-x: hidden;
-    /* Doré */
 }
 
-/* Bandeau de navigation */
+/* ========================================
+   HEADER PERSONNALISÉ
+   ======================================== */
 header {
     background-color: #DAA520;
-    /* Doré foncé */
     padding: 10px 0;
     text-align: center;
     max-width: 100%;
-    overflow-x: hidden;
+    /*overflow-x: hidden;*/
 }
 
 header h1 {
     margin: 0;
     font-size: 2em;
 }
-
 
 .navbar {
     list-style: none;
@@ -31,6 +32,7 @@ header h1 {
     padding: 0;
     margin: 10px 0 0 0;
     flex-wrap: wrap;
+    overflow: visible; /* ✅ Ajoutez cette ligne */
 }
 
 .navbar li {
@@ -49,57 +51,169 @@ header h1 {
 }
 
 @media (max-width: 950px) {
-  .navbar a {
-    font-size: 0.9em; /* réduit la taille de la police sur mobile */
-  }
-  .navbar li {
-    margin: 0 10px; /* ajuste l'espacement si nécessaire */
-  }
+    .navbar a {
+        font-size: 0.9em;
+    }
+
+    .navbar li {
+        margin: 0 10px;
+    }
 }
 
-/* Contenu principal avec colonne à gauche */
-.main-content {
-    display: flex;
-    padding: 25px;
+/* ========================================
+   HEADER - TITRE PRINCIPAL
+   ======================================== */
+.site-title {
+    font-size: 3.5rem !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+    margin: 20px 0 !important;
+    font-family: 'Arial Black', 'Impact', sans-serif !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
 }
 
-
-/* Colonne de classement */
-.classement {
-    width: 18%;
-    background-color: rgba(255, 255, 255, 0.8);
-    padding: 15px;
-    border-radius: 8px;
-    margin-right: 20px;
-}
-/* Cacher la colonne de classement sur petits écrans */
-@media (max-width: 950px) {
-  .classement {
-    display: none;
-  }
+.title-mario {
+    color: #E60012 !important;
+    text-shadow:
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        4px 4px 8px rgba(0, 0, 0, 0.5) !important;
 }
 
-.classement h2 {
-    margin-top: 0;
+.title-kart {
+    color: #FFD700 !important;
+    text-shadow:
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        4px 4px 8px rgba(0, 0, 0, 0.5) !important;
 }
 
-.classement ul {
+.title-tournoi {
+    display: block !important;
+    font-size: 1.8rem !important;
+    color: #0066FF !important;
+    margin-top: 5px !important;
+    text-shadow:
+        2px 2px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        3px 3px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ========================================
+   HEADER - TITRE CLIQUABLE
+   ======================================== */
+a.title-link {
+    text-decoration: none !important;
+    color: inherit !important;
+    cursor: pointer !important;
+    display: block !important;
+    outline: none !important; /* ✅ Supprime la bordure verte au clic */
+}
+
+a.title-link:hover,
+a.title-link:visited,
+a.title-link:focus,
+a.title-link:active {
+    text-decoration: none !important;
+    color: inherit !important;
+    outline: none !important; /* ✅ Supprime la bordure verte au clic */
+}
+
+/* ========================================
+   DROPDOWN MENU (MKBet)
+   ======================================== */
+
+.navbar li.dropdown {
+    position: relative; /* ✅ Indispensable */
+    display: inline-block !important;
+    overflow: visible; /* ✅ Ajoutez cette ligne */
+}
+
+.dropdown-menu {
     list-style: none;
     padding: 0;
+    margin: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #B8860B;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    min-width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 9999; /* ✅ Valeur très haute */
+    white-space: nowrap;
 }
 
-.classement li {
-    margin-bottom: 10px;
+.navbar li.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
-/* Section Actualité */
-.actualite {
-    flex: 1;
-    background-color: rgba(255, 255, 255, 0.8);
-    padding: 15px;
-    border-radius: 8px;
+
+.dropdown-item {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 1em;
 }
 
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: #8B6914;
+    text-decoration: none;
+}
+
+/* Responsive - Menu déroulant sur mobile */
+@media (max-width: 768px) {
+    .dropdown-menu {
+        position: static;
+        opacity: 0;
+        visibility: hidden;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: none;
+        background-color: #9d8a1a;
+        border-radius: 0;
+    }
+
+    .navbar li.dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        max-height: 300px;
+    }
+
+    .dropdown-item {
+        padding: 10px 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+}
+
+
+
+/* ========================================
+   ARTICLES (boutons "Lire plus")
+   ======================================== */
 article {
     border: 1px solid #ccc;
     padding: 10px;
@@ -108,98 +222,118 @@ article {
 }
 
 .article-collapsed {
-  max-height: calc(10 * 1.5em); /* 10 lignes si line-height est 1.5em */
-  overflow: hidden;
-  transition: max-height 0.3s ease;
+    max-height: calc(10 * 1.5em);
+    overflow: hidden;
+    transition: max-height 0.3s ease;
 }
 
 .button-container {
-  text-align: center; /* centre le bouton horizontalement */
-  margin-top: 10px; /* un peu d’espace au-dessus */
+    text-align: center;
+    margin-top: 10px;
 }
 
-/* Style général du bouton */
 .toggleButton {
-  background-color: #e9b50b; /* Vert moderne */
-  color: white;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 25px; /* Arrondi pour un look moderne */
-  font-size: 1em;
-  cursor: pointer;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    background-color: #e9b50b !important;
+    color: white !important;
+    padding: 12px 24px !important;
+    border: none !important;
+    border-radius: 25px !important;
+    font-size: 1em !important;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
 }
 
-/* Effet au survol */
 .toggleButton:hover {
-  background-color:#4CAF50; /* Couleur légèrement plus foncée */
-  transform: scale(1.05); /* Légère croissance */
-  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    background-color: #4CAF50 !important;
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Optionnel : bouton actif ou cliqué */
 .toggleButton:active {
-  transform: scale(0.98);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transform: scale(0.98);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-
-
-h2 {
-    margin-top: 0;
-}
-
-/* Images */
+/* ========================================
+   IMAGES
+   ======================================== */
 .image-container {
-    max-width: 2500px;
-    margin: 10px 0;
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
 }
 
 .image-container img {
     width: 100%;
     height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .image-container-3 {
-    max-width: 2500px;
-    display: flex;
-    justify-content: center; /* centre le contenu horizontalement */
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
 }
 
 .image-container-3 img {
     width: 65%;
     height: auto;
-    
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.image-container-small {
+    max-width: 600px;
+    display: flex;
+}
+
+.image-container-small img {
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .image-container-chantier {
     max-width: 300px;
-    margin: 100px 0;
+    margin: 100px auto;
+    /* ✅ Ajout de "auto" pour centrer */
+    text-align: center;
+    /* ✅ Centre l'image à l'intérieur */
 }
 
 .image-container-chantier img {
     width: 80%;
     height: auto;
+    display: block;
+    /* ✅ Ajout pour éviter les espaces */
+    margin: 0 auto;
+    /* ✅ Centre l'image */
 }
 
+
+/* ========================================
+   BANANES (coins décoratifs)
+   ======================================== */
 .coin {
-    position: absolute;
-    /* width: 87px; */
-    max-width: 5%;
-    /* ou une autre valeur en % selon la taille souhaitée */
+    position: fixed;
+    max-width: 3%;
     height: auto;
-    /* ajustez la taille */
+    z-index: 1000;
 }
 
 .top-left {
-    top: 0;
-    left: 0;
+    top: 10px;
+    left: 10px;
 }
 
 .top-right {
-    top: 0;
-    right: 0;
+    top: 10px;
+    right: 10px;
 }
 
 .bottom-left {
@@ -212,68 +346,1950 @@ h2 {
     right: 0;
 }
 
-.participant {
+/* ========================================
+   LIENS DANS LES FICHES PARTICIPANTS
+   ======================================== */
+.participant .infos a,
+.card-body a {
+    color: #ddc120;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.participant .infos a:hover,
+.card-body a:hover {
+    color: #5a4c03e8;
+    text-decoration: underline;
+}
+
+.participant .infos em a,
+.card-body em a {
+    font-style: italic;
+}
+
+/* ========================================
+   PHOTOS OVALES DANS LES CARTES
+   ======================================== */
+.card-body img.rounded-circle {
+    border-radius: 50% !important;
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.photo-participant {
+    width: 100px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50% !important;
+}
+
+@media (max-width: 768px) {
+    .photo-participant {
+        width: 80px;
+        height: 110px;
+    }
+}
+
+/* ========================================
+   STATISTIQUES
+   ======================================== */
+#stats-container {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+#stats-container p {
+    margin: 8px 0;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+#stats-container a {
+    color: #ddc120;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+#stats-container a:hover {
+    color: #5a4c03e8;
+    text-decoration: underline;
+}
+
+#stats-container .loading {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.24);
+    font-style: italic;
+}
+
+#stats-container .error {
+    color: #ff6b6b;
+    text-align: center;
+}
+
+/* ========================================
+   FORMAT BOX (historique)
+   ======================================== */
+.format-box {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+    border-left: 4px solid #2196F3 !important;
+    padding: 15px 20px !important;
+    border-radius: 8px !important;
+    margin-top: 15px !important;
+}
+
+.format-box h4 {
+    color: #1976D2 !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+    margin-top: 0 !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+}
+
+.format-box ul {
+    margin: 10px 0 0 0 !important;
+    padding-left: 20px !important;
+    line-height: 1.6 !important;
+}
+
+.format-box li {
+    margin-bottom: 5px !important;
+    color: #424242 !important;
+}
+
+/* ========================================
+   BADGES DE POINTS (couleurs dynamiques)
+   ======================================== */
+.points-badge {
+    font-weight: bold !important;
+    padding: 6px 12px !important;
+    border-radius: 12px !important;
+    transition: transform 0.2s ease;
+}
+
+.points-badge:hover {
+    transform: scale(1.1);
+}
+
+/* ✅ AJOUT : Couleurs spécifiques pour le podium */
+
+/* 🥇 1er place - Or */
+tbody tr:nth-child(1) .points-badge {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%) !important;
+    color: #000 !important;
+    box-shadow: 0 2px 5px rgba(255, 215, 0, 0.4);
+}
+
+/* 🥈 2ème place - Argent */
+tbody tr:nth-child(2) .points-badge {
+    background: linear-gradient(135deg, #E8E8E8 0%, #C0C0C0 100%) !important;
+    color: #333 !important;
+    box-shadow: 0 2px 5px rgba(192, 192, 192, 0.4);
+}
+
+/* 🥉 3ème place - Bronze */
+tbody tr:nth-child(3) .points-badge {
+    background: linear-gradient(135deg, #CD7F32 0%, #B8732D 100%) !important;
+    color: white !important;
+    box-shadow: 0 2px 5px rgba(205, 127, 50, 0.4);
+}
+
+/* ========================================
+   ÉTOILES DANS LES TABLEAUX
+   ======================================== */
+sup .bi-star-fill {
+    font-size: 0.7em;
+    margin-left: 1px;
+}
+
+.stars {
+    white-space: nowrap;
+}
+
+.stars .bi-star-fill {
+    font-size: 0.75em;
+    margin-left: 1px;
+}
+
+/* ========================================
+   UTILITAIRES
+   ======================================== */
+.justifie,
+.text-justify {
+    text-align: justify;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 1.1em;
+}
+
+.error {
+    background: #fee;
+    color: #c33;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #c33;
+    margin: 20px 0;
+}
+
+/* ========================================
+   ARTICLES INCOMPLETS (bordure rouge)
+   ======================================== */
+.border-danger {
+    border-left: 5px solid #dc3545 !important;
+}
+
+/* ========================================
+   CARTES BOOTSTRAP PERSONNALISÉES
+   ======================================== */
+.card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(218, 165, 32, 0.3);
+}
+
+.card-header {
+    font-weight: bold;
+}
+
+.card-body {
+    background-color: rgba(255, 255, 255, 0.98);
+}
+
+/* Tableaux dans les cards */
+.card .table {
+    margin-bottom: 0;
+}
+
+.card .table th {
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.card .table td {
+    vertical-align: middle;
+}
+
+/* ========================================
+   ALERTES PERSONNALISÉES
+   ======================================== */
+.alert-warning {
+    background-color: #fff3cd !important;
+    border-color: #ffc107 !important;
+    color: #856404 !important;
+}
+
+.alert-warning h5 {
+    color: #856404 !important;
+    font-weight: bold;
+}
+
+.alert-warning .alert-link {
+    color: #533f03 !important;
+    font-weight: 600;
+}
+
+.alert-warning .alert-link:hover {
+    color: #2d2201 !important;
+    text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 950px) {
+
+    p,
+    ul {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Masquer les bananes sur mobile */
+    .coin {
+        display: none;
+    }
+
+    /* Titre responsive */
+    .site-title {
+        font-size: 2.5rem !important;
+    }
+
+    .title-tournoi {
+        font-size: 1.3rem !important;
+    }
+
+    /* Images responsive */
+    .image-container-3 img {
+        width: 90%;
+    }
+
+    /* Format box responsive */
+    .format-box {
+        padding: 12px 15px !important;
+    }
+
+    .format-box h4 {
+        font-size: 1rem !important;
+    }
+
+    /* Tableaux responsive */
+    .table {
+        font-size: 0.85em;
+    }
+
+    .card-header h5 {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-title {
+        font-size: 2rem !important;
+    }
+
+    .title-tournoi {
+        font-size: 1.1rem !important;
+    }
+
+    p,
+    ul {
+        font-size: 0.85em;
+    }
+
+    .toggleButton {
+        padding: 10px 20px !important;
+        font-size: 0.9em !important;
+    }
+
+    .table {
+        font-size: 0.75em;
+    }
+
+    .points-badge {
+        padding: 4px 8px !important;
+        font-size: 0.85em;
+    }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ========================================
+   SCROLLBAR PERSONNALISÉE (optionnel)
+   ======================================== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #DAA520;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B8860B;
+}
+
+/* ========================================
+   PRINT (pour impression)
+   ======================================== */
+@media print {
+
+    .coin,
+    .toggleButton,
+    header nav {
+        display: none;
+    }
+
+    .article-collapsed {
+        max-height: none !important;
+    }
+
+    body {
+        background-color: white;
+    }
+
+    .card {
+        break-inside: avoid;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITÉ
+   ======================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Focus visible pour navigation clavier */
+a:focus,
+button:focus {
+    outline: 2px solid #4CAF50;
+    outline-offset: 2px;
+}
+
+/* ========================================
+   DARK MODE (optionnel)
+   ======================================== */
+/*
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+    }
+
+    .card {
+        background-color: rgba(40, 40, 40, 0.95);
+        color: #e0e0e0;
+    }
+
+    .card-body {
+        background-color: rgba(50, 50, 50, 0.98);
+    }
+
+    .table {
+        color: #e0e0e0;
+    }
+
+    .table-light {
+        background-color: #2a2a2a !important;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+}
+*/
+/* ========================================
+   NAVBAR RESPONSIVE STICKY
+   ======================================== */
+
+/* ========================================
+   HEADER - TITRE (non-sticky)
+   ======================================== */
+.header-title {
+    background-color: #DAA520;
+    padding: 10px 0;
+    text-align: center;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.site-title {
+    font-size: 3.5rem !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+    margin: 20px 0 !important;
+    font-family: 'Arial Black', 'Impact', sans-serif !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+}
+
+.title-mario {
+    color: #E60012 !important;
+    text-shadow:
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        4px 4px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+.title-kart {
+    color: #FFD700 !important;
+    text-shadow:
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        4px 4px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+.title-tournoi {
+    display: block !important;
+    font-size: 1.8rem !important;
+    color: #0066FF !important;
+    margin-top: 5px !important;
+    text-shadow:
+        2px 2px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        3px 3px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ========================================
+   NAVBAR STICKY
+   ======================================== */
+.navbar-custom {
+    background-color: #DAA520 !important;
+    padding: 10px 0 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+    z-index: 1030 !important;
+}
+
+/* ✅ Force le sticky */
+.navbar-custom.sticky-top {
+    position: sticky !important;
+    top: 0 !important;
+}
+
+/* Liens de navigation */
+.navbar-custom .nav-link {
+    color: white !important;
+    font-weight: bold !important;
+    font-size: 1.1em !important;
+    padding: 8px 15px !important;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 5px;
+}
+
+/* Bouton hamburger */
+.navbar-toggler {
+    border-color: white !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Desktop : navbar horizontale */
+@media (min-width: 992px) {
+    .navbar-nav {
+        flex-direction: row;
+    }
+
+    .nav-item {
+        margin: 0 10px;
+    }
+}
+
+/* Mobile : menu hamburger sticky */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background-color: #DAA520 !important;
+        padding: 10px;
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-item {
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-item:last-child {
+        border-bottom: none;
+    }
+
+    .nav-link {
+        padding: 12px 0 !important;
+    }
+
+    /* ✅ Titre plus petit sur mobile */
+    .site-title {
+        font-size: 2.5rem !important;
+    }
+
+    .title-tournoi {
+        font-size: 1.3rem !important;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 576px) {
+    .navbar-custom .nav-link {
+        font-size: 1em !important;
+    }
+
+    .site-title {
+        font-size: 2rem !important;
+    }
+
+    .title-tournoi {
+        font-size: 1.1rem !important;
+    }
+}
+
+/* ========================================
+   BOUTON RETOUR EN HAUT (SCROLL TO TOP)
+   ======================================== */
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #DAA520;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Visible quand on scroll */
+.scroll-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Hover effect */
+.scroll-to-top:hover {
+    background-color: #B8860B;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Active (au clic) */
+.scroll-to-top:active {
+    transform: translateY(-2px);
+}
+
+/* Mobile : bouton plus petit */
+@media (max-width: 768px) {
+    .scroll-to-top {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* ========================================
+   GRAPHIQUES
+   ======================================== */
+
+#chartContainer {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#rankChart {
+    max-height: 400px;
+}
+
+/* Select personnalisé */
+#participantSelect {
+    border: 2px solid #DAA520;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    padding: 12px;
+}
+
+#participantSelect:focus {
+    border-color: #B8860B;
+    box-shadow: 0 0 0 0.25rem rgba(218, 165, 32, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #rankChart {
+        max-height: 300px;
+    }
+}
+
+/* ========================================
+   TABLEAU HISTORIQUE - RESPONSIVE
+   ======================================== */
+
+.historique-table {
+    background-color: white;
+    border: 3px solid #000 !important;
+}
+
+.historique-table thead th {
+    border: 1px solid #dee2e6;
+}
+
+.historique-table tbody td {
+    border: 1px solid #dee2e6;
+}
+
+/* Couleurs de fond par console */
+.bg-n64 {
+    background-color: #e8f4f8 !important;
+}
+
+.bg-gc {
+    background-color: #f0e8f8 !important;
+}
+
+.bg-ds {
+    background-color: #fff4e8 !important;
+}
+
+.bg-wii {
+    background-color: #e8f8f0 !important;
+}
+
+/* ✅ Gestion des titres/victoires */
+
+/* Desktop : afficher les étoiles en exposant */
+.titres-desktop {
+    display: inline;
+    vertical-align: super;
+    font-size: 0.5em;
+    /* ✅ Réduites pour prendre moins de place */
+    margin-left: 2px;
+    line-height: 0;
+}
+
+.titres-desktop i {
+    margin-left: 0.5px;
+}
+
+/* Mobile : masquer les étoiles */
+.titres-mobile {
+    display: none;
+    font-size: 0.7em;
+    color: #ffc107;
+    margin-left: 2px;
+}
+
+.titres-mobile::before {
+    content: '★';
+}
+
+/* ✅ RESPONSIVE - Réduction progressive */
+
+/* Desktop : taille normale */
+.historique-table {
+    font-size: 1rem;
+}
+
+/* ✅ Colonne Joueur : largeur adaptative selon la taille d'écran */
+.historique-table th:nth-child(2),
+.historique-table td:nth-child(2) {
+    white-space: nowrap;
+}
+
+/* Tablette */
+@media (max-width: 992px) {
+    .historique-table {
+        font-size: 0.85rem;
+    }
+
+    .historique-table th,
+    .historique-table td {
+        padding: 0.4rem;
+    }
+
+    .titres-desktop {
+        font-size: 0.55em;
+    }
+}
+
+/* Mobile : basculer vers le nombre en exposant */
+@media (max-width: 768px) {
+    .historique-table {
+        font-size: 0.7rem;
+    }
+
+    .historique-table th,
+    .historique-table td {
+        padding: 0.05rem;
+        white-space: nowrap;
+    }
+
+    /* ✅ Masquer les étoiles, afficher le nombre */
+    .titres-desktop {
+        display: none;
+    }
+
+    .titres-mobile {
+        display: inline;
+    }
+
+    /* ✅ Réduire la colonne Joueur en mobile */
+    .historique-table th:nth-child(2),
+    .historique-table td:nth-child(2) {
+        max-width: 70px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* Petits mobiles */
+@media (max-width: 576px) {
+    .historique-table {
+        font-size: 0.6rem;
+    }
+
+    .historique-table th,
+    .historique-table td {
+        padding: 0.05rem;
+    }
+
+    .titres-mobile {
+        font-size: 0.6em;
+    }
+
+    /* Colonne Joueur encore plus étroite */
+    .historique-table th:nth-child(2),
+    .historique-table td:nth-child(2) {
+        max-width: 60px;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 415px) {
+    .historique-table {
+        font-size: 0.50rem;
+    }
+
+    .historique-table th,
+    .historique-table td {
+        padding: 0.05rem;
+    }
+
+    /* Colonne Joueur minimale */
+    .historique-table th:nth-child(2),
+    .historique-table td:nth-child(2) {
+        max-width: 50px;
+    }
+}
+
+/* ========================================
+   INFO ÉDITION (date et lieu)
+   ======================================== */
+
+.info-edition {
+    text-align: right;
+    font-size: 0.85rem;
+    color: rgb(108, 117, 125);
+    font-style: italic;
+    padding: 4px 0;
+    /* plus de border-top ni border-bottom */
+}
+
+
+/* Responsive : rester à droite même sur mobile */
+@media (max-width: 768px) {
+    .info-edition {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+}
+
+/* ========================================
+   PERFORMANCES PAR CONSOLE
+   ======================================== */
+
+.console-bars-container {
+    padding: 10px 0;
+}
+
+.console-barre-wrapper {
+    padding: 10px 15px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.console-barre-wrapper:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Label console (badge coloré) */
+.console-label {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* ✅ Macaron étoile - PLUS GRANDE */
+.macaron-etoile {
     position: relative;
-    /* pour positionner le numéro en absolu à l'intérieur */
+    width: 100px;
+    /* ✅ AVANT : 70px */
+    height: 100px;
+    /* ✅ AVANT : 70px */
     display: flex;
     align-items: center;
-    margin-bottom: 10x;
-    padding-bottom: 10px;
-    padding: 10px;
-    /*border-bottom: 1px solid #ccc; /* ligne de séparation */
-    border-top: 1px solid #ccc;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-/* Pour augmenter l'espace au-dessus de la ligne, on peut ajouter une marge en haut aussi */
-.participant+.participant {
-    margin-top: 20px;
-    /* espace entre deux participants */
-    margin-bottom: 20px;
-}
-
-.photo {
-    width: 100px;
-    /* ou la taille souhaitée */
-    height: auto;
-    margin-right: 15px;
-    border-radius: 50%;
-    /* si vous voulez une photo ronde */
-}
-
-/* Style pour le numéro */
-.numero {
+.etoile-svg {
     position: absolute;
     top: 0;
     left: 0;
-    background-color: #fff;
-    /* ou transparent si vous préférez */
-    padding: 2px 8px;
-    font-weight: bold;
-    border-radius: 4px;
-    box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.2));
 }
 
-.infos h3 {
+.etoile-score {
+    position: relative;
+    z-index: 1;
+    font-size: 0.75rem;
+    /* ✅ AVANT : 0.78rem */
+    font-weight: 900;
+    text-align: center;
+    line-height: 1;
+    margin-top: 8px;
+    /* ✅ Décalage visuel vers le centre de l'étoile */
+    max-width: 70px;
+    /* ✅ Empêche le débordement */
+}
+
+/* Barre de progression */
+.console-progress {
+    background-color: rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.console-progress-bar {
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive tablette */
+@media (max-width: 768px) {
+    .macaron-etoile {
+        width: 80px;
+        /* ✅ AVANT : 55px */
+        height: 80px;
+        /* ✅ AVANT : 55px */
+    }
+
+    .etoile-score {
+        font-size: 0.85rem;
+        max-width: 55px;
+        margin-top: 6px;
+    }
+
+    .console-label {
+        font-size: 0.85rem;
+        padding: 3px 10px;
+    }
+
+    .console-progress {
+        height: 22px !important;
+    }
+}
+
+/* Responsive mobile */
+@media (max-width: 480px) {
+    .macaron-etoile {
+        width: 65px;
+        /* ✅ AVANT : 48px */
+        height: 65px;
+        /* ✅ AVANT : 48px */
+    }
+
+    .etoile-score {
+        font-size: 0.75rem;
+        max-width: 45px;
+        margin-top: 5px;
+    }
+
+    .console-label {
+        font-size: 0.75rem;
+    }
+}
+
+/* ✅ Meilleur joueur par console */
+.meilleur-console {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+    /* ✅ Permet le retour à la ligne */
+}
+
+.meilleur-nom {
+    font-weight: 700;
+}
+
+.meilleur-pct {
+    font-weight: 700;
+    /* ✅ AVANT : 900, même poids que le nom */
+    font-size: 0.9rem;
+    /* ✅ AVANT : 1rem, même taille que le nom */
+    margin-left: 0;
+    /* ✅ AVANT : auto, plus de push à droite */
+}
+
+.meilleur-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    /* ✅ Chaque item reste sur une ligne */
+}
+
+.meilleur-separateur {
+    margin: 0 8px;
+    color: rgba(0, 0, 0, 0.2);
+    font-weight: 300;
+}
+
+/* ✅ Responsive mobile */
+@media (max-width: 480px) {
+    .meilleur-console {
+        font-size: 0.6rem;
+        gap: 4px;
+        padding: 4px 6px;
+    }
+
+    .meilleur-separateur {
+        margin: 0 4px;
+    }
+    .meilleur-pct {
+    font-weight: 700;
+    /* ✅ AVANT : 900, même poids que le nom */
+    font-size: 0.6rem;
+    /* ✅ AVANT : 1rem, même taille que le nom */
+    margin-left: 0;
+    /* ✅ AVANT : auto, plus de push à droite */
+}
+}
+
+.top3-titre {
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    opacity: 0.8;
+}
+
+/* ========================================
+   MKBET - PROBABILITÉS
+   ======================================== */
+
+.proba-card {
+    text-align: center;
+    padding: 30px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border: 2px solid #DAA520;
+    max-width: 350px;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(218, 165, 32, 0.3);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.proba-nom {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.proba-valeur {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #DAA520;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 5px;
+}
+
+.proba-label {
+    font-size: 0.95rem;
+    color: #666;
+    font-style: italic;
+}
+
+
+/* ========================================
+   DROPDOWN MENU (MKBet) - CSS PUR
+   ======================================== */
+
+.navbar li.nav-item.dropdown {
+    position: relative;
+}
+
+.navbar li.nav-item.dropdown .dropdown-menu {
+    display: block;
+    list-style: none;
+    padding: 0;
     margin: 0;
-    font-size: 1.2em;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background-color: #B8860B;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    min-width: 160px;
+    white-space: nowrap;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
 }
 
-.infos p {
-    margin: 5px 0 0 0;
-    text-justify: auto;
-}
-@media (max-width: 950px) {
-   p {
-    font-size: 0.8em; /* réduit la taille de la police sur mobile */
-  }
+/* ✅ Affichage au survol */
+.navbar li.nav-item.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
 }
 
-@media (max-width: 950px) {
-   ul {
-    font-size: 0.8em; /* réduit la taille de la police sur mobile */
-  }
+.navbar li.nav-item.dropdown .dropdown-item {
+    display: block;
+    padding: 12px 20px;
+    color: white !important;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.2s ease;
 }
 
-.justifie {
-    text-align: justify;
+.navbar li.nav-item.dropdown .dropdown-item:last-child {
+    border-bottom: none;
+    border-radius: 0 0 8px 8px;
+}
+
+.navbar li.nav-item.dropdown .dropdown-item:hover {
+    background-color: #8B6914 !important;
+    text-decoration: none;
+}
+
+/* ========================================
+   BARRE DE PROGRESSION SIMULATION
+   ======================================== */
+#progressContainer .progress {
+    background-color: rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#progressContainer .progress-bar {
+    transition: width 0.2s ease;
+    background: linear-gradient(90deg, #FFC107, #FFD700) !important;
+    color: #333 !important;
+}
+
+
+/* ========================================
+   GALERIE PHOTOS - MINIATURES
+   ======================================== */
+.galerie-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.galerie-photos img {
+    width: 120px !important;
+    height: 90px !important;
+    object-fit: cover !important;
+    border-radius: 8px;
+    cursor: pointer !important;
+    border: 2px solid #DAA520;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.galerie-photos img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(218,165,32,0.5);
+}
+
+/* ========================================
+   LIGHTBOX
+   ======================================== */
+#lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#lightbox.active {
+    display: flex;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+#lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+#lightbox-close:hover {
+    color: #DAA520;
+}
+
+/* Flèches navigation */
+#lightbox-prev,
+#lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    background: rgba(0,0,0,0.4);
+    padding: 10px 16px;
+    border-radius: 50%;
+    transition: background 0.2s ease, color 0.2s ease;
+    user-select: none;
+}
+
+#lightbox-prev { left: 20px; }
+#lightbox-next { right: 20px; }
+
+#lightbox-prev:hover,
+#lightbox-next:hover {
+    background: #DAA520;
+    color: #000;
+}
+
+/* Légende */
+#lightbox-caption {
+    color: white;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .galerie-photos img {
+        width: 90px;
+        height: 70px;
+    }
+
+    #lightbox-prev,
+    #lightbox-next {
+        font-size: 1.8rem;
+        padding: 8px 12px;
+    }
+}
+/* ========================================
+   PERFORMANCE VS
+   ======================================== */
+
+.vs-bars-container {
+    padding: 10px 0;
+}
+
+.vs-barre-wrapper {
+    padding: 8px 15px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    margin-bottom: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vs-barre-wrapper:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.vs-nom {
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-width: 90px;
+}
+
+.vs-pct-label {
+    font-weight: 900;
+    font-size: 1rem;
+    min-width: 50px;
+    text-align: right;
+}
+
+.vs-detail {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 4px;
+}
+
+.vs-progress {
+    height: 22px !important;
+    border-radius: 11px !important;
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.vs-progress-bar {
+    border-radius: 11px !important;
+    transition: width 1s ease-in-out !important;
+}
+
+/* Couleurs selon le résultat */
+.vs-win  { background-color: #0d6efd !important; }
+.vs-draw { background-color: #6c757d !important; }
+.vs-lose { background-color: #dc3545 !important; }
+
+/* Ligne verticale à 50% */
+.vs-progress-container {
+    position: relative;
+}
+
+.vs-progress-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: 2px;
+    background-color: rgba(0, 0, 0, 0.25);
+    z-index: 1;
+    border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .vs-nom {
+        font-size: 0.8rem;
+        min-width: 70px;
+    }
+
+    .vs-pct-label {
+        font-size: 0.85rem;
+        min-width: 40px;
+    }
+
+    .vs-detail {
+        font-size: 0.65rem;
+    }
+}
+
+
+/* ========================================
+   IMAGE TÉLÉCHARGEABLE POUR MATERIEL
+   ======================================== */
+
+.image-container-download {
+    max-width: 600px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.image-container-download img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 2px solid #DAA520;
+}
+
+.download-button {
+    display: inline-block;
+    background-color: #DAA520 !important;
+    color: white !important;
+    padding: 12px 24px !important;
+    border: none !important;
+    border-radius: 25px !important;
+    font-size: 1em !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.download-button:hover {
+    background-color: #B8860B !important;
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    color: white !important;
+}
+
+.download-button:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.download-button i {
+    margin-right: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .image-container-download {
+        max-width: 90%;
+    }
+    
+    .download-button {
+        padding: 10px 20px !important;
+        font-size: 0.9em !important;
+    }
+}
+
+/* ========================================
+   MATÉRIEL - MENU DÉROULANT NAVIGATION
+   ======================================== */
+
+.materiel-nav-container {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border: 2px solid #DAA520;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.materiel-nav-label {
+    display: block;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.materiel-nav-label i {
+    color: #DAA520;
+    margin-right: 8px;
+}
+
+.materiel-select {
+    border: 2px solid #DAA520 !important;
+    border-radius: 8px !important;
+    font-size: 1rem !important;
+    padding: 12px !important;
+    background-color: white !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease;
+}
+
+.materiel-select:focus {
+    border-color: #B8860B !important;
+    box-shadow: 0 0 0 0.25rem rgba(218, 165, 32, 0.25) !important;
+    outline: none !important;
+}
+
+.materiel-select:hover {
+    background-color: #fffef8 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .materiel-nav-container {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .materiel-nav-label {
+        font-size: 1rem;
+    }
+    
+    .materiel-select {
+        font-size: 0.9rem !important;
+        padding: 10px !important;
+    }
+}
+/* ========================================
+   LIENS INVISIBLES SIDEBAR
+   ======================================== */
+
+.sidebar-link {
+    color: inherit !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.sidebar-link:hover,
+.sidebar-link:visited,
+.sidebar-link:active,
+.sidebar-link:focus {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+/* ========================================
+   MKBET - SYSTÈME DE PARIS
+   ======================================== */
+
+.mkbet-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.mkbet-pari {
+    background: white;
+    border: 2px solid #DAA520;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mkbet-pari.cloture {
+    background: #f8f9fa;
+    border-color: #6c757d;
+}
+
+.mkbet-question {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #DAA520;
+}
+
+.mkbet-pari.cloture .mkbet-question {
+    border-bottom-color: #6c757d;
+}
+
+.mkbet-statut {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.mkbet-statut.ouvert {
+    background-color: #28a745;
+    color: white;
+}
+
+.mkbet-statut.cloture {
+    background-color: #6c757d;
+    color: white;
+}
+
+.mkbet-option {
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.mkbet-option:hover {
+    border-color: #DAA520;
+    box-shadow: 0 2px 8px rgba(218, 165, 32, 0.2);
+}
+
+.mkbet-option.gagnant {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border-color: #DAA520;
+    border-width: 3px;
+}
+
+.mkbet-option-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.mkbet-option-texte {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.mkbet-option.gagnant .mkbet-option-texte::after {
+    content: " 🏆";
+    color: #DAA520;
+}
+
+.mkbet-cote {
+    background-color: #DAA520;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.mkbet-votes-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 40px;
+}
+
+.mkbet-votes-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.mkbet-vote-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid #DAA520;
+    object-fit: cover;
+    cursor: help;
+    transition: transform 0.2s ease;
+}
+
+.mkbet-vote-avatar:hover {
+    transform: scale(1.2);
+    border-color: #B8860B;
+    z-index: 10;
+}
+
+.mkbet-nb-votes {
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.mkbet-aucun-vote {
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.mkbet-dates {
+    text-align: center;
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mkbet-pari {
+        padding: 15px;
+    }
+    
+    .mkbet-question {
+        font-size: 1.1rem;
+    }
+    
+    .mkbet-option-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .mkbet-vote-avatar {
+        width: 30px;
+        height: 30px;
+    }
+}
+/* ========================================
+   MKBET - FORMULAIRES COMPACTS
+   ======================================== */
+
+.mkbet-pari {
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.mkbet-question {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+}
+
+.mkbet-option {
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.mkbet-option-header {
+    margin-bottom: 8px;
+}
+
+.mkbet-option-texte {
+    font-size: 1rem;
+}
+
+.mkbet-cote {
+    padding: 3px 10px;
+    font-size: 0.85rem;
+}
+
+.mkbet-votes-container {
+    min-height: 30px;
+    gap: 6px;
+}
+
+.mkbet-votes-label {
+    font-size: 0.85rem;
+}
+
+.mkbet-vote-avatar {
+    width: 30px;
+    height: 30px;
+}
+
+.mkbet-nb-votes {
+    padding: 2px 8px;
+    font-size: 0.8rem;
+}
+
+.mkbet-dates {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 0.8rem;
+}
+
+/* Mobile encore plus compact */
+@media (max-width: 768px) {
+    .mkbet-pari {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .mkbet-question {
+        font-size: 1rem;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+    
+    .mkbet-option {
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+    
+    .mkbet-option-texte {
+        font-size: 0.95rem;
+    }
+    
+    .mkbet-vote-avatar {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .mkbet-statut {
+        padding: 3px 10px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ========================================
+   MKBET - GRILLE 2 COLONNES
+   ======================================== */
+
+.mkbet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.mkbet-pari {
+    width: 100%;
+    max-width: none;
+}
+
+/* Tablette : 1 colonne */
+@media (max-width: 992px) {
+    .mkbet-grid {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+    }
+}
+
+/* Mobile : 1 colonne + marges réduites */
+@media (max-width: 768px) {
+    .mkbet-grid {
+        gap: 15px;
+        padding: 0 10px;
+    }
+}
+
+/* ========================================
+   MKBET - GRILLE 2 COLONNES
+   ======================================== */
+
+.mkbet-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Tablette : 1 colonne */
+@media (max-width: 992px) {
+    .mkbet-container {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+    }
+}
+
+/* Mobile : 1 colonne */
+@media (max-width: 768px) {
+    .mkbet-container {
+        gap: 15px;
+        padding: 0 10px;
+    }
+}
+
+/* ========================================
+   MKBET - IDENTIFICATION
+   ======================================== */
+
+.mkbet-identification .card-body {
+    padding: 0.25rem 0.5rem; /* Très compact */
+}
+
+.mkbet-identification .card-title {
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    padding-bottom: 5px;
+}
+
+.mkbet-identification .mb-3 {
+    margin-bottom: 0.25rem !important;
+}
+
+.mkbet-identification .form-label {
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem; /* Labels plus petits */
+}
+/* ========================================
+   MKBET - OPTIONS SÉLECTIONNABLES
+   ======================================== */
+
+.mkbet-option {
+    transition: all 0.3s ease;
+}
+
+.mkbet-option:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.mkbet-option.option-selectionnee {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-left: 5px solid #ffd700;
+    font-weight: bold;
+}
+
+.mkbet-option.option-selectionnee .option-texte,
+.mkbet-option.option-selectionnee .option-cote {
+    color: white;
+}
+
+#validation-container {
+    position: sticky;
+    bottom: 20px;
+    z-index: 100;
+}
+
+#btn-valider-votes {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+#btn-valider-votes:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
 }
