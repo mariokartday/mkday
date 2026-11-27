@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Statistiques - Tournoi Mario Kart</title>
+
+    <!-- Bootstrap CSS EN PREMIER -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS personnalisé EN DERNIER (pour écraser Bootstrap) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+    <!-- Bananes décoratives -->
+    <img src="banane.jpg" class="coin top-left" alt="Banane décorative" />
+    <img src="banane.jpg" class="coin top-right" alt="Banane décorative" />
+
+    <!-- Header dynamique -->
+    <div id="header"></div>
+
+    <!-- Contenu principal avec Bootstrap Grid -->
+    <div class="container-fluid py-4">
+        <div class="row g-4">
+
+            <!-- ✅ Colonne de gauche : Classements (sidebar) -->
+            <aside class="col-12 col-lg-3 order-2 order-lg-1">
+
+                <!-- Classement dernière édition -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0" id="classement-sidebar-titre">🏆 Classement 2025</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classement-sidebar-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Hall of Fame -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">🏆 Hall of Fame</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Titres</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hall-of-fame-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ✅ Contenu principal : en haut sur mobile, à droite sur desktop -->
+            <section class="col-12 col-lg-9 order-1 order-lg-2">
+                <h2 class="mb-4">📊 Statistiques du Tournoi</h2>
+
+                <!-- ✅ Colonne principale : Participants -->
+                
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h2 class="mb-0">Générales</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-justify">
+                                Quelques infos en vrac :
+                            </p>
+
+                            <!-- Statistiques -->
+                            <div id="stats-container" class="alert alert-info">
+                                <p class="mb-0">Chargement des statistiques...</p>
+                            </div>
+
+                        </div>
+                    </div>
+                
+
+                <!-- Sélecteur de participant -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h2 class="mb-0">Individuelles</h2>
+                    </div>
+                    <div class="card-body">
+                        <label for="participantSelect" class="form-label fw-bold">
+                            <i class="bi bi-person-fill"></i> Sélectionner un participant :
+                        </label>
+                        <select id="participantSelect" class="form-select form-select-lg">
+                            <option value="">-- Chargement... --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Zone d'affichage du graphique de distribution -->
+                <div id="chartContainer" class="d-none">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-secondary text-white">
+                            <h4 class="mb-0" id="chartTitle">
+                                <i class="bi bi-bar-chart-fill"></i> Distribution des classements
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="rankChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- ✅ NOUVEAU : Graphique d'évolution -->
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-secondary text-white">
+                            <h4 class="mb-0" id="evolutionTitle">
+                                <i class="bi bi-graph-up"></i> Évolution du classement
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="evolutionChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- ✅ NOUVEAU : Graphique performances par console -->
+                    <div class="card shadow-sm mt-4">
+                        <div class="card-header bg-secondary text-white">
+                            <h4 class="mb-0" id="consoleTitle">
+                                <i class="bi bi-controller"></i> Performances par console
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div id="consoleBars" class="console-bars-container">
+                                <!-- Généré dynamiquement -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ✅ Performance VS -->
+                    <div class="card shadow-sm mt-4">
+                        <div class="card-header bg-secondary text-white">
+                            <h4 class="mb-0" id="vsTitle">
+                                <i class="bi bi-people-fill"></i> Performance VS (classement final par année)
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div id="vsBars" class="vs-bars-container">
+                                <!-- Généré dynamiquement -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+        </div>
+        </section>
+
+    </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button id="btnTop" style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background-color: #DAA520;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        z-index: 9999;
+        display: none;
+    " onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+        ↑
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ✅ Scripts dans le bon ordre -->
+    <script src="script.js"></script>
+    <script src="stats.js"></script>
+
+    <!-- Chargement du header -->
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header').innerHTML = data;
+            });
+    </script>
+
+    <!-- Script bouton retour en haut -->
+    <script>
+        window.onscroll = function () {
+            const btn = document.getElementById('btnTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+    </script>
+
+    <!-- Appel du dégradé -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            applyGradientToClassement();
+        });
+    </script>
+
+    <script src="sidebar.js" defer></script>
+
+</body>
+
+</html>

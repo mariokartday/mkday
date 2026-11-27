@@ -4,163 +4,208 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page d'accueil</title>
+    <title>Accueil - Tournoi Mario Kart</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ✅ Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS personnalisé -->
     <link rel="stylesheet" href="style.css">
 </head>
 
-<img src="banane.jpg" class="coin top-left" />
-<img src="banane.jpg" class="coin top-right" />
-<!-- <img src="banane.jpg" class="coin bottom-left" />
-<img src="banane.jpg" class="coin bottom-right" /> -->
-
-
 <body>
+    <!-- Bananes décoratives -->
+    <img src="banane.jpg" class="coin top-left" alt="Banane décorative" />
+    <img src="banane.jpg" class="coin top-right" alt="Banane décorative" />
+
+    <!-- Header dynamique -->
     <div id="header"></div>
 
-    <script>
-        fetch('header.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('header').innerHTML = data;
-            });
-    </script>
+    <!-- Contenu principal avec Bootstrap Grid -->
+    <div class="container-fluid py-4">
+        <div class="row g-4">
 
+            <!-- ✅ Sidebar : en bas sur mobile, à gauche sur desktop -->
+            <aside class="col-12 col-lg-3 order-2 order-lg-1">
 
+                <!-- Classement 2025 -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">🏆 Classement 2025</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classement-2025-body">
+                                <tr>
+                                    <td>1.</td>
+                                    <td>
+                                        <a href="participants.html#clement"
+                                            class="text-decoration-none text-dark">Clément</a>
+                                        <sup><i class="bi bi-star-fill text-warning"></i></sup>
+                                    </td>
+                                    <td><span class="badge points-badge">27</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td>
+                                        <a href="participants.html#sro" class="text-decoration-none text-dark">Sro</a>
+                                        <sup><i class="bi bi-star-fill text-warning"></i><i
+                                                class="bi bi-star-fill text-warning"></i><i
+                                                class="bi bi-star-fill text-warning"></i></sup>
+                                    </td>
+                                    <td><span class="badge points-badge">25</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td><a href="participants.html#latouz" class="text-decoration-none text-dark">La
+                                            Touz</a></td>
+                                    <td><span class="badge points-badge">25</span></td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td><a href="participants.html#courtot"
+                                            class="text-decoration-none text-dark">Courtot</a></td>
+                                    <td><span class="badge points-badge">19</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5.</td>
+                                    <td><a href="participants.html#carlino"
+                                            class="text-decoration-none text-dark">Carlino</a></td>
+                                    <td><span class="badge points-badge">19</span></td>
+                                </tr>
+                                <tr>
+                                    <td>6.</td>
+                                    <td>
+                                        <a href="participants.html#aurelien"
+                                            class="text-decoration-none text-dark">Aurélien</a>
+                                        <sup>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                        </sup>
+                                    </td>
+                                    <td><span class="badge points-badge">19</span></td>
+                                </tr>
+                                <tr>
+                                    <td>7.</td>
+                                    <td>
+                                        <a href="participants.html#ludo" class="text-decoration-none text-dark">Ludo</a>
+                                        <sup><i class="bi bi-star-fill text-warning"></i></sup>
+                                    </td>
+                                    <td><span class="badge points-badge">17</span></td>
+                                </tr>
+                                <tr>
+                                    <td>8.</td>
+                                    <td>
+                                        <a href="participants.html#bao" class="text-decoration-none text-dark">Bao</a>
+                                        <sup><i class="bi bi-star-fill text-warning"></i><i
+                                                class="bi bi-star-fill text-warning"></i><i
+                                                class="bi bi-star-fill text-warning"></i></sup>
+                                    </td>
+                                    <td><span class="badge points-badge">14</span></td>
+                                </tr>
+                                <tr>
+                                    <td>9.</td>
+                                    <td>
+                                        <a href="participants.html#scal" class="text-decoration-none text-dark">Scal</a>
+                                        <sup><i class="bi bi-star-fill text-warning"></i><i
+                                                class="bi bi-star-fill text-warning"></i></sup>
+                                    </td>
+                                    <td><span class="badge points-badge">14</span></td>
+                                </tr>
+                                <tr>
+                                    <td>10.</td>
+                                    <td><a href="participants.html#vix" class="text-decoration-none text-dark">Vix</a>
+                                    </td>
+                                    <td><span class="badge points-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td>11.</td>
+                                    <td><a href="participants.html#mathieu"
+                                            class="text-decoration-none text-dark">Mathieu</a></td>
+                                    <td><span class="badge points-badge">9</span></td>
+                                </tr>
+                            </tbody>
 
+                        </table>
+                    </div>
+                </div>
 
-    <div class="main-content">
-        <!-- Colonne de classement -->
-       <aside class="classement">
-            <h2>Classement 2025</h2>
-            <table border="1" cellpadding="5" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>Rang</th>
-                        <th>Nom</th>
-                        <th>Points</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>🏆</td>
-                        <td><a href="participants.html#clement"
-                                style="text-decoration: none; color: inherit;">Clément</a> *</td>
-                        <td>27</td>
-                    </tr>
-                    <tr>
-                        <td>2.</td>
-                        <td><a href="participants.html#sro" style="text-decoration: none; color: inherit;">Sro</a> ***
-                        </td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>3.</td>
-                        <td><a href="participants.html#touz" style="text-decoration: none; color: inherit;">La Touz</a>
-                        </td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>4.</td>
-                        <td><a href="participants.html#courtot"
-                                style="text-decoration: none; color: inherit;">Courtot</a></td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>5.</td>
-                        <td><a href="participants.html#carlino"
-                                style="text-decoration: none; color: inherit;">Carlino</a></td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>6.</td>
-                        <td><a href="participants.html#aurelien"
-                                style="text-decoration: none; color: inherit;">Aurélien</a> *********</td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>7.</td>
-                        <td><a href="participants.html#ludo" style="text-decoration: none; color: inherit;">Ludo</a> *
-                        </td>
-                        <td>17</td>
-                    </tr>
-                    <tr>
-                        <td>8.</td>
-                        <td><a href="participants.html#bao" style="text-decoration: none; color: inherit;">Bao</a> ***
-                        </td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td>9.</td>
-                        <td><a href="participants.html#scal" style="text-decoration: none; color: inherit;">Scal</a> **
-                        </td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td>10.</td>
-                        <td><a href="participants.html#vix" style="text-decoration: none; color: inherit;">Vix</a></td>
-                        <td>10</td>
-                    </tr>
-                    <tr>
-                        <td>11.</td>
-                        <td><a href="participants.html#mathieu"
-                                style="text-decoration: none; color: inherit;">Mathieu</a></td>
-                        <td>9</td>
-                    </tr>
-                </tbody>
-            </table>
-            <br>
-            <br>
-            <br>
-            <h2>Hall of Fame</h2>
-            <table border="1" cellpadding="5" cellspacing="0">
-                <tr>
-                    <th>Rang</th>
-                    <th>Nom</th>
-                    <th>Titres</th>
-                </tr>
-                <tr>
-                    <td>1.</td>
-                    <td><a href="participants.html#aurelien" style="text-decoration: none; color: inherit;">Aurélien</a>
-                    </td>
-                    <td>9</td>
-                </tr>
-                <tr>
-                    <td>2.</td>
-                    <td><a href="participants.html#sro" style="text-decoration: none; color: inherit;">Sro</a></td>
-                    <td>3</td>
-                </tr>
-                <tr>
-                    <td>3.</td>
-                    <td><a href="participants.html#bao" style="text-decoration: none; color: inherit;">Bao</a></td>
-                    <td>3</td>
-                </tr>
-                <tr>
-                    <td>4.</td>
-                    <td><a href="participants.html#scal" style="text-decoration: none; color: inherit;">Scal</a></td>
-                    <td>2</td>
-                </tr>
-                <tr>
-                    <td>4.</td>
-                    <td><a href="participants.html#clement" style="text-decoration: none; color: inherit;">Clément</a>
-                    </td>
-                    <td>2 🔝 </td>
-                </tr>
-                <tr>
-                    <td>5.</td>
-                    <td><a href="participants.html#janssen" style="text-decoration: none; color: inherit;">Janssen</a>
-                    </td>
-                    <td>1</td>
-                </tr>
-                <tr>
-                    <td>6.</td>
-                    <td><a href="participants.html#ludo" style="text-decoration: none; color: inherit;">Ludo</a></td>
-                    <td>1</td>
-                </tr>
-            </table>
+                <!-- Hall of Fame -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">🏆 Hall of Fame</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Titres</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td><a href="#aurelien" class="text-decoration-none text-dark">Aurélien</a></td>
+                                    <td><span class="badge bg-warning text-dark">9 🏆</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td><a href="#sro" class="text-decoration-none text-dark">Sro</a></td>
+                                    <td><span class="badge bg-info">3 🏆</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td><a href="#bao" class="text-decoration-none text-dark">Bao</a></td>
+                                    <td><span class="badge bg-info">3 🏆</span></td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td><a href="#scal" class="text-decoration-none text-dark">Scal</a></td>
+                                    <td><span class="badge bg-secondary">2 🏆</span></td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td><a href="#clement" class="text-decoration-none text-dark">Clément</a></td>
+                                    <td><span class="badge bg-secondary">2 🏆 </span>⬆️</td>
+                                </tr>
+                                <tr>
+                                    <td>5.</td>
+                                    <td><a href="#janssen" class="text-decoration-none text-dark">Janssen</a></td>
+                                    <td><span class="badge bg-light text-dark">1 🏆</span></td>
+                                </tr>
+                                <tr>
+                                    <td>6.</td>
+                                    <td><a href="#ludo" class="text-decoration-none text-dark">Ludo</a></td>
+                                    <td><span class="badge bg-light text-dark">1 🏆</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
-            <!-- <a href="https://www.compteurdevisite.com" title="compteur site"><img src="https://counter1.optistats.ovh/private/compteurdevisite.php?c=99w27yw21l941bcpxzbq1d96gj11mh8k" border="0" title="compteur site" alt="compteur site"></a> -->
+            </aside>
 
-        </aside>
+            <!-- ✅ Contenu principal : en haut sur mobile, à droite sur desktop -->
+            <section class="col-12 col-lg-9 order-1 order-lg-2">
 
         <h3>En chantier !</h3>
 
@@ -170,4 +215,21 @@
         <div class="image-container-chantier">
             <img src="chantier.png" alt="Image 1" />
         </div>
+        <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
+    <!-- Script personnalisé -->
+    <script src="script.js" defer></script>
+
+    <!-- Chargement du header -->
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header').innerHTML = data;
+            });
+    </script>
+
+</body>
+
+</html>

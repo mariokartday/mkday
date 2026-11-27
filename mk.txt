@@ -1,0 +1,5 @@
+MYSQL USERNAME if0_41481471
+MYSQL PASSWORD lVRKjGfFAp
+MYSQAL DATABASE NAME if0_41481471_mk
+MySQL Hostname sql200.infinityfree.com
+MySQL Port (optional) 3306

@@ -4,18 +4,24 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page d'accueil</title>
+    <title>Participants - Mario Kart Tournament</title>
+
+    <!-- ✅ Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ✅ Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Votre CSS personnalisé -->
     <link rel="stylesheet" href="style.css">
 </head>
 
-<img src="banane.jpg" class="coin top-left" />
-<img src="banane.jpg" class="coin top-right" />
-<!-- <img src="banane.jpg" class="coin bottom-left" /> -->
-<!-- <img src="banane.jpg" class="coin bottom-right" /> -->
-
-
 <body>
+    <!-- Images décoratives (bananes) -->
+    <!-- <img src="banane.jpg" class="coin top-left" />
+    <img src="banane.jpg" class="coin top-right" /> -->
 
+    <!-- Header -->
     <div id="header"></div>
     <script>
         fetch('header.html')
@@ -25,441 +31,136 @@
             });
     </script>
 
+    <!-- Contenu principal avec Bootstrap Grid -->
+    <div class="container-fluid py-4">
+        <div class="row g-4">
 
+            <!-- ✅ Colonne de gauche : Classements (sidebar) -->
+            <aside class="col-12 col-lg-3 order-2 order-lg-1">
 
-    <div class="main-content">
-        <!-- Colonne de classement -->
-        <aside class="classement">
-            <h2>Classement 2025</h2>
-            <table border="1" cellpadding="5" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>Rang</th>
-                        <th>Nom</th>
-                        <th>Points</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>🏆</td>
-                        <td><a href="participants.html#clement"
-                                style="text-decoration: none; color: inherit;">Clément</a> *</td>
-                        <td>27</td>
-                    </tr>
-                    <tr>
-                        <td>2.</td>
-                        <td><a href="participants.html#sro" style="text-decoration: none; color: inherit;">Sro</a> ***
-                        </td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>3.</td>
-                        <td><a href="participants.html#latouz" style="text-decoration: none; color: inherit;">La Touz</a>
-                        </td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>4.</td>
-                        <td><a href="participants.html#courtot"
-                                style="text-decoration: none; color: inherit;">Courtot</a></td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>5.</td>
-                        <td><a href="participants.html#carlino"
-                                style="text-decoration: none; color: inherit;">Carlino</a></td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>6.</td>
-                        <td><a href="participants.html#aurelien"
-                                style="text-decoration: none; color: inherit;">Aurélien</a> *********</td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>7.</td>
-                        <td><a href="participants.html#ludo" style="text-decoration: none; color: inherit;">Ludo</a> *
-                        </td>
-                        <td>17</td>
-                    </tr>
-                    <tr>
-                        <td>8.</td>
-                        <td><a href="participants.html#bao" style="text-decoration: none; color: inherit;">Bao</a> ***
-                        </td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td>9.</td>
-                        <td><a href="participants.html#scal" style="text-decoration: none; color: inherit;">Scal</a> **
-                        </td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td>10.</td>
-                        <td><a href="participants.html#vix" style="text-decoration: none; color: inherit;">Vix</a></td>
-                        <td>10</td>
-                    </tr>
-                    <tr>
-                        <td>11.</td>
-                        <td><a href="participants.html#mathieu"
-                                style="text-decoration: none; color: inherit;">Mathieu</a></td>
-                        <td>9</td>
-                    </tr>
-                </tbody>
-            </table>
-            <br>
-            <br>
-            <br>
-            <h2>Hall of Fame</h2>
-            <table border="1" cellpadding="5" cellspacing="0">
-                <tr>
-                    <th>Rang</th>
-                    <th>Nom</th>
-                    <th>Titres</th>
-                </tr>
-                <tr>
-                    <td>1.</td>
-                    <td><a href="participants.html#aurelien" style="text-decoration: none; color: inherit;">Aurélien</a>
-                    </td>
-                    <td>9</td>
-                </tr>
-                <tr>
-                    <td>2.</td>
-                    <td><a href="participants.html#sro" style="text-decoration: none; color: inherit;">Sro</a></td>
-                    <td>3</td>
-                </tr>
-                <tr>
-                    <td>3.</td>
-                    <td><a href="participants.html#bao" style="text-decoration: none; color: inherit;">Bao</a></td>
-                    <td>3</td>
-                </tr>
-                <tr>
-                    <td>4.</td>
-                    <td><a href="participants.html#scal" style="text-decoration: none; color: inherit;">Scal</a></td>
-                    <td>2</td>
-                </tr>
-                <tr>
-                    <td>4.</td>
-                    <td><a href="participants.html#clement" style="text-decoration: none; color: inherit;">Clément</a>
-                    </td>
-                    <td>2 🔝 </td>
-                </tr>
-                <tr>
-                    <td>5.</td>
-                    <td><a href="participants.html#janssen" style="text-decoration: none; color: inherit;">Janssen</a>
-                    </td>
-                    <td>1</td>
-                </tr>
-                <tr>
-                    <td>6.</td>
-                    <td><a href="participants.html#ludo" style="text-decoration: none; color: inherit;">Ludo</a></td>
-                    <td>1</td>
-                </tr>
-            </table>
-
-            <!-- <a href="https://www.compteurdevisite.com" title="compteur site"><img src="https://counter1.optistats.ovh/private/compteurdevisite.php?c=99w27yw21l941bcpxzbq1d96gj11mh8k" border="0" title="compteur site" alt="compteur site"></a> -->
-
-        </aside>
-        <!-- Section Participants -->
-        <section class="actualite">
-            <h2>Participants</h2>
-
-            <p class="justifie">La liste de toutes les personnes ayant au moins une fois participé au tournoi Mario
-                Kart. La liste est
-                triée par <b>nombre décroissant d'apparitions</b> (et en cas d'égalité celui qui a participé le plus
-                tôt). Quelques infos en vrac :</p>
-
-            <p class="justifie">Nombre total d'éditions : 21 (2003-2025, en retirant les années Covid 2020-2021)<br>
-                Nombre total de participants : 34<br>
-                Plus grand nombre de participants sur une édition : 13 (<a href="historique.html#2023" style="text-decoration: none; color: inherit;">2023</a>) <br>
-                Plus grand nombre d'éditions entre deux participations pour un joueur : 14 (<a href="participants.html#vix" style="text-decoration: none; color: inherit;">Vix</a>)<br>
-                Plus grand nombre d'années entre deux victoires pour un joueur : 19 ans (<a href="participants.html#clement" style="text-decoration: none; color: inherit;">Clément</a>)</p>
-            <br>
-            <!-- Participant 1 -->
-            <div class="participant" id="aurelien">
-                <div class="numero">1</div>
-                <img src="photoID/aurelien.png" alt="Photo de Participant 1" class="photo" />
-                <div class="infos">
-                    <h3>Aurélien</h3>
-                    <p>Nombre de participations : <b>21</b> (2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012,
-                        2013,
-                        2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025)</p>
-                    <p>Titres : 9 (2003, 2004, 2005, 2012, 2013, 2014, 2016, 2017, 2018)</p>
-                    <p>Meilleur Rang : 1 (2003, 2004, 2005, 2012, 2013, 2014, 2016, 2017, 2018)</p>
-                    <p>Pire Rang : 8 (2024)</p>
-                    <p>Rang Moyen : 2,60 / 9.35 </p>
+                <!-- Classement dernière édition -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0" id="classement-sidebar-titre">🏆 Classement 2025</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classement-sidebar-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Participant 2 -->
-            <div class="participant" id="sro">
-                <div class="numero">2</div>
-                <img src="photoID/sro.png" alt="Photo de Participant 2" class="photo" />
-                <div class="infos">
-                    <h3>Sro</h3>
-                    <p>Nombre de participations : <b>20</b> (2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012,
-                        2013,
-                        2014, 2015, 2016, 2017, 2018, 2022, 2023, 2024, 2025)</p>
-                    <p>Titres : 3 (2009, 2010, 2011)</p>
-                    <p>Meilleur Rang : 1 (2009, 2010, 2011)</p>
-                    <p>Pire Rang : 8 (2023)</p>
-                    <p>Rang Moyen : 3.20 / 9.25 </p>
+                <!-- Hall of Fame -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">🏆 Hall of Fame</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Titres</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hall-of-fame-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
+
+            </aside>
+
+            <!-- ✅ Colonne principale : Participants -->
+            <section class="col-12 col-lg-9 order-1 order-lg-2">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h2 class="mb-0">Participants</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-justify">
+                            La liste de toutes les personnes ayant au moins une fois participé au tournoi Mario Kart.
+                            La liste est triée par <strong>nombre décroissant d'apparitions</strong>
+                            (et en cas d'égalité celui qui a participé le plus tôt). 
+                        </p>
 
 
-            <!-- Participant 3 -->
-            <div class="participant" id="scal">
-                <div class="numero">3</div>
-                <img src="photoID/scal.png" alt="Photo de Participant 3" class="photo" />
-                <div class="infos">
-                    <h3>Scal</h3>
-                    <p>Nombre de participations : <b>16</b> (2007, 2008, 2009, 2010, 2011, 2012,
-                        2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025)</p>
-                    <p>Titres : 2 (2019, 2024)</p>
-                    <p>Meilleur Rang : 1 (2019, 2024)</p>
-                    <p>Pire Rang : 10 (2012)</p>
-                    <p>Rang Moyen : 5.43 / 9.63 </p>
+                        <!-- ✅ Grille de participants (Bootstrap Grid) -->
+                        <div id="participants-container" class="row g-4">
+                            <div class="col-12 text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Chargement...</span>
+                                </div>
+                                <p class="mt-2">Chargement des participants...</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Participant 4 -->
-            <div class="participant" id="bao">
-                <div class="numero">4</div>
-                <img src="photoID/bao.png" alt="Photo de Participant 4" class="photo" />
-                <div class="infos">
-                    <h3>Bao</h3>
-                    <p>Nombre de participations : <b>15</b> (2008, 2009, 2011, 2012, 2013,
-                        2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025)</p>
-                    <p>Titres : 3 (2008, 2022, 2023)</p>
-                    <p>Meilleur Rang : 1 (2008, 2022, 2023)</p>
-                    <p>Pire Rang : 8 (2025)</p>
-                    <p>Rang Moyen : 3.53 / 9.67 </p>
-                </div>
-            </div>
-
-            <!-- Participant 5 -->
-            <div class="participant" id="latouz">
-                <div class="numero">5</div>
-                <img src="photoID/latouz.png" alt="Photo de Participant 5" class="photo" />
-                <div class="infos">
-                    <h3>La Touz</h3>
-                    <p>Nombre de participations : <b>15</b> (2008, 2009, 2010, 2011, 2012, 2013,
-                        2014, 2015, 2016, 2018, 2019, 2022, 2023, 2024, 2025)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 2 (2013, 2015, 2016)</p>
-                    <p>Pire Rang : 9 (2012)</p>
-                    <p>Rang Moyen : 4.08 / 9.86 </p>
-                </div>
-            </div>
-
-            <!-- Participant 6 -->
-            <div class="participant" id="courtot">
-                <div class="numero">6</div>
-                <img src="photoID/courtot.png" alt="Photo de Participant 6" class="photo" />
-                <div class="infos">
-                    <h3>Courtot</h3>
-                    <p>Nombre de participations : <b>14</b> (2009, 2010, 2011, 2012, 2013,
-                        2014, 2015, 2017, 2018, 2019, 2022, 2023, 2024, 2025)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 4 (2012, 2023, 2025)</p>
-                    <p>Pire Rang : 10 (2010)</p>
-                    <p>Rang Moyen : 6.77 / 10.07 </p>
-                </div>
-            </div>
-
-            <!-- Participant 7 -->
-            <div class="participant" id="carlino">
-                <div class="numero">7</div>
-                <img src="photoID/carlino.png" alt="Photo de Participant 7" class="photo" />
-                <div class="infos">
-                    <h3>Carlino</h3>
-                    <p>Nombre de participations : <b>13</b> (2006, 2007, 2008, 2009, 2010, 2012,
-                        2015, 2017, 2018, 2019, 2022, 2023, 2025)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 5 (2025)</p>
-                    <p>Pire Rang : 9 (2015, 2023)</p>
-                    <p>Rang Moyen : 7.45 / 9.91 </p>
-                </div>
-            </div>
-
-            <!-- Participant 8 -->
-            <div class="participant" id="ludo">
-                <div class="numero">8</div>
-                <img src="photoID/ludo.png" alt="Photo de Participant 8" class="photo" />
-                <div class="infos">
-                    <h3>Ludo</h3>
-                    <p>Nombre de participations : <b>13</b> (2010, 2012, 2013, 2014,
-                        2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025)</p>
-                    <p>Titre : 1 (2015) </p>
-                    <p>Meilleur Rang : 1 (2015)</p>
-                    <p>Pire Rang : 7 (2025)</p>
-                    <p>Rang Moyen : 4.46 / 9.92 </p>
-                </div>
-            </div>
-
-            <!-- Participant 9 -->
-            <div class="participant" id="janssen">
-                <div class="numero">9</div>
-                <img src="photoID/missing.png" alt="Photo de Participant 9" class="photo" />
-                <div class="infos">
-                    <h3>Janssen</h3>
-                    <p>Nombre de participations : <b>7</b> (2003, 2004,2005, 2006, 2007, 2008,2010)</p>
-                    <p>Titre : 1 (2007) </p>
-                    <p>Meilleur Rang : 1 (2007)</p>
-                    <p>Pire Rang : 5 (2003)</p>
-                    <p>Rang Moyen : 3.17 / 8 </p>
-                </div>
-            </div>
-
-
-            <!-- Participant 10 -->
-            <div class="participant" id="lacave">
-                <div class="numero">10</div>
-                <img src="photoID/missing.png" alt="Photo de Participant 10" class="photo" />
-                <div class="infos">
-                    <h3>La Cave</h3>
-                    <p>Nombre de participations : <b>7</b> (2004, 2005, 2006, 2007,
-                        2011, 2012, 2013)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 5 (2007)</p>
-                    <p>Pire Rang : 11 (2012)</p>
-                    <p>Rang Moyen : 7.00 / 8.86 </p>
-                </div>
-            </div>
-
-            <!-- Participant 11 -->
-            <div class="participant" id="clement">
-                <div class="numero">11</div>
-                <img src="photoID/clement.png" alt="Photo de Participant 11" class="photo" />
-                <div class="infos">
-                    <h3>Clément</h3>
-                    <p>Nombre de participations : <b>7</b> (2005, 2006, 2014,
-                        2015, 2023, 2024, 2025)</p>
-                    <p>Titres : 2 (2006, 2025) </p>
-                    <p>Meilleur Rang : 1 (2006, 2025)</p>
-                    <p>Pire Rang : 5 (2005)</p>
-                    <p>Rang Moyen : 2.29 / 10 </p>
-                </div>
-            </div>
-
-            <!-- Participant 12 -->
-            <div class="participant" id="vix">
-                <div class="numero">12</div>
-                <img src="photoID/vix.png" alt="Photo de Participant 12" class="photo" />
-                <div class="infos">
-                    <h3>Vix</h3>
-                    <p>Nombre de participations : <b>6</b> (2003, 2004, 2005, 2006, 2023, 2025)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 5 (2006)</p>
-                    <p>Pire Rang : 10 (2023, 2025)</p>
-                    <p>Rang Moyen : 7.67 / 9.17 </p>
-                </div>
-            </div>
-
-            <!-- Participant 13 -->
-            <div class="participant" id="weibel">
-                <div class="numero">13</div>
-                <img src="photoID/missing.png" alt="Photo de Participant 13" class="photo" />
-                <div class="infos">
-                    <h3>Weibel</h3>
-                    <p>Nombre de participations : <b>6</b> (2003, 2004, 2005, 2006, 2007, 2023)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 4 (2003, 2005, 2007)</p>
-                    <p>Pire Rang : 11 (2023)</p>
-                    <p>Rang Moyen : 5.67 / 8.67 </p>
-                </div>
-            </div>
-
-            <!-- Participant 14 -->
-            <div class="participant" id="johnny">
-                <div class="numero">14</div>
-                <img src="photoID/missing.png" alt="Photo de Participant 14" class="photo" />
-                <div class="infos">
-                    <h3>Johnny</h3>
-                    <p>Nombre de participations : <b>6</b> (2013, 2014, 2016, 2017, 2018, 2022)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 7 (2019)</p>
-                    <p>Pire Rang : 10 (2014)</p>
-                    <p>Rang Moyen : 8.67 / 9.17 </p>
-                </div>
-            </div>
-
-            <!-- Participant 15 -->
-            <div class="participant" id="alej">
-                <div class="numero">15</div>
-                <img src="photoID/missing.png" alt="Photo de Participant 15" class="photo" />
-                <div class="infos">
-                    <h3>Alej</h3>
-                    <p>Nombre de participations : <b>4</b> (2010, 2011, 2012, 2013)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 6 (2011)</p>
-                    <p>Pire Rang : 12 (2012)</p>
-                    <p>Rang Moyen : 9.00 / 10 </p>
-                </div>
-            </div>
-
-
-            <!-- Participant 16 -->
-            <div class="participant" id="hamdoune">
-                <div class="numero">16</div>
-                <img src="photoID/missing.png" alt="Photo de Participant 16" class="photo" />
-                <div class="infos">
-                    <h3>Hamdoune</h3>
-                    <p>Nombre de participations : <b>3</b> (2009, 2015, 2017)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 9 (2009)</p>
-                    <p>Pire Rang : 10 (2015, 2017)</p>
-                    <p>Rang Moyen : 9.67 / 10 </p>
-                </div>
-            </div>
-
-                        <!-- Participant 17 -->
-            <div class="participant" id="adao">
-                <div class="numero">17</div>
-                <img src="photoID/missing.png" alt="Photo de Participant 17" class="photo" />
-                <div class="infos">
-                    <h3>Adao</h3>
-                    <p>Nombre de participations : <b>2</b> (2003, 2004)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 3 (2003)</p>
-                    <p>Pire Rang : 4 (2004)</p>
-                    <p>Rang Moyen : 3.5 / 7.5 </p>
-                </div>
-            </div>
-                                                <!-- Participant 18 -->
-            <div class="participant" id="wanack">
-                <div class="numero">18</div>
-                <img src="photoID/missing.png" alt="Photo de Participant 18" class="photo" />
-                <div class="infos">
-                    <h3>Wanack</h3>
-                    <p>Nombre de participations : <b>2</b> (2012, 2019)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 6 (2019)</p>
-                    <p>Pire Rang : 7 (2012)</p>
-                    <p>Rang Moyen : 6.50 / 10.50 </p>
-                </div>
-            </div>
-
-                                    <!-- Participant 19 -->
-            <div class="participant" id="heddy">
-                <div class="numero">19</div>
-                <img src="photoID/heddy.png" alt="Photo de Participant 19" class="photo" />
-                <div class="infos">
-                    <h3>Heddy</h3>
-                    <p>Nombre de participations : <b>2</b> (2023, 2024)</p>
-                    <p>Titre : 0 </p>
-                    <p>Meilleur Rang : 9 (2024)</p>
-                    <p>Pire Rang : 13 (2023)</p>
-                    <p>Rang Moyen : 11 / 11 </p>
-                </div>
-            </div>
-
-
-
-
-        </section>
+        </div>
     </div>
+
+    <!-- ✅ Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Votre script -->
+    <script src="script.js" defer></script>
+
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button id="btnTop" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #DAA520;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    display: none;
+" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+        ↑
+    </button>
+
+    <script>
+        window.onscroll = function () {
+            const btn = document.getElementById('btnTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+    </script>
+
+    <script src="sidebar.js" defer></script>
 </body>
 
 </html>
