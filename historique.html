@@ -4,19 +4,1902 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page d'accueil</title>
+    <title>Historique - Tournoi Mario Kart</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS personnalisé -->
     <link rel="stylesheet" href="style.css">
 </head>
 
-<img src="banane.jpg" class="coin top-left" />
-<img src="banane.jpg" class="coin top-right" />
-<!-- <img src="banane.jpg" class="coin bottom-left" />
-<img src="banane.jpg" class="coin bottom-right" /> -->
-
-
 <body>
+    <!-- Bananes décoratives -->
+    <img src="banane.jpg" class="coin top-left" alt="Banane décorative" />
+    <img src="banane.jpg" class="coin top-right" alt="Banane décorative" />
+
+    <!-- Header dynamique -->
     <div id="header"></div>
 
+    <!-- Contenu principal avec Bootstrap Grid -->
+    <div class="container-fluid py-4">
+        <div class="row g-4">
+
+            <!-- ✅ Sidebar : Classement 2025 + Hall of Fame -->
+            <aside class="col-12 col-lg-3 order-2 order-lg-1">
+
+                <!-- Classement dernière édition -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0" id="classement-sidebar-titre">🏆 Classement 2025</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classement-sidebar-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Hall of Fame -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">🏆 Hall of Fame</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Titres</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hall-of-fame-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ✅ Contenu principal : Historique des éditions -->
+            <section class="col-12 col-lg-9 order-1 order-lg-2">
+
+                <h2 class="mb-4">📜 Historique des éditions</h2>
+
+                <!-- ========================================
+                     ARTICLE 2025
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2025">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2025</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK25Resultats.png" alt="Résultats 2025" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2025"></div>
+
+                        <br>
+
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Voici les résultats (tant attendus !) du traditionnel tournoi Mario Kart organisé
+                                cette fois encore chez l'ami Sro. Nous avons d'ailleurs renoué avec nos anciennes
+                                habitudes puisque nous avons été
+                                assez nombreux pour faire un foot le matin (8 + 2 enfants du coin^^), signe des progrès
+                                constants de la médecine. Puis la soirée a donné lieu à une compétition sur les
+                                activités multi-jeux
+                                (fléchette, billard japonais, pétanque-oranges et mini-ping-pong) inaugurées l'an
+                                dernier. Cette compétition
+                                annexe a vu la victoire de Ludo qui a réalisé un quasi-sans-faute.
+                            </p>
+                            <p class="text-justify">
+                                Mais revenons au tournoi Mario Kart : au programme, 11 participants répartis sur 4
+                                consoles
+                                (N64, Gamecube, DS, Wii) avec des contraintes assurant que chacun joue à peu près le
+                                même nombre de
+                                fois sur chaque console et contre chaque adversaire au cours de l'après-midi.
+                            </p>
+                            <p class="text-justify">
+                                Et la victoire revient à Clément qui a réalisé un parcours remarquable sur toutes les
+                                consoles.
+                                Il s'est quand même infligé une ultime frayeur sur les deux dernières journées alors
+                                qu'il voyait
+                                le redoutable polonais grignoter son retard et être à deux doigts de le pousser aux
+                                prolongations
+                                sur les routes arc-en-ciel. Mais il a tenu bon et s'est donc offert une deuxième
+                                couronne 19 ans (
+                                !!) après son premier sacre. Inutile de préciser que c'est le plus grand écart d'années
+                                entre deux
+                                titres (consécutifs ou non).
+                            </p>
+                            <p class="text-justify">
+                                Son dauphin n'est autre que l'ami Sro qui confirme son regain de forme en décrochant un
+                                3ème
+                                podium lors des 4 dernières éditions. Ses performances moyennes sur N64 lui auront coûté
+                                la victoire.
+                                Cela reste une très belle seconde place pour le Poulidor polonais qui détient le record
+                                en la matière
+                                avec 8 médailles d'argent en 20 participations.
+                            </p>
+                            <p class="text-justify">
+                                Le podium est complété par un autre habitué des honneurs à savoir La Touz. Après un
+                                départ
+                                diesel, il a réalisé un quasi-sans-faute dans la dernière ligne droite pour finir à
+                                égalité de points
+                                avec Sro (avec notamment 100% des points sur N64 et Gamecube). Les confrontations
+                                directes étant
+                                faveur de ce dernier, cela ne sera pas l'année du premier titre pour La Touz qui reste
+                                le joueur avec
+                                le plus de participations (15) à n'avoir aucune étoile sur son maillot (l'inverse de son
+                                club de
+                                foot de cœur ❤).
+                            </p>
+                            <p class="text-justify">
+                                Vient ensuite une belle brochette de 3 joueurs à égalité à 19 points et départagés aux
+                                confrontations directes et nombre de premières places.
+                                Au pied du podium donc, nous retrouvons Courtot qui égale ses meilleures performances de
+                                2023 et
+                                2012. Comme à son habitude, il a été brillant sur DS et Wii (18 pts gagnés) et très
+                                moyen, pour
+                                ne pas dire autre chose, sur N64 et GC (1 pt de gagné).
+                            </p>
+                            <p class="text-justify">
+                                A la cinquième position, Carlino a un profil un peu similaire avec une affection
+                                prononcée pour
+                                la N64, sur laquelle il a pu jouer 4 fois et récolter 9 pts. Mais cette année il a
+                                réussi à aller
+                                chercher des points ailleurs, en particulier sur DS et Wii pour accrocher son meilleur
+                                résultat
+                                en carrière !
+                            </p>
+                            <p class="text-justify">
+                                A la sixième place, c'est moi, qui réussit à relever la tête après la performance
+                                calamiteuse de
+                                2024. Des résultats corrects dans l'ensemble malgré des fautes bêtes sur les deux
+                                dernières
+                                journées qui me coûtent des points importants. Mais je pense qu'en continuant avec des
+                                performances comme
+                                celle-là, la routourne va vite tourner comme disait le philosophe boulonnais.
+                            </p>
+                            <p class="text-justify">
+                                A la septième place, c'est Ludo qui domine la seconde partie de tableau. Malgré des bons
+                                résultats sur N64 (habituel) et sur Wii (beaucoup moins habituel), il a été plombé par
+                                ses résultats sur
+                                DS et GC. Certains attendaient plus de cet ancien vainqueur qui n'a plus été sur le
+                                podium depuis
+                                2019.
+                            </p>
+                            <p class="text-justify">
+                                Bao suit à la huitième position. Quelle désillusion pour le triple vainqueur de la
+                                compétition
+                                qui obtient là son plus mauvais rang. Ses performances sur N64 ont été bonnes mais que
+                                dire de
+                                celles sur DS, Wii et même Gamecube, console sur laquelle il fût jadis si dominateur.
+                            </p>
+                            <p class="text-justify">
+                                Arrivé à ce stade, le lecteur doit être en train de s'interroger : « tiens, Scal n'a pas
+                                dû
+                                participer cette année, impossible que le tenant du titre soit tombé si bas ». Et bien
+                                que
+                                nenni, il était bel et bien là et a échoué à une piteuse 9ème place… Jamais on n'avait
+                                vu un tenant du
+                                titre si mal placé, de surcroît l'année succédant à son sacre. D'ailleurs vous
+                                remarquerez sur la
+                                photo, que même les projecteurs l'ont fui pour le laisser dans l'ombre… A lui de tout
+                                faire pour
+                                revenir dans la lumière dès l'année prochaine !
+                            </p>
+                            <p class="text-justify">
+                                Dixième et avant-dernier, notre Vix national qui récupère sa place de 2023, l'année où
+                                il avait
+                                renoué avec la compétition après 15 ans de trêve. La DS semble être une console qui lui
+                                convient
+                                puisqu'il est positif dessus en ayant même remporté une journée dessus.
+                            </p>
+                            <p class="text-justify">
+                                Pour clore ce classement, puisqu'il faut qu'il y en ait un, c'est Mathieu un
+                                nouveau
+                                venu. Faisant partie de la famille de Scal, ce dernier lui avait parlé de l'événement
+                                lors d'un repas
+                                pendant les fêtes de fin d'année (et vantant sans doute ses mérites personnels par la
+                                même
+                                occasion). Intrigué, il est venu la fleur au fusil (ou plutôt au kart) et a appris à ses
+                                dépens
+                                qu'on ne s'improvise pas joueur de Mario Kart du jour au lendemain, notamment sur les
+                                consoles
+                                les plus anciennes. Mais il a pris ses marques au fur et à mesure de la journée, en en
+                                remportant
+                                notamment une sur la fin. En espérant que ce baptême du feu ne l'a pas dégoûté, et qu'il
+                                sera
+                                partant pour confirmer, les prochaines années, les promesses aperçues lors des dernières
+                                courses.
+                            </p>
+                            <p class="text-justify">
+                                En parallèle, plusieurs nouveautés ont été introduites dans cette édition.
+                                A commencer par des peluches récompenses à conserver par respectivement le gagnant et le
+                                perdant
+                                jusqu'à l'année prochaine pour les remettre en jeu. De plus, tous les gagnants
+                                historiques ont
+                                reçu un porte-clé Mario Kart collector (David Janssen, il y en a un qui t'attend) et à
+                                partir de
+                                cette édition chaque nouveau gagnant en obtiendra un (Clément est donc le seul à en
+                                avoir 2 !!). Autre
+                                nouveauté, un concours de paris en amont de la compétition dont les côtes sont basées
+                                sur les
+                                résultats deux dernières éditions. Et si certaines côtes semblaient réalistes et
+                                acceptés de
+                                tous (notamment la victoire de Clément à 2.04), d'autres ont fait plus jaser (la côte
+                                podium de Ludo
+                                à 29 ou celle de Vix à +infini pour la victoire finale 😃). Et c'est Heddy Arab qui
+                                remporte cette
+                                compétition (à défaut d'avoir participé au tournoi en lui-même) en ayant misé sur le bon
+                                cheval,
+                                en l'occurrence Sro sur le podium (côte à 5.73).
+                            </p>
+                            <p class="text-justify">
+                                Bref, merci à tous pour cette journée bien remplie et rendez-vous l'année prochaine 😊
+                            </p>
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>4 consoles : N64, Gamecube, DS, Wii</li>
+                                    <li>Seulement 3 consoles utilisées par journée</li>
+                                    <li>11 journées de 4 courses</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer entre 2 et 4 fois sur chaque
+                                        console. </li>
+                                    <li>Egalités départagées par le nombre de 1ère place + 1 Course </li>
+                                    <li>Egalités classement final : confrontations directe et courses arc-en-ciel pour
+                                        la première place </li>
+                                </ul>
+                            </div>
+
+                            <div class="galerie-photos">
+                                <img src="resultats/MK2025_photo.JPG" alt="Photo groupe - Tournoi 2025" />
+                                <img src="resultats/MK25_tableau.jpg" alt="Tableau - Tournoi 2025" />
+                                <img src="resultats/MK25_DynamicResultats.jpg" alt="Evolution dynamique du classement - Tournoi 2025" />
+                                <img src="resultats/MKBet25_tableau.jpeg" alt="Résultats - MKbet 2025" />
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2024
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2024">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2024</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK24Resultats.png" alt="Résultats 2024" class="img-fluid rounded" />
+                        </div> -->
+
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2024"></div>
+
+                        <br>
+
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Les années passent, les cheveux grisonnent, quand ils ne sont pas déjà
+                                définitivement partis, mais le rendez-vous annuel du tournoi Mario Kart subsiste encore
+                                et toujours. Autre signe du temps
+                                qui passe, le traditionnel match de foot du matin a laissé place (exceptionnellement !)
+                                à une
+                                matinée « multi-jeux » en intérieur (dominée par notre hôte Sro) pour ménager certains
+                                corps fragilisés
+                                par les blessures ou le poids des ans.
+                            </p>
+                            <p class="text-justify">
+                                Après l'édition exceptionnelle des 20 ans de l'année dernière, retour à une format plus
+                                resserré
+                                avec 9 participants répartis sur 4 consoles (et oui on a conservé la mythique DS), qui
+                                ont mené
+                                une lutte sans merci. A noté également qu'à la demande générale, nous avons dit adieu à
+                                la (très)
+                                vieille télé de Sro, habituellement utilisée pour projeter les polygones de la N64 et
+                                responsable de la hausse des consultations d'ophtalmos en janvier en Alsace depuis de
+                                nombreuses années.
+                            </p>
+                            <p class="text-justify">
+                                Et c'est Scal qui accroche une deuxième étoile à son maillot t-shirt. Après un départ
+                                canon
+                                (8pts sur 8 lors des 4 premières journées), il a accusé le coup et a vu son avance
+                                fondre comme neige
+                                au soleil. Ses poursuivants lui grignotaient du terrain, tel Léon Marchand face à
+                                Kristof Milak
+                                («il a mal le hongrois »), mais sa pugnacité, un ultime pile-ou-face victorieux, ainsi
+                                que la prise
+                                d'un doliprane lui ont permis de conserver sa première place jusqu'au bout. L'AFLDMK
+                                (Agence
+                                française de lutte contre le dopage à Mario Kart) a étudié la légalité d'un tel procédé,
+                                mais comme ledit
+                                produit fut très répandu parmi les concurrents (autre signe du vieillissement de la
+                                population), ces
+                                plaintes furent classées sans suite. Il n'en demeure pas moins que Scal est une nouvelle
+                                fois
+                                sacré après son titre « au rabais » de 2019 (également remportée sur un pile-ou-face et
+                                sans Sro dans
+                                les participants). Nul doute que ce titre de la confirmation aura plus de saveur puisque
+                                cette
+                                fois-ci, les meilleurs joueurs étaient présents (6 anciens gagnants sur 9). Bravo à lui
+                                !
+                            </p>
+                            <p class="text-justify">
+                                A la deuxième place, Clément fait encore preuve d'une régularité hors norme (5ème podium
+                                en 6
+                                participations). Et cela s'est joué à pas grand-chose étant donné qu'avant la dernière
+                                journée
+                                il était encore en lisse pour la victoire finale. Pas de deuxième victoire après 2006,
+                                mais soyons
+                                sûr qu'il reviendra l'année prochaine, son câble bleu entre les dents pour aller
+                                chercher le titre.
+                            </p>
+                            <p class="text-justify">
+                                C'est Sro qui complète le podium, avec une compétition miroir de celle de Scal : un
+                                départ
+                                catastrophique (1pt sur 6), avant de remporter les 5 journées suivantes. La victoire
+                                finale
+                                allait donc se jouer sur DS et, hasard du calendrier, face à Scal lors de la dernière
+                                journée. Ce qui
+                                n'était pas prévu, c'est que le troisièmes larrons, Courtot, promis à un rôle de faire
+                                valoir
+                                lors de ce duel au sommet, allait battre nos deux prétendant à plate couture et s'offrir
+                                un beau
+                                baroud d'honneur. Il dira d'ailleurs aux micros, sans doute encore un peu émoussé par sa
+                                prestation,
+                                qu'il avait à cœur de « faire perdre le vainqueur ». Il n'en reste pas moins que l'ami
+                                Sro peut avoir
+                                des regrets tant il a été proche de la victoire (victoire qui le fuit depuis 2011).
+                            </p>
+                            <p class="text-justify">
+                                A la 4ème place (la place du con), on retrouve La Touz, dont les mouvements trop
+                                brusques l'ont
+                                handicapé pour conduire sur Wii (seulement 1/6), alors que ses autres performances lui
+                                auraient
+                                permis d'atteindre le sommet. Mais il se rapproche à nouveau d'un podium qui lui échappe
+                                depuis
+                                2018.
+                            </p>
+                            <p class="text-justify">
+                                Vainqueur de l'édition « All-Stars » de l'année dernière, Bao doit se contenter d'une
+                                5ème place
+                                cette année. Ses performances sur Wii et surtout sur GC, pourtant d'ordinaire sa console
+                                de
+                                prédilection, ont eu raison de ses ambitions. Il fut très longtemps à la bagarre pour la
+                                victoire mais le seul point pris lors des deux dernières journées sur GC lui a couté
+                                très cher.
+                            </p>
+                            <p class="text-justify">
+                                Il suit 3 concurrents à 8 points, départagés aux nombres de 1ères places, puis aux
+                                confrontations directes. 6ème donc, Ludo, qui a tenu son rang sur N64 mais a livré des
+                                performances moyennes
+                                sur les autres consoles. On attend mieux de cet ancien vainqueur habitué à jouer les
+                                premiers rôles.
+                            </p>
+                            <p class="text-justify">
+                                7ème, notre Courtot national, qui est allé chercher les points sur DS et sur Wii, malgré
+                                un
+                                tirage au sort qui ne l'a pas avantagé (majoritairement sur N64 et GC). Nul doute que sa
+                                démonstration
+                                lors de la dernière journée face à Scal et Sro lui donnera confiance et le poussera à
+                                aller chercher
+                                des places d'honneurs l'année prochaine.
+                            </p>
+                            <p class="text-justify">
+                                Vient maintenant le paragraphe difficile à écrire : j'ai fini la journée 8ème…. Ma plus
+                                mauvaise
+                                performance jamais réalisée (après une 6ème place en 2015). Malgré une fin de
+                                championnat
+                                réussie (5pts sur 6 lors des 3 dernières journées), mes années de règne semblent bien
+                                loin ! Tel Rafa
+                                cette année à Roland, il reste toujours une pointe de crainte dans le regard de mes
+                                adversaires lors
+                                du tirage au sort, un frémissement lorsque le speaker annonce la liste de mes années
+                                victorieuses,
+                                ainsi que des petits curieux qui viennent regarder une course ou deux, mais le niveau
+                                n'est plus
+                                ce qu'il était. Néanmoins, dans mon cas ce n'est pas demain la veille que raccrocherai
+                                les
+                                manettes, et je compte bien prendre ma revanche l'année prochaine !
+                            </p>
+                            <p class="text-justify">
+                                A la 9ème et dernière place nous retrouvons Heddy, qui a eu la bonne idée de marquer un
+                                point
+                                dès la première journée, peut-être sans savoir que cela serait son dernier. Mais cela
+                                reste toujours un
+                                plaisir de t'avoir, pour ton fair-play, ta bonne humeur (et aussi parce que sans toi je
+                                serais
+                                dernier xD)
+                            </p>
+                            <p class="text-justify">
+                                Merci à tous pour cette année et rendez vous pour la prochaine édition !
+                            </p>
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>4 consoles : N64, Gamecube, DS, Wii</li>
+                                    <li>Seulement 3 consoles utilisées par journée</li>
+                                    <li>9 journées de 4 courses</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer entre 2 et 4 fois sur chaque
+                                        console.
+                                    </li>
+                                    <li>Egalités départagées par le nombre de 1ère place + Pile/Face</li>
+                                    <li>Egalités classement final : confrontations directe et courses arc-en-ciel pour
+                                        la première place </li>
+                                </ul>
+                            </div>
+                            <div class="galerie-photos">
+                                <img src="resultats/MK2024_photo.JPG" alt="Photo groupe - Tournoi 2024" />
+                                <img src="resultats/MK24_tableau.jpg" alt="Tableau - Tournoi 2024" />
+                               <img src="resultats/MK24_DynamicResultats.jpg" alt="Evolution dynamique du classement - Tournoi 2024" />
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2023
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2023">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2023</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK23Resultats.png" alt="Résultats 2023" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2023"></div>
+
+                        <br>
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Le traditionnel tournoi Mario Kart fêtait cette année ses 20 ans d'existence ! Pour cet
+                                anniversaire, nous avons atteint le nombre record de 13 participants, grâce aux retours
+                                d'anciennes stars et la venue de quelques nouveaux. Il était donc nécessaire d'ajouter
+                                une
+                                nouvelle console, en plus des traditionnelles N64, Gamecube et Wii. La Switch ? Que
+                                nenni, nous
+                                avons opté pour la DS qui permettait de jouer à plusieurs en WiFi. Et nous avons
+                                également opté
+                                pour une compétition plus longue (12 journées) pour permettre à chacun de s'affronter et
+                                de
+                                jouer sur chaque console. Il est à noter également qu'au vu de la configuration, il
+                                était
+                                impossible de garantir que chacun joue 3 fois sur chaque console (mais entre 2 et 4
+                                fois).
+                                Ainsi, en fonction des goûts de chacun, le tirage a pu avoir un impact.
+                            </p>
+                            <p class="text-justify">
+                                Le grand gagnant de cette édition anniversaire est Bao ! Pour la deuxième année
+                                consécutive et
+                                la troisième fois en tout, il s'impose au terme d'un parcours excellent malgré des
+                                difficultés
+                                sur la DS. C'est finalement grâce à la règle « du nombre de premières places » qu'il
+                                s'impose
+                                face à Clément qui a le même nombre de points. Ce dernier a fait preuve une nouvelle
+                                fois d'une
+                                régularité remarquable et peut en vouloir à cette fameuse « règle » Elle sera peut-être
+                                amenée à
+                                évoluer à l'avenir mais elle l'empêche d'accrocher une deuxième victoire après celle de
+                                2006, à
+                                l'époque où il était le jeune prodige de 13 ans promis à une grande carrière et un gros
+                                palmarès
+                                !
+                            </p>
+                            <p class="text-justify">
+                                C'est cette fameuse règle qui me permet d'accrocher la 3ème place au nez et (surtout) à
+                                la barbe
+                                de Courtot. J'ai réussi un perfect sur DS mais je peine à retrouver mon niveau d'antan
+                                sur GC.
+                                Courtot quant à lui est toujours aussi clinique sur Wii, et s'est même trouvé une
+                                nouvelle
+                                chouchoue avec la DS. Cela, combiné à un bon tirage qui ne l'a fait jouer que 2 fois sur
+                                N64 et
+                                GC, lui a permis d'égaler le meilleur classement de sa carrière (4ème en 2012).
+                            </p>
+                            <p class="text-justify">
+                                A la 5ème place, nous retrouvons Scal, vainqueur de la dernière édition du monde
+                                d'avant. Son
+                                total famélique sur N64 lui a sans doute empêché de rêver plus grand.
+                            </p>
+                            <p class="text-justify">
+                                La Touz suit à la 6ème place, rang un peu décevant vu le pédigrée de ce concurrent. Mais
+                                depuis
+                                quelques éditions, il enchaîne les performances correctes mais sans plus, qui le
+                                condamnent au
+                                ventre mou.
+                            </p>
+                            <p class="text-justify">
+                                A la 7ème place, c'est Ludo, qui n'a pas apprécié l'ajout de la DS. Et même sur la N64,
+                                il a été
+                                moins performant que d'habitude (rappelez-vous son 100% réussi l'année dernière). Au
+                                sujet de la
+                                N64, beaucoup de gens se sont plaints de la qualité de la petite télé dédiée à la N64,
+                                qui ne
+                                mettait pas assez en valeur la qualité de ses pixels. Pour tout vous dire, cette télé
+                                est
+                                tellement sombre que sur certains circuits on n'y voyait quasiment rien. Et dans cette
+                                version,
+                                pas de Chomp d'aveugle pour nous aider, seulement notre mémoire ! Peut-être que Sro
+                                daignera
+                                changer de télé pour la prochaine fois qui sait…
+                            </p>
+                            <p class="text-justify">
+                                Sro quant à lui a terminé à la 8ème place, avec de bonnes performances sur sa Gamecube
+                                adorée,
+                                ainsi que sur DS. Mais que les sommets semblent loin pour le triple tenant vainqueur de
+                                la
+                                compétition !
+                            </p>
+                            <p class="text-justify">
+                                A la 9ème position vient Carlino qui comme à son habitude a été bon sur N64 et un peu
+                                moins
+                                ailleurs (malgré un pull de Noël du plus bel effet qui aurait pu lui valoir quelques
+                                points en
+                                plus)
+                            </p>
+                            <p class="text-justify">
+                                A la 10ème place et juste au-dessus de la ligne de flottaison, on retrouve Vix qui
+                                faisait, à
+                                l'occasion de cette édition anniversaire, son retour à la compétition pour la première
+                                fois
+                                depuis le lycée ! Il a défendu crânement ses chances en obtenant même 2 victoires lors
+                                de son
+                                parcours.
+                            </p>
+                            <p class="text-justify">
+                                Weibel revenait également en guest star, des années après avoir raccroché les manettes.
+                                Ancien
+                                bon joueur de Mario Kart (à l'époque des jeudis midi rue Magenta), notre Ronaldo
+                                alsacien n'a
+                                pas eu la même pointe de vitesse que son idole et finit à la 11ème place.
+                            </p>
+                            <p class="text-justify">
+                                A la fin du classement, on retrouve Loïc (12ème) et Heddy (13ème), les petits nouveaux
+                                de cette
+                                édition qui ont mené une lutte acharnée (mais dans la bonne humeur) pour tenter
+                                d'échapper à la
+                                dernière place. Ils ont pu constater qu'on n'atteint pas le niveau de 20 ans
+                                d'expérience en une
+                                demi-journée. Mais j'espère qu'ils sont prêts à revenir l'année prochaine pour en
+                                découdre.
+                            </p>
+                            <p class="text-justify">
+                                Voilà ce qui clôt cette édition très particulière.
+                                Pour terminer, voici quelques statistiques en vrac sur ces 20 ans (à noter que quelques
+                                informations des éditions datant d'avant 2012 ont été égarées) :
+                            </p>
+                            <ul>
+                                <li>19 éditions</li>
+                                <li>Au moins 26 participants différents</li>
+                                <li>7 vainqueurs différents</li>
+                                <li>Je suis le seul à avoir participé à toutes les éditions (Sro manque ce record à
+                                    cause de
+                                    sa gastro foudroyante de 2019)</li>
+                                <li>Clément est le participant le plus régulier avec 4 podiums lors de ses 4
+                                    participations</li>
+                                <li>La Touz est le seul à avoir atteint la 2ème place sans n'avoir remporté aucune
+                                    édition (et
+                                    il l'a fait 3 fois !)</li>
+                            </ul>
+                            <p class="text-justify">
+                                Je ne suis pas certain qu'on s'imaginait cela lorsqu'en 2003 nous avons eu cette idée
+                                avec Sro.
+                                En tout cas, merci à tous et on est reparti pour vingt autres années ! A l'année
+                                prochaine 😊
+                            </p>
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>4 consoles : N64, Gamecube, DS, Wii</li>
+                                    <li>12 journées de 4 courses</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer entre 2 et 4 fois sur chaque
+                                        console.
+                                    </li>
+                                    <li>Egalités départagées par le nombre de 1ère place + Pile/Face</li>
+                                    <li>Egalités classement final : confrontations directe</li>
+                                </ul>
+                            </div>
+                            <div class="galerie-photos">
+                                <img src="resultats/MK2023_photo.jpg" alt="Photo groupe - Tournoi 2023" />
+                                <img src="resultats/MK23_tableau.jpg" alt="Tableau - Tournoi 2023" />
+                                <img src="resultats/MK23_DynamicResultats.jpg" alt="Evolution dynamique du classement - Tournoi 2023" />
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2022
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2022">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2022</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK22Resultats.png" alt="Résultats 2022" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2022"></div>
+
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Après 2 années de pause, le grand évènement sportif de la fin d'année est de retour : le
+                                tournoi
+                                Mario Kart ! Même dispositif que les autres années, 3 consoles (N64, GameCube, Wii) et 9
+                                participants qui
+                                allaient en débattre pour succéder à l'usurpateur Scal (qui aura du coup garder son
+                                titre 3
+                                ans).
+                            </p>
+                            <p class="text-justify">
+                                Et c'est Bao qui s'impose, pour la deuxième fois après 2008 (plus grande durée entre 2
+                                titres),
+                                au terme du lutte acharnée et d'un dénouement à suspense à faire pâlir la soirée
+                                qatarienne du
+                                18 décembre. En effet, pour la première fois Bao et Sro étaient à égalité parfaite au
+                                terme de
+                                la compétition. Ils ont donc dû se départager en faisant une course en tête à tête sur
+                                chaque
+                                console. Et c'est après une chute de l'ami Sro dans le dernier tour de la route
+                                arc-en-ciel N64
+                                (« On ne peut pas tomber sur ce circuit » dixit Carlino) que Bao peut enfin jubiler et
+                                lâcher un
+                                « Ahhhh » de contentement qui appartient déjà à l'histoire.
+                            </p>
+                            <p class="text-justify">
+                                Les regrets sont du côté de l'ami Sro qui, bien avant ce duel arc-en-ciel avait effectué
+                                un
+                                départ canon en remportant les 4 premières journées (sur 9). Deux dernières journées
+                                ratées
+                                (c'est sûr que quand le niveau de la concurrence augmente, c'est plus compliqué !;)) et
+                                il s'est
+                                retrouvé embarqué dans ce dénouement aussi mythique qu'improbable.
+                            </p>
+                            <p class="text-justify">
+                                Je complète le podium malgré un début de compétition très difficile. Mais la decima se
+                                refuse
+                                toujours à moi…
+                            </p>
+                            <p class="text-justify">
+                                Vient ensuite le ventre mou constitué de Ludo, La Touz et Scal. Notons que Ludo est le
+                                seul à
+                                réussir l'exploit de faire un 100% sur une console (la N64 en l'occurance). La Touz qui
+                                était
+                                venu avec des ambitions et qui avait bien débuté n'a finalement pas réussi à visé plus
+                                haut que
+                                ce rang médian ( 😉). Scal quant à lui ne parvient pas à réitérer l'exploit de 2019 et
+                                finit à
+                                une place plus en phase avec ses performances des années passées. A ce niveau-là, le
+                                plus dur
+                                est de confirmer, et il l'a appris à ses dépens…
+                            </p>
+                            <p class="text-justify">
+                                Dans le bas du tableau, Courtot arrive à surnager grâce à son très bon niveau sur le
+                                Wii.
+                                Déception en revanche pour Carlino pour qui sa console chouchou (la N64) n'a pas réussi
+                                à
+                                compenser sa performance calamiteuse sur GameCube (le seul 0% de la compétition !).
+                                Johnny ferme
+                                la marche mais se démarque par une régularité exemplaire sur les 3 machines !
+                            </p>
+                            <p class="text-justify">
+                                C'est tout pour cette année, mais 2023 marquera l'anniversaire des 20 ans de la
+                                compétition, et
+                                il se murmure qu'à cette occasion un All Star Game serait en préparation…. A l'année
+                                prochaine !
+                            </p>
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>3 consoles : N64, Gamecube, Wii</li>
+                                    <li>9 journées de 4 courses</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.
+                                    </li>
+                                    <li>Egalités départagées par le nombre de 1ère place + Pile/Face</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2019
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2019">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2019</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK19Resultats.png" alt="Résultats 2019" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2019"></div>
+
+                        <br>
+                        <div class="article-content article-collapsed">
+
+
+
+                            <p class="text-justify">
+                                Voici les résultats de notre tournoi annuel de Mario Kart. Cette année, notre ami Sro a
+                                dû
+                                déclarer forfait, non pas à cause de la soirée de la veille mais suite à une gastro
+                                foudroyante
+                                (c'est peut-être cela vieillir…).
+                            </p>
+                            <p class="text-justify">
+                                Concernant les résultats, c'est une première historique, puisque tout le podium est à
+                                égalité de
+                                points (le top 5 se tient en 1 petit point). Pour rappel en cas d'égalité, c'est le
+                                nombre de
+                                journées gagnées qui départagent les concurrents.
+                            </p>
+                            <p class="text-justify">
+                                Et cette année, nous avons un nouveau vainqueur en la personne de Scal, qui s'est imposé
+                                sur le
+                                fil, en coiffant tout le monde sur la ligne d'arrivée. Son parcours parfait sur GC ne
+                                suffisant
+                                pas, il a dû aller chercher ses premiers (et seuls) points sur la N64 lors de la
+                                dernière
+                                journée, et c'est à l'issue d'un dernier pile ou face gagné, qu'il s'est octroyé sa
+                                première
+                                couronne. Belle performance de sa part, lui qui n'avait jamais fait mieux que 3ème et
+                                encore ce
+                                n'était arrivé qu'une seule fois depuis la « réforme des trois consoles » de 2012, lors
+                                de
+                                l'édition 2016 (l'édition atypique à seulement 7 concurrents et sans N64).
+                            </p>
+                            <p class="text-justify">
+                                En deuxième position, à égalité de point, nous retrouvons Bao qui n'est vraiment pas
+                                passé loin
+                                d'accrocher une deuxième étoile sur sa manette, 11ans après la première. Il faut
+                                remonter à 2012
+                                pour trouver une trace de Bao si bien classé. Ce sont ses mauvaises performances sur Wii
+                                qui lui
+                                auront coûté le sacre.
+                            </p>
+                            <p class="text-justify">
+                                C'est Ludo qui complète le podium, encore à égalité de points. Longtemps en tête, il n'a
+                                pas
+                                réussi à remporter une seule des quatre dernières journées (sur GC et Wii). Néanmoins,
+                                c'est le
+                                seul participant à n'avoir jamais fini dernier lors d'aucune des journées. Bravo à lui,
+                                mais la
+                                règle en cas d'égalité favorise les gagnants, pas les non-perdants…
+                            </p>
+                            <p class="text-justify">
+                                Au pied du podium La Touz et moi sommes à égalité parfaite (je me suis mis au-dessus,
+                                car en
+                                confrontation directe je suis devant). La Touz a effectué un très beau parcours étant
+                                même en
+                                tête à une journée de la fin. Mais une sortie de route lors de la dernière journée sur
+                                GC
+                                (contre Bao et Carlino) lui coûte le podium. Preuve de sa régularité sur les dernières
+                                années,
+                                4ème est sa pire performance depuis 2014 (absent en 2017). C'est sans surprise le joueur
+                                le plus
+                                régulièrement sur le podium à n'avoir jamais inscrit son nom au palmarès de la
+                                compétition.
+                            </p>
+                            <p class="text-justify">
+                                Pour ma part, la decima devra attendre. Je m'arrête à 3 victoires consécutives
+                                (2016-2018),
+                                record égalé avec Sro (2009-2011) et moi-même (2003-2005 et 2012-2014). Des performances
+                                trop
+                                mauvaises sur GC auront eu raison de mes espoirs de record. Je tiens à souligner qu'en
+                                cas de
+                                victoire au pile ou face de la dernière journée contre Scal, j'aurais été premier
+                                ex-aequo avec
+                                Bao… nul doute que cette règle va changer à l'avenir
+                            </p>
+                            <p class="text-justify">
+                                A la sixième place, on trouve Wanack qui fait son retour dans le tournoi pour la
+                                première fois
+                                depuis 2012, où il avait livré une performance sensiblement similaire (7/12).
+                            </p>
+                            <p class="text-justify">
+                                En dessous de la zone rouge, on retrouve le Carlino, toujours à l'aise sur sa N64 de
+                                prédilection, même si on pouvait espérer mieux que ces 50% (contre 63% et 83% les deux
+                                dernières
+                                années), mais un peu moins sur les autre consoles.
+                            </p>
+                            <p class="text-justify">
+                                A l'avant-dernière place c'est notre Courtot national, qui présente une belle polarité
+                                dans ses
+                                résultats (83% sur Wii, 0% ailleurs), alors que l'an passé il était parvenu à décrocher
+                                des
+                                points sur chaque console. Ses 5ème place de 2013 et 4ème de 2012 (mais en jouant
+                                majoritairement sur Wii) semblent bien loin…
+                            </p>
+                            <p class="text-justify">
+                                Pour sa première participation, Yvan ferme la marche. Nul doute que l'expérience acquise
+                                cette
+                                année servira pour les prochaines éditions ;)
+                            </p>
+                            <p class="text-justify">
+                                Merci à tous et à l'année prochaine, pour une édition qui tentera d'apporter quelques
+                                nouveautés…
+                            </p>
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>3 consoles : N64, Gamecube, Wii</li>
+                                    <li>9 journées de 4 courses</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.
+                                    </li>
+                                    <li>Egalités départagées par le nombre de 1ère place + Pile/Face</li>
+                                    <li>Egalités classement final : confrontations directe et courses arc-en-ciel pour
+                                        la première place </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2018
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2018">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2018</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK18Resultats.png" alt="Résultats 2018" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2018"></div>
+
+                        <br>
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Voici le classement de la 16ème édition du tournoi Mario kart, événement incontournable
+                                du Sro
+                                day, point d'orgue des vacances de fin d'année depuis maintenant 15 ans !
+                                Format habituel, avec 9 participants et 3 consoles (N64, GC et Wii).
+                            </p>
+                            <p class="text-justify">
+                                Et pour la 9ème fois, j'ai décroché la victoire, en livrant une copie sans coup d'éclat
+                                (aucun
+                                100%) mais d'une régulière implacable. Ainsi, depuis 2012, seul Ludo est parvenu en 2015
+                                à
+                                interrompre ma série de victoire qui me voit viser la Decima l'année prochaine.
+                            </p>
+                            <p class="text-justify">
+                                C'est ce même Ludo qui finit 2ème et qui marque son retour au premier plan, après des
+                                années
+                                noires post titre (6ème et 5ème). C'est en partie grâce à un grand taux de réussite sur
+                                Wii,
+                                console habituellement maudite pour lui (c'est seulement la deuxième fois depuis 2014
+                                qu'il
+                                dépasse les 50% sur cette console.
+                            </p>
+                            <p class="text-justify">
+                                En 3ème vient ensuite la Touz, longtemps grand favori pour la seconde place. En effet à
+                                2
+                                journées de la fin, on entendait scander dans les travées de la rue Laurent : « à part
+                                sur Wii,
+                                j'ai fait un sans-faute ». Mais deux duels perdus contre Ludo et un zéro pointé à la
+                                dernière
+                                journée sur GC ont eu raison de ses espoirs de seconde place (qu'il avait atteint en
+                                2016, 2015
+                                et 2013). Cela reste tout de même une bonne performance et il apparaît comme étant le
+                                joueur à
+                                côtoyer le plus souvent le haut des classements sans n'avoir jamais été titré. Anomalie
+                                à
+                                réparer l'an prochain ?
+                            </p>
+                            <p class="text-justify">
+                                Au pied du podium (mais à égalité de point avec la Touz), à la place du c**, on retrouve
+                                le
+                                Scal. Auteur d'une prestation solide (notamment un 100% sur GC) et qui signe sa deuxième
+                                meilleure performance après une 3ème place (mais sur 7 participants) en 2016. Plus
+                                souvent
+                                habitué des ventres mous, il devra vaincre son Némésis, la N64, pour espérer décrocher
+                                le graal.
+                            </p>
+                            <p class="text-justify">
+                                En 5ème et toujours dans le même mouchoir de poche de 10 pts, on retrouve Bao, ancien
+                                lauréat et
+                                3ème l'année dernière. Sans parler de contre-performance, on peut attendre mieux d'un
+                                joueur de
+                                ce pédigrée, surtout quand on voit de quoi il capable sur GC.
+                            </p>
+                            <p class="text-justify">
+                                En 6ème vient le Carlino, fan de la 64 bits de Nintendo et de la petite télé mais qui a
+                                peiné à
+                                confirmer sur les autres supports.
+                            </p>
+                            <p class="text-justify">
+                                Passons sous la zone de flottaison pour parler de l'ami Sro. Après une prometteuse
+                                seconde place
+                                l'année dernière qui laissait présager un retour aux affaire pour le triple vainqueur de
+                                la
+                                compétition, il s'est complètement écroulé cette année (à l'image de son club de cœur)
+                                pour
+                                signer sa pire performance historique (jamais il n'avait été 3ème en partant de la fin).
+                            </p>
+                            <p class="text-justify">
+                                Avant-dernier, notre Courtot national, qui signe un sans-faute sur la Wii mais qui ne
+                                grappille
+                                qu'un seul point sur les deux autres consoles confondues. Même si il est habitué à mieux
+                                performer sur cette console, c'est la première fois que les écarts sont si grands.
+                            </p>
+                            <p class="text-justify">
+                                Pour finir ce classement, nous retrouvons Johnny qui, délaissé par ses compagnons
+                                d'infortune
+                                (on pense à Benoît en 2014 ou le maître Hamdoune l'année dernière), n'a acquis que 3
+                                petits
+                                points (2 pris à Courtot et 1 à Sro).
+                            </p>
+                            <p class="text-justify">
+                                Voilà gageons que la prochaine édition réserve des surprises, avec peut-être une formule
+                                revisitée ou alors le retour d'anciennes gloires de la compétition (Clément ?).
+                                A l'année prochaine !
+                            </p>
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>3 consoles : N64, Gamecube, Wii</li>
+                                    <li>9 journées de 4 courses</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.
+                                    </li>
+                                    <li>Egalités départagées par le nombre de 1ère place + Pile/Face</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2017
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2017">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2017</h3>
+                        <!-- 
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK17Resultats.png" alt="Résultats 2017" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2017"></div>
+
+                        <br>
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+
+                                Vous l’attendiez avec impatience, peut-être même avec la crainte qu’il ne vienne pas
+                                (ils ont passé l’âge... bla bla bla…) et bien non, voici, avec un peu de retard, le
+                                compte-rendu de notre tournoi Mario Kart annuel.
+                                Après une édition 2016 marquée par de multiples forfaits, nous étions cette année
+                                suffisamment nombreux pour repasser à 3 consoles. Cela implique le retour de la N64,
+                                pour le plus grand bonheur des amoureux du pixel, mais pas forcément pour celui de nos
+                                yeux.</p>
+                            <p class="text-justify">Cette 15ème édition a marqué le retour au premier plan de trois
+                                anciens vainqueurs, à
+                                savoir Bao, Sro et moi-même. J’ai pu décrocher mon 8ème succès, le 5ème en 6 années
+                                depuis la fin du monopole de la Gamecube sur le Sro day, avec notamment un taux de
+                                réussite anormalement haut sur la N64. Cette même console qui a brisé (en plus des
+                                rétines de tous les joueurs) les rêves de gloire de l’ami Sro et de Bao, pourtant très
+                                performants sur les supports plus récents. Néanmoins, les deuxième et troisième places
+                                de Sro et Bao sont un petit événement puisqu’elles marquent un retour aux affaires de
+                                ces deux anciennes gloires. En effet, si la disette de podium n’a duré que 3 ans pour
+                                Bao, il faut remonter à 2011 pour retrouver une trace de Sro dans le tiercé gagnant.
+                                L’histoire ne dit pas si c’est son bonus de sommeil obtenu en faisant l’impasse sur le
+                                sport du matin (réveil tardif…) qui lui a permis de retrouver ces sommets inconnus
+                                depuis l’introduction des karts à un seul pilote.</p>
+                            <p class="text-justify">Au pied du podium, Aubin, un nouveau venu qui a montré que malgré
+                                son inexpérience de la
+                                compétition, il ne comptait pas se faire rouler sur les pieds.
+                                A la cinquième place, Ludo, vainqueur il y a deux ans, qui devait se ressaisir après une
+                                édition 2016 loin de ses standards habituels. Le retour dans la course de sa console
+                                préférée y est pour beaucoup, tant ce joueur semble réfractaires aux consoles sorties ce
+                                millénaire.</p>
+                            <p class="text-justify">Scal, quant à lui, se contente de figurer dans le ventre mou du
+                                classement avec une 6ème
+                                place honorable compte tenu de ses exploits de la veille au soir.
+                                Juste au-dessus de la zone de flottaison, le Courtot, qui nous avait habitué à de
+                                meilleurs résultats wiimote en main (il avait réalisé un 100% en 2013), avec cette année
+                                son plus faible score jamais réalisé sur cette console.</p>
+                            <p class="text-justify">Vient ensuite Carlino, qui confirme ses bonnes performances sur la
+                                vétérane de Nintendo,
+                                mais qui reste un peu juste sur les deux autres consoles.
+                                Avant-dernier, Johnny n’est pas loin du groupe mais semble se heurter à un plafond de
+                                verre qui l’empêche de dépasser cette place (3 fois sur 4 avant dernier, mais avec à
+                                chaque fois un autre participant derrière lui).</p>
+                            <p class="text-justify">En queue de peloton, le Hamdoune, qui n’avait pas les yeux en face
+                                des roues, signe le
+                                record du plus faible nombre de points jamais enregistré.</p>
+                            <p class="text-justify">A l’année prochaine </p>
+
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>3 consoles : N64, Gamecube, Wii</li>
+                                    <li>9 journées de 4 courses</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.
+                                    </li>
+                                    <li>Egalités départagées par le nombre de 1ère place + Pile/Face</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2016
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2016">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2016</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK16Resultats.png" alt="Résultats 2016" class="img-fluid rounded" />
+                        </div> -->
+
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2016"></div>
+
+                        <br>
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">Avec un peu de retard, voici le compte-rendu de notre tournoi Mario
+                                Kart annuel.
+                                Cette année, Bowser futé annonçait un trafic fluide sur les autoroutes Toad dans le sens
+                                des
+                                départs (canon ?) et il ne se trompait pas puisqu’il y a eu seulement 7 karts (/moto
+                                pour le
+                                famous tricheur) au départ de notre 15ème édition du tournoi Mario Kart.</p>
+                            <p class="text-justify">Et dans ce contexte, j’ai réussi à récupérer ma couronne qui m’avait
+                                échappée lors de la
+                                dernière édition. Après avoir fait le plein de points jusqu’à la mi-parcours, il m’a
+                                suffi
+                                de contenir le retour de mes poursuivants à l’aide de peaux de bananes et autres cadeaux
+                                piégés afin de m’envoler vers le 7ème sacre.</p>
+                            <p class="text-justify">Derrière, la lutte pour le podium a été acharnée, tout s’étant joué
+                                lors de la dernière
+                                journée, et c’est la Touz qui finit dauphin, pour la deuxième année consécutive (la 3ème
+                                en
+                                quatre ans). Après des débuts timides, il a réussi à hausser son niveau de pilotage pour
+                                finir en Bullet Bill de canon.</p>
+                            <p class="text-justify">Le podium est complété par Scal qui a longtemps semblé pouvoir
+                                accrocher une première étoile
+                                à son palmarès, surtout à partir du moment où il a commencé à choisir une moto sur Wii
+                                (à la
+                                place des karts imposés) qui lui conférait un avantage certain. Selon ses dires, cette
+                                inversion était bien évidemment involontaire et était plutôt à mettre sur le dos de sa
+                                maladresse légendaire. Néanmoins, de nombreux coureurs ne semblaient pas croire à cette
+                                version des faits et il a longtemps été question de lui infliger une pénalité.
+                                L’histoire ne
+                                dit pas si ce sont ces critiques ou alors la pression de la fin du tournoi qui l’ont
+                                conduit
+                                à s’écrouler dans les dernières courses…</p>
+                            <p class="text-justify">Au pied du podium, vient l’ami Sro, qui comme à son habitude, a
+                                livré une copie très propre
+                                sur GC mais qui a laissé filer beaucoup de points sur Wii. Il faut remonter à 2011 pour
+                                trouver une trace du Sro sur le podium (il était alors en période de pleine domination
+                                avec
+                                un triplé consécutif sur 2009-2011, ainsi que deux 2ème places en 2007-2008). Cette
+                                époque,
+                                où rappelons le seule la GC était utilisée, semble bien loin aujourd’hui…</p>
+                            <p class="text-justify"> A la cinquième place, on retrouve un autre ancien vainqueur en la
+                                personne de Bao, qui ne
+                                parvient plus à retrouver sa maîtrise d’antan sur la console 128 bits. Ainsi malgré un
+                                bon
+                                score sur Wii, il ne pouvait difficilement prétendre à une meilleure place.
+                                Vient ensuite Ludo qui n’a pas réussi à conserver son titre acquis l’année dernière. Il
+                                regrettera longtemps l’absence de la N64, sa plate-forme de prédilection. Même si sa
+                                disparition semble inévitable, rien ne dit qu’elle ne reviendra pas dans les prochaines
+                                éditions pour un dernier tour de piste si le nombre de participants le permet.</p>
+                            <p class="text-justify">Et en queue de peloton, on retrouve Johnny qui, abandonné par ses
+                                camarades d’infortune
+                                habituels (Alej, Courtot, Hamdoune…) n’a pourtant pas démérité en livrant de belles
+                                courses,
+                                souvent gâchées par un Chomp affamé ou encore un pingouin trop béliqueux.</p>
+                            <p class="text-justify">Merci à tous et on se retrouve l’année prochaine en espérant être
+                                plus nombreux !</p>
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>Gamecube, Wii</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.
+                                    </li>
+                                    <li>Egalité départagée par le nombre de 1ère place + Pile/Face</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2015
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2015">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2015</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK15Resultats.png" alt="Résultats 2015" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2015"></div>
+
+                        <br>
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">Chaque année, après le foie gras mais avant le champagne, a lieu le
+                                traditionnel tournoi Mario Kart. Même format que les précédentes éditions, 10 joueurs
+                                plus
+                                ou
+                                moins aguerris s’affrontaient sur les 3 consoles multi-joueurs historiques de la marque
+                                du
+                                plombier moustachu, avec comme seule assurance, celle de jouer tous le même nombre de
+                                fois
+                                sur
+                                chaque plateforme.</p>
+                            <p class="text-justify">Cette année a vu le triomphe de Ludo, habitué aux places de choix
+                                depuis
+                                quelques éditions, qui
+                                a dominé cette édition de la tête et des épaules. Il rentre ainsi dans le clan très
+                                fermé
+                                des
+                                vainqueurs du tournoi qui compte désormais 6 membres. Grosse performance également de La
+                                Touz
+                                avec une belle 2ème place. Il regrettera surement longtemps son passage à vide en milieu
+                                de
+                                concours (des témoins dans les travées du 28 rue Laurent avouent l’avoir entendu se
+                                plaindre
+                                de
+                                sa « première perte de points » lors de la 4ème journée). Il a su néanmoins se ressaisir
+                                et
+                                égale sa meilleur performance en carrière datant de 2013. Le podium est complété par
+                                Clément
+                                qui
+                                perd une place au classement par rapport à l’année dernière mais qui reste une valeur
+                                sûre
+                                de
+                                cette compétition. Depuis son titre en 2006, il a su continuer à travailler pour se
+                                maintenir à
+                                un très haut niveau (il y a toujours fini sur le podium).</p>
+                            <p class="text-justify">De la 4ème à la 6ème place, on retrouve des anciens vainqueurs du
+                                tournoi, avec dans l’ordre
+                                Bao, Sro et moi. Nous avons des ennemis bien identifiés qui ont plombé nos résultats (la
+                                Wii
+                                pour Bao et moi, la N64 et la soirée arrosée la veille pour Sro…). C’est d’ailleurs la
+                                première
+                                fois depuis la création du tournoi qu’aucun de nous trois n’arrive à terminer à l’une
+                                des
+                                deux
+                                premières places. Simple sortie de route Arc-en-ciel ou bien un vent nouveau
+                                souffle-t-il
+                                sur le
+                                royaume Champignon ? Réponse l’année prochaine.</p>
+                            <p class="text-justify">Premier non relégable, Scal, n’est plus que l’ombre du pilote qu’il
+                                était jadis. Il tire en
+                                effet une grande partie de ses points aux mauvaises performances de Hamdoune puisqu’ils
+                                se
+                                sont
+                                affrontés 4 fois pour autant de victoire de notre As de l’organisation. Sous la ligne de
+                                flottaison, on retrouve Courtot qui une fois encore réussit de très belles performances
+                                wiimotes
+                                en main, mais qui est incapable de confirmer sur les autres plateformes. Avant-dernier,
+                                Carlino
+                                revenait après quelques années d’absence mais le manque de pratique s’est fait
+                                cruellement
+                                ressentir même sur sa N64 de prédilection. Et pour finir le Hamdoune, Lakitu rouge de ce
+                                classement, qui après une entame catastrophique a déclaré forfait pour attraper son
+                                train et
+                                partir loin des Déserts Sec-Sec et autres prairies Meuh-Meuh.</p>
+                            <p class="text-justify">Merci à tous et l’année prochaine pour la 15ème édition !</p>
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>N64, Gamecube, Wii</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.
+                                    </li>
+                                    <li>Egalité départagée par le nombre de 1ère place + Pile/Face</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2014
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2014">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2014</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK14Resultats.png" alt="Résultats 2014" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2014"></div>
+
+                        <br>
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Voici les résultats de la 12ème édition du tournoi Mario Kart, avec cette fois 11
+                                concurrents
+                                répartis sur les 3 consoles habituelles. J'ai réussi à m'imposer pour la troisième fois
+                                de
+                                suite, égalant ainsi la performance du Sro sur la période 2009-2011, lorsque la seule
+                                console
+                                utilisée était la Gamecube. Cette victoire ne fut pas sans peine, puisqu'elle fut
+                                acquise lors
+                                de la dernière course avec un petit demi-point d'avance sur Clément. Vainqueur sur
+                                Gamecube en
+                                2006, il était de retour pour récupérer sa couronne, mais l'ironie du destin voulut que
+                                ce soit
+                                la console qui l'avait mené au sommet qui causa sa perte lors de cette édition.
+                                Egalement ancien
+                                vainqueur, à une époque où les arrêts aux stands ne se faisant pas à la bière, Bao vient
+                                compléter le podium mais il regrettera longtemps ses performances sur Wii sans
+                                lesquelles il
+                                aurait pu viser plus haut.
+                            </p>
+                            <p class="text-justify">
+                                Au pied du podium, on retrouve la Touz qui retrouve une place plus
+                                conforme à ses habitudes. A lui de montrer l'année prochaine que sa seconde place de
+                                l'an
+                                dernier n'était pas un exploit sans lendemain. A la 5ème place arrive Sro, premier d'un
+                                peloton
+                                de 5 personnes qui se tiennent en deux points, qui rencontre toujours des difficultés à
+                                s'adapter à la petite et grande sœur de la Gamecube. A égalité de points, Ludo se
+                                retrouve
+                                éjecté du podium qu'il squattait depuis 2 ans, en raison de performances qui se
+                                dégradent à
+                                mesure que les pixels à l'écran augmentent. En voilà un qui ne doit pas être impatient
+                                qu'on
+                                ajoute la Wii U à la liste des consoles jouables !
+                            </p>
+                            <p class="text-justify">
+                                Ensuite viennent 3 personnes à égalité de points, à commencer par Courtot, qui réalise
+                                son plus
+                                mauvais score sur la Wii depuis 3 ans,
+                                mais ses meilleurs sur les deux autres consoles ! Egalement à 19.5 points, Bimbos qui sa
+                                première fois s'est bien défendu. Preuve qu'il faudra compter sur lui pour les années à
+                                venir.
+                                Scal clôt ce triumvirat. Celui qui avait décidé de faire l'impasse l'année dernière pour
+                                mieux
+                                préparer cette édition a encore du travail à fournir, notamment pour appréhender les
+                                consoles
+                                autres que son cube de prédilection.
+                            </p>
+                            <p class="text-justify">
+                                A l'avant-dernière place, on retrouve Johnny, qui n'avait
+                                pas caché son ambition, de ne pas finir dernier. Objectif atteint, puisque la dernière
+                                place
+                                revient à Benoit, nouveau participant, qui après un départ en canon, notamment sur Wii,
+                                s'est
+                                vite pris quelques bananes. Le tournoi Mario Kart est plus une route Arc-en-ciel qu'un
+                                Baby
+                                Park, il faut savoir gérer ses efforts et ses objets pour ne pas finir faire de sorties
+                                de piste
+                                passé le premier tour.
+                            </p>
+                            <p class="text-justify">
+                                Merci à tous et à l'année prochaine, avec pour objectif d'être suffisamment nombreux
+                                pour
+                                rajouter une nouvelle console !
+                            </p>
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>N64, Gamecube, Wii</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.
+                                    </li>
+                                    <li>Egalité départagée par le nombre de 1ère place + Pile/Face</li>
+                                </ul>
+                            </div>
+
+                            <div class="galerie-photos">
+                                <img src="resultats/MK14_tableau.jpg" alt="Tableau - Tournoi 2014" />
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2013
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2013">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2013</h3>
+                        <!-- 
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK13Resultats.png" alt="Résultats 2013" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2013"></div>
+
+                        <br>
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Voici les résultats tant attendus du tournoi Mario Kart 2013 (11ème édition).
+                                Nous étions 9 joueurs et le format était le même que l'année dernière avec la présence
+                                de 3
+                                consoles (Wii, GC, N64).
+                            </p>
+                            <p class="text-justify">
+                                Cette version me convient bien puisque je suis parvenu à conserver mon titre acquis
+                                l'année dernière. Mais la lutte a été acharnée, puisqu'il a fallu attendre un faux pas
+                                de la
+                                Touz à la dernière journée (sur Wii face au redoutable Courtot). Piqué au vif par les
+                                critiques
+                                et railleries après sa place au fin fond du classement l'année dernière, il est revenu
+                                avec
+                                d'autres intentions et comme il aimait le rappeler après chacune de ses victoires,
+                                nourrissait
+                                de grandes ambitions pour cette édition. Ludo complète le podium, comme l'année dernière
+                                en
+                                présentant une grande régularité et un quasi sans faute sur N64 (son seul point perdu
+                                est sur un
+                                pile ou face).
+                            </p>
+                            <p class="text-justify">
+                                Aux 4 et 5ème places, Sro et Courtot ont la particularité d'être les seuls à
+                                avoir réussi un 100% sur leur console de prédilection. On peut imaginer que le
+                                classement du Sro
+                                aurait été différent si le tournoi était, comme il y a quelques années, uniquement sur
+                                GC. Puis
+                                vient la Cave qui peut nourrir des regrets puisqu'il était premier à la fin de la 5ème
+                                journée,
+                                mais la pression due à la surexposition de ses performances l'a empêché de faire la fin
+                                de
+                                tournoi escomptée. La grosse déception de cette édition est sans nul doute
+                                l'antépénultième
+                                place de Bao, ancien vainqueur du tournoi, qui peine à concrétiser les espoirs placés en
+                                lui.
+                            </p>
+                            <p class="text-justify">
+                                Johnny, pour sa première participation, a montré de belles choses par intermittence et
+                                devra
+                                confirmer l'année prochaine. La dernière place est occupée par Alej qui n'arrive pas
+                                décidément
+                                pas à apprivoiser la N64 et ses polygones apparents.
+                            </p>
+                            <p class="text-justify">
+                                Merci à tous et à l'année prochaine
+                            </p>
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>N64, Gamecube, Wii</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.
+                                    </li>
+                                    <li>Egalité départagée par le nombre de 1ère place + Pile/Face</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2012
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2012">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2012</h3>
+
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK12Resultats.png" alt="Résultats 2012" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2012"></div>
+
+                        <br>
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Voici le classement détaillé de notre journée MarioKart. Pour chaque console, il y a le
+                                nombre
+                                de points obtenus sur le nombre de points possibles. Les score en dessous de 50% sont en
+                                rouge et
+                                ceux au dessus de 50 sont en bleu.
+                            </p>
+                            <p class="text-justify">
+                                On peut remarquer que certains joueurs n'ont quasiment pas joué avec certaines consoles.
+                                Par
+                                exemple, Carlino, qui avait annoncé son amour incommensurable pour la N64 et son dégoût
+                                pour la
+                                GC, peut maudire le tirage au sort. A l'inverse, Bao n'a quasiment pas bouger de la GC
+                                tout au long
+                                de l'après midi, ce qui semble lui convenir. De son côté, Sro est toujours aussi
+                                performant sur le
+                                cube de Nintendo. A noter également les bilans très contrastés d'Alex et de Courtot qui
+                                cartonnent
+                                sur Wii mais s'écroulent sur GC.
+                            </p>
+                            <p class="text-justify">
+                                Il y a de grandes chances pour que l'année prochaine, nous fassions en sorte que chacun
+                                joue le
+                                même nombre de fois sur chaque console.
+                            </p>
+                            <p class="text-justify">
+                                Merci à tous
+                            </p>
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>N64, Gamecube, Wii</li>
+                                    <li>Groupes tirés au sort (sans garantie).</li>
+                                    <li>Egalité départagée par le nombre de 1ère place + Pile/Face</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2011
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2011">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2011</h3>
+
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK11Resultats.png" alt="Résultats 2011" class="img-fluid rounded" />
+                        </div>
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Palmarès mis à jour après l'édition 2011 qui a vu Sro conserver sa
+                                couronne et
+                                égaler le record de 3 victoires consécutives. Gageons que l'édition de l'année prochaine
+                                sera le
+                                théâtre d'un mano à mano d'anthologie dans le but de devenir le plus grand champion de
+                                l'histoire de
+                                Mario Kart.
+                            </p>
+                            <p class="text-justify">
+                                Le podium est complété par Scal qui coiffe sur le poteau La Touz.
+                                Deux
+                                grandes surprises sont toutefois notables : la première, la descente aux enfers du
+                                vainqueur de
+                                l'édition 2008, Bao, dont le génie et la technique lui permettaient de viser des
+                                places plus hautes.
+                                Mais son plus grand défaut, son absence d'enzyme, a su être exploité par ses adversaires
+                                alors que le
+                                podium lui était promis.
+                            </p>
+                            <p class="text-justify">
+                                L'autre surprise est la place très modeste de Yann, venu d'après ses
+                                déclarations "chercher la victoire", mais qui a dû batailler dans la deuxième partie de
+                                tableau
+                                avec Alej, La Cave et Courtot. Beaucoup voyait en ce jeune
+                                challenger,
+                                le champion de demain, mais son manque d'expérience et son aversion pour les courses
+                                sans chute ont
+                                anéanti les espoirs placés en lui.
+                            </p>
+                            <p class="text-justify">
+                                Merci à tous, et à l'année prochaine !
+                            </p>
+
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>3 Gamecubes</li>
+                                    <li>Montés-Descentes entre 3 poules.</li>
+                                    <li>Poule 1 : (7pts, 6pts, 5 pts, 4pts), Poule 2 : (4pts, 3pts, 2pts), Poule 3 :
+                                        (2pts, 1pt, 0pt)</li>
+                                    <li>J0 pour former les poules, mais points non pris en compte</li>
+                                    <li>Egalité non départagée (moité des points chacun)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2010
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2010">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2010</h3>
+
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK10Resultats.png" alt="Résultats 2010" class="img-fluid rounded" />
+                        </div>
+
+                        <div class="format-box alert alert-info mt-3">
+                            <h4>📋 Format</h4>
+                            <ul class="mb-0">
+                                <li>3 Gamecubes</li>
+                                <li>Montés-Descentes entre 3 poules.</li>
+                                <li>Poule 1 : (7pts, 6pts, 5 pts, 4pts), Poule 2 : (4pts, 3pts, 2pts), Poule 3 : (2pts,
+                                    1pt, 0pt)</li>
+                                <li>J0 pour former les poules</li>
+                                <li>Egalité non départagée (moité des points chacun)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2009 - INCOMPLET
+                     ======================================== -->
+                <article class="card shadow-sm mb-4 border-danger" id="2009">
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            🏆 Résultat de l'édition 2009
+                            <span class="badge bg-danger">INCOMPLETS</span>
+                        </h3>
+
+                        <div class="image-container-small">
+                            <img src="resultats/MK09Resultats.png" alt="Résultats 2009" class="img-fluid rounded" />
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <h5><i class="bi bi-exclamation-triangle-fill"></i> Ce que l'on sait sur cette édition :
+                            </h5>
+                            <ul>
+                                <li>Sro #1 et Bao #2 (<a
+                                        href="https://www.facebook.com/photo?fbid=10163673315959394&set=pcb.10163673399334394"
+                                        class="alert-link" target="_blank">Hall of Fame sur Facebook</a>)</li>
+                                <li>Aurélien #3 (<a
+                                        href="https://www.facebook.com/abechler/posts/pfbid0DSxHdhG7q3x599HNr3nAsqxnnW8TQoNtjou2MN9RN2hBdauprkT6YaUhrFGEHJDel?rdid=oRcfRZzmr3nvhtKQ#"
+                                        class="alert-link" target="_blank">Post Facebook</a>)</li>
+                                <li>Le Gold dernier, Courtot antépénultième (<a
+                                        href="https://www.facebook.com/abechler/posts/pfbid0DSxHdhG7q3x599HNr3nAsqxnnW8TQoNtjou2MN9RN2hBdauprkT6YaUhrFGEHJDel?rdid=oRcfRZzmr3nvhtKQ#"
+                                        class="alert-link" target="_blank">Commentaire Facebook</a>)</li>
+                                <li>Stéphane, Scal présents (<a
+                                        href="https://www.facebook.com/abechler/posts/pfbid0DSxHdhG7q3x599HNr3nAsqxnnW8TQoNtjou2MN9RN2hBdauprkT6YaUhrFGEHJDel?rdid=oRcfRZzmr3nvhtKQ#"
+                                        class="alert-link" target="_blank">Commentaire Facebook</a>)</li>
+                                <li>La Touz présent (<a
+                                        href="https://www.facebook.com/events/823621494374117/permalink/848221451914121/"
+                                        class="alert-link" target="_blank">Commentaire Facebook sur l'événement l'année
+                                        d'après</a>)</li>
+                                <li>Janssen était prévu (SMS Aurélien→Stéphane la veille)</li>
+                                <li>On était 12 de prévu (SMS Aurélien→Stéphane la veille)</li>
+                            </ul>
+
+                            <p class="mb-2"><strong>A ce stade, on a donc la confirmation de 9 participants sur les 12
+                                    annoncés.
+                                    Pour les 3 manquants, il est probable que cela soit :</strong></p>
+                            <ul>
+                                <li>Alej qui était là de 2010 à 2013 et qui se souvient avoir joué au foot avec Le Gold
+                                </li>
+                                <li>Carlino qui était là en 2006, 2007 puis en 2010</li>
+                                <li>Hamdoune dont certains souvenirs indiquent sa présence</li>
+                            </ul>
+
+                            <p class="mb-2"><strong>En candidats possibles (pour lesquels on est pas sûrs qu'ils
+                                    n'étaient pas là) :</strong></p>
+                            <ul class="mb-0">
+                                <li>Weibel (2003-2006)</li>
+                                <li>La Cave (2004-2007 puis 2011-2013)</li>
+                                <li>Wanack</li>
+                                <li>Alex</li>
+                            </ul>
+                        </div>
+                        <div class="format-box alert alert-info mt-3">
+                            <h4>📋 Format</h4>
+                            <ul class="mb-0">
+                                <li>3 Gamecubes</li>
+                                <li>Montés-Descentes entre 3 poules.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2008 - INCOMPLET
+                     ======================================== -->
+                <article class="card shadow-sm mb-4 border-danger" id="2008">
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            🏆 Résultat de l'édition 2008
+                            <span class="badge bg-danger">INCOMPLETS</span>
+                        </h3>
+
+                        <div class="image-container-small">
+                            <img src="resultats/MK08Resultats.png" alt="Résultats 2008" class="img-fluid rounded" />
+                        </div>
+                        <div class="alert alert-warning">
+                            <h5><i class="bi bi-exclamation-triangle-fill"></i> Ce que l'on sait sur cette édition :
+                            </h5>
+                            <ul>
+                                <li>Bao #1 et Sro #2 (<a
+                                        href="https://www.facebook.com/photo?fbid=10163673315959394&set=pcb.10163673399334394"
+                                        class="alert-link" target="_blank">Hall of Fame sur Facebook</a>)</li>
+                                <li>Aurélien a participé (car n'a raté aucune édition) </li>
+                            </ul>
+
+                            <p class="mb-2"><strong>C'est donc l'édition où l'on a le plus de données manquantes.
+                                    Quelques hypothèses probables sur les participants :</strong></p>
+                            <ul>
+                                <li>Nous étions probablement8 ou moins (en 2009, des SMS montrent que nous cherchions
+                                    une télé en plus, ce qui pourrai indiquer que c'est la première année à 3 consoles)
+                                </li>
+                                <li>Janssen était présent en 2003-2007 puis de 2009-2010. </li>
+                                <li>Scal était présent en 2007 puis toutes les années qui ont suivi (sauf 2012)</li>
+                                <li>Carlino qui était là en 2006, 2007 puis en 2010</li>
+                                <li>Weibel qui était présent en 2003-2006</li>
+                                <li>La Cave qui était présent en 2004-2007 puis 2011-2013)</li>
+                                <li>La Touz qui était présent à partir de 2009.</li>
+                            </ul>
+                            <p class="mb-2"><strong>Sur ces 6 joueurs potentiel, il est probable que 5 d'entre eux aient
+                                    été présents. Mais lesquels ? </strong></p>
+
+                            <p class="mb-2"><strong>En candidats possibles (pour lesquels on est pas sûrs qu'ils
+                                    n'étaient pas là) :</strong></p>
+                            <ul class="mb-0">
+                                <li>Alej</li>
+                                <li>Hamdoune</li>
+                                <li>Wanack</li>
+                                <li>Alex</li>
+                            </ul>
+                        </div>
+                        <div class="format-box alert alert-info mt-3">
+                            <h4>📋 Format</h4>
+                            ?
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2007
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2007">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2007</h3>
+
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK07Resultats.png" alt="Résultats 2007" class="img-fluid rounded" />
+                        </div>
+
+                        <div class="format-box alert alert-info mt-3">
+                            <h4>📋 Format</h4>
+                            <ul class="mb-0">
+                                <li>2 Gamecubes</li>
+                                <li>3 Journées avec Groupe puis phase finale</li>
+                                <li>Personnages tirés aux sort avant chaque journée</li>
+                                <li>Egalité non départagée (points max aux deux)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2006
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2006">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2006</h3>
+
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK06Resultats.png" alt="Résultats 2006" class="img-fluid rounded" />
+                        </div>
+
+                        <div class="format-box alert alert-info mt-3">
+                            <h4>📋 Format</h4>
+                            <ul class="mb-0">
+                                <li>2 Gamecubes</li>
+                                <li>3 Journées avec Groupe puis phase finale</li>
+                                <li>Personnages tirés aux sort avant chaque journée</li>
+                                <li>Egalité non départagée (points max aux deux)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2005
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2005">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2005</h3>
+
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK05Resultats.png" alt="Résultats 2005" class="img-fluid rounded" />
+                        </div>
+
+                        <div class="format-box alert alert-info mt-3">
+                            <h4>📋 Format</h4>
+                            <ul class="mb-0">
+                                <li>2 Gamecubes</li>
+                                <li>3 Journées avec Groupe puis phase finale</li>
+                                <li>Personnages tirés aux sort avant chaque journée</li>
+                                <li>Egalité non départagée (points max aux deux)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2004
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2004">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2004</h3>
+
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK04Resultats.png" alt="Résultats 2004" class="img-fluid rounded" />
+                        </div>
+
+                        <div class="format-box alert alert-info mt-3">
+                            <h4>📋 Format</h4>
+                            <ul class="mb-0">
+                                <li>2 Gamecubes</li>
+                                <li>3 Journées avec Groupe puis phase finale</li>
+                                <li>Personnages tirés aux sort avant chaque journée</li>
+                                <li>Egalité non départagée (points max aux deux)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================
+                     ARTICLE 2003
+                     ======================================== -->
+                <article class="card shadow-sm mb-4" id="2003">
+                    <div class="card-body">
+                        <h3 class="card-title">🏆 Résultat de l'édition 2003</h3>
+
+                        <div class="image-container mb-3">
+                            <img src="resultats/MK03Resultats.png" alt="Résultats 2003" class="img-fluid rounded" />
+                        </div>
+
+                        <div class="format-box alert alert-info mt-3">
+                            <h4>📋 Format</h4>
+                            <ul class="mb-0">
+                                <li>2 Gamecubes</li>
+                                <li>3 Journées avec Groupe puis phase finale</li>
+                                <li>Personnages tirés aux sort avant chaque journée</li>
+                                <li>Egalité non départagée (points max aux deux)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script personnalisé -->
+    <script src="script.js" defer></script>
+
+    <!-- Votre script -->
+    <!-- <script src="historique.js" defer></script> -->
+
+    <!-- ✅ Script générique pour charger les tableaux -->
+    <script src="charger_tableau.js" defer></script>
+
+    <!-- ✅ Chargement des tableaux des éditions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Charger tous les tableaux en séquence
+            await chargerTableauEdition(2025, 'tableau-2025');
+            await chargerTableauEdition(2024, 'tableau-2024');
+            await chargerTableauEdition(2023, 'tableau-2023');
+            await chargerTableauEdition(2022, 'tableau-2022');
+            await chargerTableauEdition(2019, 'tableau-2019');
+            await chargerTableauEdition(2018, 'tableau-2018');
+            await chargerTableauEdition(2017, 'tableau-2017');
+            await chargerTableauEdition(2016, 'tableau-2016');
+            await chargerTableauEdition(2015, 'tableau-2015');
+            await chargerTableauEdition(2014, 'tableau-2014');
+            await chargerTableauEdition(2013, 'tableau-2013');
+            await chargerTableauEdition(2012, 'tableau-2012');
+
+            // ✅ Initialiser la lightbox APRÈS le chargement des tableaux
+            initLightbox();
+
+            // ✅ Scroller vers l'ancre APRÈS que tous les tableaux sont chargés
+            scrollToAnchor();
+        });
+
+    </script>
+
+    <!-- Chargement du header -->
     <script>
         fetch('header.html')
             .then(response => response.text())
@@ -25,1115 +1908,48 @@
             });
     </script>
 
-
-
-
-    <div class="main-content">
-        <!-- Colonne de classement -->
-        <aside class="classement">
-            <h2>Classement 2025</h2>
-            <table border="1" cellpadding="5" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>Rang</th>
-                        <th>Nom</th>
-                        <th>Points</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>🏆</td>
-                        <td><a href="participants.html#clement"
-                                style="text-decoration: none; color: inherit;">Clément</a> *</td>
-                        <td>27</td>
-                    </tr>
-                    <tr>
-                        <td>2.</td>
-                        <td><a href="participants.html#sro" style="text-decoration: none; color: inherit;">Sro</a> ***
-                        </td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>3.</td>
-                        <td><a href="participants.html#touz" style="text-decoration: none; color: inherit;">La Touz</a>
-                        </td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>4.</td>
-                        <td><a href="participants.html#courtot"
-                                style="text-decoration: none; color: inherit;">Courtot</a></td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>5.</td>
-                        <td><a href="participants.html#carlino"
-                                style="text-decoration: none; color: inherit;">Carlino</a></td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>6.</td>
-                        <td><a href="participants.html#aurelien"
-                                style="text-decoration: none; color: inherit;">Aurélien</a> *********</td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>7.</td>
-                        <td><a href="participants.html#ludo" style="text-decoration: none; color: inherit;">Ludo</a> *
-                        </td>
-                        <td>17</td>
-                    </tr>
-                    <tr>
-                        <td>8.</td>
-                        <td><a href="participants.html#bao" style="text-decoration: none; color: inherit;">Bao</a> ***
-                        </td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td>9.</td>
-                        <td><a href="participants.html#scal" style="text-decoration: none; color: inherit;">Scal</a> **
-                        </td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td>10.</td>
-                        <td><a href="participants.html#vix" style="text-decoration: none; color: inherit;">Vix</a></td>
-                        <td>10</td>
-                    </tr>
-                    <tr>
-                        <td>11.</td>
-                        <td><a href="participants.html#mathieu"
-                                style="text-decoration: none; color: inherit;">Mathieu</a></td>
-                        <td>9</td>
-                    </tr>
-                </tbody>
-            </table>
-            <br>
-            <br>
-            <br>
-            <h2>Hall of Fame</h2>
-            <table border="1" cellpadding="5" cellspacing="0">
-                <tr>
-                    <th>Rang</th>
-                    <th>Nom</th>
-                    <th>Titres</th>
-                </tr>
-                <tr>
-                    <td>1.</td>
-                    <td><a href="participants.html#aurelien" style="text-decoration: none; color: inherit;">Aurélien</a>
-                    </td>
-                    <td>9</td>
-                </tr>
-                <tr>
-                    <td>2.</td>
-                    <td><a href="participants.html#sro" style="text-decoration: none; color: inherit;">Sro</a></td>
-                    <td>3</td>
-                </tr>
-                <tr>
-                    <td>3.</td>
-                    <td><a href="participants.html#bao" style="text-decoration: none; color: inherit;">Bao</a></td>
-                    <td>3</td>
-                </tr>
-                <tr>
-                    <td>4.</td>
-                    <td><a href="participants.html#scal" style="text-decoration: none; color: inherit;">Scal</a></td>
-                    <td>2</td>
-                </tr>
-                <tr>
-                    <td>4.</td>
-                    <td><a href="participants.html#clement" style="text-decoration: none; color: inherit;">Clément</a>
-                    </td>
-                    <td>2 🔝 </td>
-                </tr>
-                <tr>
-                    <td>5.</td>
-                    <td><a href="participants.html#janssen" style="text-decoration: none; color: inherit;">Janssen</a>
-                    </td>
-                    <td>1</td>
-                </tr>
-                <tr>
-                    <td>6.</td>
-                    <td><a href="participants.html#ludo" style="text-decoration: none; color: inherit;">Ludo</a></td>
-                    <td>1</td>
-                </tr>
-            </table>
-
-            <!-- <a href="https://www.compteurdevisite.com" title="compteur site"><img src="https://counter1.optistats.ovh/private/compteurdevisite.php?c=99w27yw21l941bcpxzbq1d96gj11mh8k" border="0" title="compteur site" alt="compteur site"></a> -->
-
-        </aside>
-
-        <!-- Section Actualité -->
-        <section class="actualite">
-            <h2>Historique</h2>
-
-
-            <!-- Article 1 -->
-            <article>
-                <h3>Résultat de l'édition 2025</h3>
-                <div class="image-container">
-                    <img src="resultats/MK25Resultats.png" alt="Image 1" />
-                </div>
-                <!-- <table border="2" cellspacing="0" cellpadding="5"
-                    style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif;">
-                    <thead>
-                        <tr>
-                            <th rowspan="2" style="text-align: center;"> </th>
-                            <th rowspan="2" style="text-align: center;"> </th>
-                            <th rowspan="2" style="text-align: center;">Points</th>
-                            <th colspan="8" style="text-align: center;">DETAILS</th>
-                        </tr>
-                        <tr>
-                            <th colspan="2"  style="text-align: center;">N64</th>
-                            <th colspan="2"  style="text-align: center;">GC</th>
-                            <th colspan="2"  style="text-align: center;">DS</th>
-                            <th colspan="2" style="text-align: center;">Wii</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="text-align: center;">1</td>
-                            <td style="text-align: center;">Clément *</td>
-                            <td style="text-align: center;">27</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                            <td style="text-align: center;color: blue;">11/12</td>
-                            <td style="text-align: center;color: blue;">92%</td>
-                            <td style="text-align: center;color: blue;">5/6</td>
-                            <td style="text-align: center;color: blue;">83%</td>
-                            <td style="text-align: center; color: orange;">6/6</td>
-                            <td style="text-align: center; color: orange;">100%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">2</td>
-                            <td style="text-align: center;">Sro ***</td>
-                            <td style="text-align: center;">25</td>
-                            <td style="text-align: center;">3/6</td>
-                            <td style="text-align: center;">50%</td>
-                            <td style="text-align: center;color: blue;">7/9</td>
-                            <td style="text-align: center;color: blue;">78%</td>
-                            <td style="text-align: center;color: orange;">6/6</td>
-                            <td style="text-align: center;color: orange;">100%</td>
-                            <td style="text-align: center;color: blue;">9/12</td>
-                            <td style="text-align: center;color: blue;">75%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">3</td>
-                            <td style="text-align: center;">La Touz</td>
-                            <td style="text-align: center;">25</td>
-                            <td style="text-align: center;color: orange;">9/9</td>
-                            <td style="text-align: center;color: orange;">100%</td>
-                            <td style="text-align: center;color: orange;">6/6</td>
-                            <td style="text-align: center;color: orange;">100%</td>
-                            <td style="text-align: center;color: blue;">6/9</td>
-                            <td style="text-align: center;color: blue;">66%</td>
-                            <td style="text-align: center; color: red;">4/9</td>
-                            <td style="text-align: center; color: red;">44%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">4</td>
-                            <td style="left">Courtot</td>
-                            <td style="text-align: center;">19</td>
-                            <td style="text-align: center;color: red;">0/6</td>
-                            <td style="text-align: center;color: red;">0%</td>
-                            <td style="text-align: center;color: red;">1/6</td>
-                            <td style="text-align: center;color: red;">17%</td>
-                            <td style="text-align: center;color: blue;">10/12</td>
-                            <td style="text-align: center;color: blue;">83%</td>
-                            <td style="text-align: center;color: blue;">8/9</td>
-                            <td style="text-align: center;color: blue;">89%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">5</td>
-                            <td style="text-align: center;">Carlino</td>
-                            <td style="text-align: center;">19</td>
-                            <td style="text-align: center;color: blue;">9/12</td>
-                            <td style="text-align: center;color: blue;">75%</td>
-                            <td style="text-align: center;color: red;">1/6</td>
-                            <td style="text-align: center;color: red;">17%</td>
-                            <td style="text-align: center;color: blue;">4/6</td>
-                            <td style="text-align: center;color: blue;">66%</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">6</td>
-                            <td style="text-align: center;">Aurélien ********</td>
-                            <td style="text-align: center;">19</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                            <td style="text-align: center;color: blue;">8/12</td>
-                            <td style="text-align: center;color: blue;">75%</td>
-                            <td style="text-align: center;">3/6</td>
-                            <td style="text-align: center;">50%</td>
-                            <td style="text-align: center;">3/6</td>
-                            <td style="text-align: center;">50%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">7</td>
-                            <td style="text-align: center;">Ludo *</td>
-                            <td style="text-align: center;">17</td>
-                            <td style="text-align: center;color: blue;">6/9</td>
-                            <td style="text-align: center;color: blue;">67%</td>
-                            <td style="text-align: center;color: red;">3/9</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                            <td style="text-align: center;color: red;">3/9</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                            <td style="text-align: center;color: blue;">5/6</td>
-                            <td style="text-align: center;color: blue;">83%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">8</td>
-                            <td style="text-align: center;">Bao ***</td>
-                            <td style="text-align: center;">14</td>
-                            <td style="text-align: center;color: blue;">7/9</td>
-                            <td style="text-align: center;color: blue;">78%</td>
-                            <td style="text-align: center;">3/6</td>
-                            <td style="text-align: center;">50%</td>
-                            <td style="text-align: center;color: red;">1/6</td>
-                            <td style="text-align: center;color: red;">17%</td>
-                            <td style="text-align: center;color: red;">3/12</td>
-                            <td style="text-align: center;color: red;">25%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">9</td>
-                            <td style="text-align: center;">Scal **</td>
-                            <td style="text-align: center;">14</td>
-                            <td style="text-align: center;color: red;">2/6</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                            <td style="text-align: center;color: red;">2/9</td>
-                            <td style="text-align: center;color: red;">22%</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">10</td>
-                            <td style="text-align: center;">Vix</td>
-                            <td style="text-align: center;">10</td>
-                            <td style="text-align: center;color: red;">2/9</td>
-                            <td style="text-align: center;color: red;">22%</td>
-                            <td style="text-align: center;color: red;">1/9</td>
-                            <td style="text-align: center;color: red;">11%</td>
-                            <td style="text-align: center;color: blue;">4/6</td>
-                            <td style="text-align: center;color: blue;">66%</td>
-                            <td style="text-align: center;color: red;">3/9</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">11</td>
-                            <td style="text-align: center;">Mathieu</td>
-                            <td style="text-align: center;">9</td>
-                            <td style="text-align: center;color: red;">0/9</td>
-                            <td style="text-align: center;color: red;">0%</td>
-                            <td style="text-align: center;color: red;">2/6</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                            <td style="text-align: center;color: red;">4/9</td>
-                            <td style="text-align: center;color: red;">44%</td>
-                            <td style="text-align: center;color: red;">3/9</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                        </tr>
-                    </tbody>
-                </table> -->
-
-                <div class="article-content article-collapsed">
-                    <p class="justifie">Voici les résultats (tant attendus !) du traditionnel tournoi Mario Kart
-                        organisé cette fois encore
-                        chez l’ami Sro. Nous avons d’ailleurs renoué avec nos anciennes habitudes puisque nous avons été
-                        assez nombreux pour faire un foot le matin (8 + 2 enfants du coin^^), signe des progrès
-                        constants de
-                        la médecine. Puis la soirée a donné lieu à une compétition sur les activités multi-jeux
-                        (fléchette,
-                        billard japonais, pétanque-oranges et mini-ping-pong) inaugurées l’an dernier. Cette compétition
-                        annexe a vu la victoire de Ludo qui a réalisé un quasi-sans-faute.<br>
-                        Mais revenons au tournoi Mario Kart : au programme, 11 participants répartis sur 4 consoles
-                        (N64,
-                        Gamecube, DS, Wii) avec des contraintes assurant que chacun joue à peu près le même nombre de
-                        fois
-                        sur chaque console et contre chaque adversaire au cours de l’après-midi.<br>
-                        Et la victoire revient à Clément qui a réalisé un parcours remarquable sur toutes les consoles.
-                        Il
-                        s’est quand même infligé une ultime frayeur sur les deux dernières journées alors qu’il voyait
-                        le
-                        redoutable polonais grignoter son retard et être à deux doigts de le pousser aux prolongations
-                        sur
-                        les routes arc-en-ciel. Mais il a tenu bon et s’est donc offert une deuxième couronne 19 ans (
-                        !!)
-                        après son premier sacre. Inutile de préciser que c’est le plus grand écart d’années entre deux
-                        titres (consécutifs ou non).<br>
-                        Son dauphin n’est autre que l’ami Sro qui confirme son regain de forme en décrochant un 3ème
-                        podium
-                        lors des 4 dernières éditions. Ses performances moyennes sur N64 lui auront coûté la victoire.
-                        Cela
-                        reste une très belle seconde place pour le Poulidor polonais qui détient le record en la matière
-                        avec 8 médailles d’argent en 20 participations.<br>
-                        Le podium est complété par un autre habitué des honneurs à savoir La Touz. Après un départ
-                        diesel,
-                        il a réalisé un quasi-sans-faute dans la dernière ligne droite pour finir à égalité de points
-                        avec
-                        Sro (avec notamment 100% des points sur N64 et Gamecube). Les confrontations directes étant
-                        faveur
-                        de ce dernier, cela ne sera pas l’année du premier titre pour La Touz qui reste le joueur avec
-                        le
-                        plus de participations (15) à n’avoir aucune étoile sur son maillot (l’inverse de son club de
-                        foot
-                        de cœur ❤).<br>
-                        Vient ensuite une belle brochette de 3 joueurs à égalité à 19 points et départagés aux
-                        confrontations directes et nombre de premières places.
-                        Au pied du podium donc, nous retrouvons Courtot qui égale ses meilleures performances de 2023 et
-                        2012. Comme à son habitude, il a été brillant sur DS et Wii (18 pts gagnés) et très moyen, pour
-                        ne
-                        pas dire autre chose, sur N64 et GC (1 pt de gagné).
-                        A la cinquième position, Carlino a un profil un peu similaire avec une affection prononcée pour
-                        la
-                        N64, sur laquelle il a pu jouer 4 fois et récolter 9 pts. Mais cette année il a réussi à aller
-                        chercher des points ailleurs, en particulier sur DS et Wii pour accrocher son meilleur résultat
-                        en
-                        carrière !
-                        A la sixième place, c’est moi, qui réussit à relever la tête après la performance calamiteuse de
-                        2024. Des résultats corrects dans l’ensemble malgré des fautes bêtes sur les deux dernières
-                        journées
-                        qui me coûtent des points importants. Mais je pense qu’en continuant avec des performances comme
-                        celle-là, la routourne va vite tourner comme disait le philosophe boulonnais.
-                        A la septième place, c’est Ludo qui domine la seconde partie de tableau. Malgré des bons
-                        résultats
-                        sur N64 (habituel) et sur Wii (beaucoup moins habituel), il a été plombé par ses résultats sur
-                        DS et
-                        GC. Certains attendaient plus de cet ancien vainqueur qui n’a plus été sur le podium depuis
-                        2019.
-                        Bao suit à la huitième position. Quelle désillusion pour le triple vainqueur de la compétition
-                        qui
-                        obtient là son plus mauvais rang. Ses performances sur N64 ont été bonnes mais que dire de
-                        celles
-                        sur DS, Wii et même Gamecube, console sur laquelle il fût jadis si dominateur.
-                        Arrivé à ce stade, le lecteur doit être en train de s’interroger : « tiens, Scal n’a pas dû
-                        participer cette année, impossible que le tenant du titre soit tombé si bas ». Et bien que
-                        nenni, il
-                        était bel et bien là et a échoué à une piteuse 9ème place… Jamais on n’avait vu un tenant du
-                        titre
-                        si mal placé, de surcroît l’année succédant à son sacre. D’ailleurs vous remarquerez sur la
-                        photo,
-                        que même les projecteurs l’ont fui pour le laisser dans l’ombre… A lui de tout faire pour
-                        revenir
-                        dans la lumière dès l’année prochaine !
-                        Dixième et avant-dernier, notre Vix national qui récupère sa place de 2023, l’année où il avait
-                        renoué avec la compétition après 15 ans de trêve. La DS semble être une console qui lui convient
-                        puisqu’il est positif dessus en ayant même remporté une journée dessus.
-                        Pour clore ce classement, puisqu’il faut qu’il y en ait un, c’est Mathieu Lehmann un nouveau
-                        venu.
-                        Faisant partie de la famille de Scal, ce dernier lui avait parlé de l’événement lors d’un repas
-                        pendant les fêtes de fin d’année (et vantant sans doute ses mérites personnels par la même
-                        occasion). Intrigué, il est venu la fleur au fusil (ou plutôt au kart) et a appris à ses dépens
-                        qu’on ne s’improvise pas joueur de Mario Kart du jour au lendemain, notamment sur les consoles
-                        les
-                        plus anciennes. Mais il a pris ses marques au fur et à mesure de la journée, en en remportant
-                        notamment une sur la fin, En espérant que ce baptême du feu ne l’a pas dégoûté, et qu’il sera
-                        partant pour confirmer, les prochaines années, les promesses aperçues lors des dernières
-                        courses.
-                        En parallèle, plusieurs nouveautés ont été introduites dans cette édition.
-                        <br>
-                        A commencer par des peluches récompenses à conserver par respectivement le gagnant et le perdant
-                        jusqu’à l’année prochaine pour les remettre en jeu. De plus, tous les gagnants historiques ont
-                        reçu
-                        un porte-clé Mario Kart collector (David Janssen, il y en a un qui t’attend) et à partir de
-                        cette
-                        édition chaque nouveau gagnant en obtiendra un (Clément est donc le seul à en avoir 2 !!). Autre
-                        nouveauté, un concours de paris en amont de la compétition dont les côtes sont basées sur les
-                        résultats deux dernières éditions. Et si certaines côtes semblaient réalistes et acceptés de
-                        tous
-                        (notamment la victoire de Clément à 2.04), d’autres ont fait plus jaser (la côte podium de Ludo
-                        à 29
-                        ou celle de Vix à +infini pour la victoire finale 😃). Et c’est Heddy Arab qui remporte cette
-                        compétition (à défaut d’avoir participé au tournoi en lui-même) en ayant misé sur le bon cheval,
-                        en
-                        l’occurrence Sro sur le podium (côte à 5.73).
-                        Bref, merci à tous pour cette journée bien remplie et rendez-vous l’année prochaine 😊
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2024 -->
-            <article>
-                <h3>Résultat de l'édition 2024</h3>
-                <div class="image-container">
-                    <img src="resultats/MK24Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed">
-                    <p class="justifie"> Les années passent, les cheveux grisonnent, quand ils ne sont pas déjà
-                        définitivement partis, mais
-                        le rendez-vous annuel du tournoi Mario Kart subsiste encore et toujours. Autre signe du temps
-                        qui
-                        passe, le traditionnel match de foot du matin a laissé place (exceptionnellement !) à une
-                        matinée «
-                        multi-jeux » en intérieur (dominée par notre hôte Sro) pour ménager certains corps fragilisés
-                        par
-                        les blessures ou le poids des ans.
-                        <br>
-                        Après l’édition exceptionnelle des 20 ans de l’année dernière, retour à une format plus resserré
-                        avec 9 participants répartis sur 4 consoles (et oui on a conservé la mythique DS), qui ont mené
-                        une
-                        lutte sans merci. A noté également qu’à la demande générale, nous avons dit adieu à la (très)
-                        vieille télé de Sro, habituellement utilisée pour projeter les polygones de la N64 et
-                        responsable de
-                        la hausse des consultations d’ophtalmos en janvier en Alsace depuis de nombreuses années.
-                        <br>
-                        Et c’est Scal qui accroche une deuxième étoile à son maillot t-shirt. Après un départ canon
-                        (8pts
-                        sur 8 lors des 4 premières journées), il a accusé le coup et a vu son avance fondre comme neige
-                        au
-                        soleil. Ses poursuivants lui grignotaient du terrain, tel Léon Marchand face à Kristof Milak
-                        («il a
-                        mal le hongrois »), mais sa pugnacité, un ultime pile-ou-face victorieux, ainsi que la prise
-                        d’un
-                        doliprane lui ont permis de conserver sa première place jusqu’au bout. L’AFLDMK (Agence
-                        française de
-                        lutte contre le dopage à Mario Kart) a étudié légalité d’un tel procédé, mais comme ledit
-                        produit
-                        fut très répandu parmi les concurrents (autre signe du vieillissement de la population), ces
-                        plaintes furent classées sans suite. Il n’en demeure pas moins que Scal est une nouvelle fois
-                        sacré
-                        après son titre « au rabais » de 2019 (également remportée sur un pile-ou-face et sans Sro dans
-                        les
-                        participants). Nul doute que ce titre de la confirmation aura plus de saveur puisque cette
-                        fois-ci,
-                        les meilleurs joueurs étaient présents (6 anciens gagnants sur 9). Bravo à lui !
-                        <br>
-                        A la deuxième place, Clément fait encore preuve d’une régularité hors norme (5ème podium en 5
-                        participations). Et cela s’est joué à pas grand-chose étant donné qu’avant la dernière journée
-                        il
-                        était encore en lisse pour la victoire finale. Pas de deuxième victoire après 2006, mais soyons
-                        sûr
-                        qu’il reviendra l’année prochaine, son câble bleu entre les dents pour aller chercher le titre.
-                        <br>
-                        C’est Sro qui complète le podium, avec une compétition miroir de celle de Scal : un départ
-                        catastrophique (1pt sur 6), avant de remporter les 5 journées suivantes. La victoire finale
-                        allait
-                        donc se jouer sur DS et, hasard du calendrier, face à Scal lors de la dernière journée. Ce qui
-                        n’était pas prévu, c’est que le troisièmes larrons, Courtot, promis à un rôle de faire valoir
-                        lors
-                        de ce duel au sommet, allait battre nos deux prétendant à plate couture et s’offrir un beau
-                        baroud
-                        d’honneur. Il dira d’ailleurs aux micros, sans doute encore un peu émoussé par sa prestation,
-                        qu’il
-                        avait à cœur de « faire perdre le vainqueur ». Il n’en reste pas moins que l’ami Sro peut avoir
-                        des
-                        regrets tant il a été proche de la victoire (victoire qui le fuit depuis 2011).
-                        <br>
-                        A la 4ème place (la place du con), on retrouve La Touz, dont les mouvements trop brusques l’ont
-                        handicapé pour conduire sur Wii (seulement 1/6), alors que ses autres performances lui auraient
-                        permis d’atteindre le sommet. Mais il se rapproche à nouveau d’un podium qui lui échappe depuis
-                        2018.
-                        <br>
-                        Vainqueur de l’édition « All-Stars » de l’année dernière, Bao doit se contenter d’une 5ème place
-                        cette année. Ses performances sur Wii et surtout sur GC, pourtant d’ordinaire sa console de
-                        prédilection, ont eu raison de ses ambitions. Il fut très longtemps à la bagarre pour la
-                        victoire
-                        mais le seul point pris lors des deux dernières journées sur GC lui a couté très cher.
-                        Il suit 3 concurrents à 8 points, départagés aux nombres de 1ères places, puis aux
-                        confrontations
-                        directes. 6ème donc, Ludo, qui a tenu son rang sur N64 mais a livré des performances moyennes
-                        sur
-                        les autres consoles. On attend mieux de cet ancien vainqueur habitué à jouer les premiers rôles.
-                        7ème, notre Courtot national, qui est allé chercher les points sur DS et sur Wii, malgré un
-                        tirage
-                        au sort qui ne l’a pas avantagé (majoritairement sur N64 et GC). Nul doute que sa démonstration
-                        lors
-                        de la dernière journée face à Scal et Sro lui donnera confiance et le poussera à aller chercher
-                        des
-                        places d’honneurs l’année prochaine.
-                        <br>
-                        Vient maintenant le paragraphe difficile à écrire : j’ai fini la journée 8ème…. Ma plus mauvaise
-                        performance jamais réalisée (après une 6ème place en 2015). Malgré une fin de championnat
-                        réussie
-                        (5pts sur 6 lors des 3 dernières journées), mes années de règne semblent bien loin ! Tel Rafa
-                        cette
-                        année à Roland, il reste toujours une pointe de crainte dans le regard de mes adversaires lors
-                        du
-                        tirage au sort, un frémissement lorsque le speaker annonce la liste de mes années victorieuses,
-                        ainsi que des petits curieux qui viennent regarder une course ou deux, mais le niveau n'est plus
-                        ce
-                        qu’il était. Néanmoins, dans mon cas ce n’est pas demain la veille que raccrocherai les
-                        manettes, et
-                        je compte bien prendre ma revanche l’année prochaine !
-                        <br>
-                        A la 9ème et dernière place nous retrouvons Heddy, qui a eu la bonne idée de marquer un point
-                        dès la
-                        première journée, peut-être sans savoir que cela serait son dernier. Mais cela reste toujours un
-                        plaisir de t’avoir, pour ton fair-play, ta bonne humeur (et aussi parce que sans toi je serais
-                        dernier xD)
-                        <br>
-                        Merci à tous pour cette année et rendez vous pour la prochaine édition !
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2023 -->
-            <article id="2023">
-                <h3>Résultat de l'édition 2023</h3>
-                <div class="image-container">
-                    <img src="resultats/MK23Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-
-                        Le traditionnel tournoi Mario Kart fêtait cette année ses 20 ans d’existence ! Pour cet
-                        anniversaire, nous avons atteint le nombre record de 13 participants, grâce aux retours
-                        d’anciennes stars et la venue de quelques nouveaux. Il était donc nécessaire d’ajouter une
-                        nouvelle console, en plus des traditionnelles N64, Gamecube et Wii. La Switch ? Que nenni, nous
-                        avons opté pour la DS qui permettait de jouer à plusieurs en WiFi. Et nous avons également opté
-                        pour une compétition plus longue (12 journées) pour permettre à chacun de s’affronter et de
-                        jouer sur chaque console. Il est à noter également qu’au vu de la configuration, il était
-                        impossible de garantir que chacun joue 3 fois sur chaque console (mais entre 2 et 4 fois).
-                        Ainsi, en fonction des goûts de chacun, le tirage a pu avoir un impact. <br>
-                        Le grand gagnant de cette édition anniversaire est Bao ! Pour la deuxième année consécutive et
-                        la troisième fois en tout, il s’impose au terme d’un parcours excellent malgré des difficultés
-                        sur la DS. C’est finalement grâce à la règle « du nombre de premières places » qu’il s’impose
-                        face à Clément qui a le même nombre de points. Ce dernier a fait preuve une nouvelle fois d’une
-                        régularité remarquable et peut en vouloir à cette fameuse « règle » Elle sera peut-être amenée à
-                        évoluer à l’avenir mais elle l’empêche d’accrocher une deuxième victoire après celle de 2006, à
-                        l’époque où il était le jeune prodige de 13 ans promis à une grande carrière et un gros palmarès
-                        !
-                        <br>
-
-                        C’est cette fameuse règle qui me permet d’accrocher la 3ème place au nez et (surtout) à la barbe
-                        de Courtot. J’ai réussi un perfect sur DS mais je peine à retrouver mon niveau d’antan sur GC.
-                        Courtot quant à lui est toujours aussi clinique sur Wii, et s’est même trouvé une nouvelle
-                        chouchoue avec la DS. Cela, combiné à un bon tirage qui ne l’a fait jouer que 2 fois sur N64 et
-                        GC, lui a permis d’égaler le meilleur classement de sa carrière (4ème en 2012).
-                        A la 5ème place, nous retrouvons Scal, vainqueur de la dernière édition du monde d’avant. Son
-                        total famélique sur N64 lui a sans doute empêché de rêver plus grand.
-                        La Touz suit à la 6ème place, rang un peu décevant vu le pédigrée de ce concurrent. Mais depuis
-                        quelques éditions, il enchaîne les performances correctes mais sans plus, qui le condamnent au
-                        ventre mou.
-
-                        <br>
-
-                        A la 7ème place, c’est Ludo, qui n’a pas apprécié l’ajout de la DS. Et même sur la N64, il a été
-                        moins performant que d’habitude (rappelez-vous son 100% réussi l’année dernière). Au sujet de la
-                        N64, beaucoup de gens se sont plaints de la qualité de la petite télé dédiée à la N64, qui ne
-                        mettait pas assez en valeur la qualité de ses pixels. Pour tout vous dire, cette télé est
-                        tellement sombre que sur certains circuits on n’y voyait quasiment rien. Et dans cette version,
-                        pas de Chomp d’aveugle pour nous aider, seulement notre mémoire ! Peut-être que Sro daignera
-                        changer de télé pour la prochaine fois qui sait…
-                        Sro quant à lui a terminé à la 8ème place, avec de bonnes performances sur sa Gamecube adorée,
-                        ainsi que sur DS. Mais que les sommets semblent loin pour le triple tenant vainqueur de la
-                        compétition !
-                        <br>
-                        A la 9ème position vient Carlino qui comme à son habitude a été bon sur N64 et un peu moins
-                        ailleurs (malgré un pull de Noël du plus bel effet qui aurait pu lui valoir quelques points en
-                        plus)
-                        <br>
-                        A la 10ème place et juste au-dessus de la ligne de flottaison, on retrouve Vix qui faisait, à
-                        l’occasion de cette édition anniversaire, son retour à la compétition pour la première fois
-                        depuis le lycée ! Il a défendu crânement ses chances en obtenant même 2 victoires lors de son
-                        parcours.
-                        <br>
-                        Weibel revenait également en guest star, des années après avoir raccroché les manettes. Ancien
-                        bon joueur de Mario Kart (à l’époque des jeudis midi rue Magenta), notre Ronaldo alsacien n’a
-                        pas eu la même pointe de vitesse que son idole et finit à la 11ème place.
-                        A la fin du classement, on retrouve Loïc (12ème) et Heddy (13ème), les petits nouveaux de cette
-                        édition qui ont mené une lutte acharnée (mais dans la bonne humeur) pour tenter d’échapper à la
-                        dernière place. Ils ont pu constater qu’on n’atteint pas le niveau de 20 ans d’expérience en une
-                        demi-journée. Mais j’espère qu’ils sont prêts à revenir l’année prochaine pour en découdre.
-                        Voilà ce qui clôt cette édition très particulière.
-                        <br>
-                        Pour terminer, voici quelques statistiques en vrac sur ces 20 ans (à noter que quelques
-                        informations des éditions datant d’avant 2012 ont été égarées) :
-                    <ul>
-                        <li>- 19 éditions </li>
-
-                        <li>- Au moins 26 participants différents</li>
-                        <li>- 7 vainqueurs différents</li>
-                        <li>- Je suis le seul à avoir participé à toutes les éditions (Sro manque ce record à cause de
-                            sa
-                            gastro foudroyante de 2019)</li>
-                        <li>- Clément est le participant le plus régulier avec 4 podiums lors de ses 4 participations
-                        </li>
-                        <li>- La Touz est le seul à avoir atteint la 2ème place sans n’avoir remporté aucune édition (et
-                            il
-                            l’a fait 3 fois !)</li>
-                    </ul>
-                    <br>
-                    Je ne suis pas certain qu’on s’imaginait cela lorsqu’en 2003 nous avons eu cette idée avec Sro.
-                    En tout cas, merci à tous et on est reparti pour vingt autres années ! A l’année prochaine 😊
-
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2022 -->
-            <article>
-                <h3>Résultat de l'édition 2022</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK22Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2019 -->
-            <article>
-                <h3>Résultat de l'édition 2019</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK19Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2018 -->
-            <article>
-                <h3>Résultat de l'édition 2018</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK18Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2017 -->
-            <article>
-                <h3>Résultat de l'édition 2017</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK17Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2016 -->
-            <article>
-                <h3>Résultat de l'édition 2016</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK16Resultats.png" alt="Image 1" />
-                    <div class="article-content article-collapsed" id="articleContent">
-                        <p class="justifie">
-
-
-                        </p>
-                    </div>
-                    <div class="button-container">
-                        <button class="toggleButton">Lire plus</button>
-                    </div>
-            </article>
-
-            <!-- Article 2015 -->
-            <article>
-                <h3>Résultat de l'édition 2015</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK15Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2014 -->
-            <article>
-                <h3>Résultat de l'édition 2014</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK14Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-                        Voici les résultats de la 12ème édition du tournoi Mario Kart, avec cette fois 11 concurrents
-                        répartis sur les 3 consoles habituelles. <br>
-                        J’ai réussi à m’imposer pour la troisième fois de
-                        suite, égalant ainsi la performance du Sro sur la période 2009-2011, lorsque la seule console
-                        utilisée était la Gamecube. Cette victoire ne fut pas sans peine, puisqu’elle fut acquise lors
-                        de la dernière course avec un petit demi-point d’avance sur Clément. Vainqueur sur Gamecube en
-                        2006, il était de retour pour récupérer sa couronne, mais l’ironie du destin voulut que ce soit
-                        la console qui l’avait mené au sommet qui causa sa perte lors de cette édition. Egalement ancien
-                        vainqueur, à une époque où les arrêts aux stands ne se faisant pas à la bière, Bao vient
-                        compléter le podium mais il regrettera longtemps ses performances sur Wii sans lesquelles il
-                        aurait pu viser plus haut. <br>
-
-                        Au pied du podium, on retrouve la Touz qui retrouve une place plus
-                        conforme à ses habitudes. A lui de montrer l’année prochaine que sa seconde place de l’an
-                        dernier n’était pas un exploit sans lendemain. A la 5ème place arrive Sro, premier d’un peloton
-                        de 5 personnes qui se tiennent en deux points, qui rencontre toujours des difficultés à
-                        s’adapter à la petite et grande sœur de la Gamecube. A égalité de points, Ludo se retrouve
-                        éjecté du podium qu’il squattait depuis 2 ans, en raison de performances qui se dégradent à
-                        mesure que les pixels à l’écran augmentent. En voilà un qui ne doit pas être impatient qu’on
-                        ajoute la Wii U à la liste des consoles jouables !
-
-                        <br>
-
-                        Ensuite viennent 3 personnes à égalité de points, à commencer par Courtot, qui réalise son plus
-                        mauvais score sur la Wii depuis 3 ans,
-                        mais ses meilleurs sur les deux autres consoles ! Egalement à 19.5 points, Bimbos qui sa
-                        première fois s’est bien défendu. Preuve qu’il faudra compter sur lui pour les années à venir.
-                        Scal clôt ce triumvirat. Celui qui avait décidé de faire l’impasse l’année dernière pour mieux
-                        préparer cette édition a encore du travail à fournir, notamment pour appréhender les consoles
-                        autres que son cube de prédilection.
-
-                        <br>
-                        A l’avant-dernière place, on retrouve Johnny, qui n’avait
-                        pas caché son ambition, de ne pas finir dernier. Objectif atteint, puisque la dernière place
-                        revient à Benoit, nouveau participant, qui après un départ en canon, notamment sur Wii, s’est
-                        vite pris quelques bananes. Le tournoi Mario Kart est plus une route Arc-en-ciel qu’un Baby
-                        Park, il faut savoir gérer ses efforts et ses objets pour ne pas finir faire de sorties de piste
-                        passé le premier tour.
-
-                        <br>
-
-                        Merci à tous et à l’année prochaine, avec pour objectif d’être suffisamment nombreux pour
-                        rajouter une nouvelle console !
-
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-
-            <!-- Article 2013 -->
-            <article>
-                <h3>Résultat de l'édition 2013</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK13Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-
-                        Voici les résultats tant attendus du tournoi Mario Kart 2013 (11ème édition).
-                        Nous étions 9 joueurs et le format était le même que l’année dernière avec la présence de 3
-                        consoles (Wii, GC,
-                        N64). <br>
-                        Cette version me convient bien puisque je suis parvenu à conserver mon titre acquis
-                        l’année dernière. Mais la lutte a été acharnée, puisqu’il a fallu attendre un faux pas de la
-                        Touz à la dernière journée (sur Wii face au redoutable Courtot). Piqué au vif par les critiques
-                        et railleries après sa place au fin fond du classement l’année dernière, il est revenu avec
-                        d’autres intentions et comme il aimait le rappeler après chacune de ses victoires, nourrissait
-                        de grandes ambitions pour cette édition. Ludo complète le podium, comme l’année dernière en
-                        présentant une grande régularité et un quasi sans faute sur N64 (son seul point perdu est sur un
-                        pile ou face). <br>
-
-                        Aux 4 et 5ème places, Sro et Courtot ont la particularité d’être les seuls à
-                        avoir réussi un 100% sur leur console de prédilection. On peut imaginer que le classement du Sro
-                        aurait été différent si le tournoi était, comme il y a quelques années, uniquement sur GC. Puis
-                        vient la Cave qui peut nourrir des regrets puisqu’il était premier à la fin de la 5ème journée,
-                        mais la pression due à la surexposition de ses performances l’a empêché de faire la fin de
-                        tournoi escomptée. La grosse déception de cette édition est sans nul doute l’antépénultième
-                        place de Bao, ancien vainqueur du tournoi, qui peine à concrétiser les espoirs placés en lui.
-                        <br>
-
-                        Johnny, pour sa première participation, a montré de belles choses par intermittence et devra
-                        confirmer l’année prochaine. La dernière place est occupée par Alej qui n’arrive pas décidément
-                        pas à apprivoiser la N64 et ses polygones apparents. <br>
-                        Merci à tous et à l’année prochaine
-
-                    <ul> <b>Format :</b>
-                        <li>N64, Gamecube, Wii</li>
-                        <li>Groupes tirés au sort avec garantie de jouer autant de fois sur chaque console.</li>
-                        <li>Egalité départagée par le nombre de 1ère place + Pile/Face</li>
-                    </ul>
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2012 -->
-            <article>
-                <h3>Résultat de l'édition 2012</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK12Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-                        Voici le classement détaillé de notre journée MarioKart. Pour chaque console, il y a le nombre
-                        de
-                        points obtenus sur le nombre de points possibles. Les score en dessous de 20% sont en rouge et
-                        ceux
-                        au dessus de 80 sont en bleu. <br>
-                        On peut remarquer que certains joueurs n'ont quasiment pas joué avec certaines consoles. Par
-                        exemple, Carlino, qui avait annoncé son amour incommensurable pour la N64 et son dégoût pour la
-                        GC,
-                        peut maudire le tirage au sort. A l'inverse, Bao n'a quasiment pas bouger de la GC tout au long
-                        de
-                        l'après midi, ce qui semble lui convenir. De son côté, Sro est toujours aussi performant sur le
-                        cube
-                        de Nintendo. A noter également les bilans très contrastés d'Alex et de Courtot qui cartonnent
-                        sur
-                        Wii mais s'écroulent sur GC.
-                        Il y a de grandes chances pour que l'année prochaine, nous fassions en sorte que chacun joue le
-                        même
-                        nombre de fois sur chaque console. <br>
-                        Merci à tous
-
-                    <ul> <b>Format :</b>
-                        <li>N64, Gamecube, Wii</li>
-                        <li>Groupes tirés au sort (sans garantie).</li>
-                        <li>Egalité départagée par le nombre de 1ère place + Pile/Face</li>
-                    </ul>
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2011 -->
-            <article>
-                <h3>Résultat de l'édition 2011</h3>
-                <div class="image-container">
-                    <img src="resultats/MK11Resultats.png" alt="Image 1" />
-                </div>
-                <div class="article-content article-collapsed" id="articleContent">
-                    <p class="justifie">
-                        Palmarès mis à jour après l'édition 2011 qui a vu Thomas Sroczynski conserver sa couronne et
-                        égaler
-                        le record de 3 victoires consécutives. Gageons que l'édition de l'année prochaine sera le
-                        théâtre
-                        d'un mano à mano d'anthologie dans le but de devenir le plus grand champion de l'histoire de
-                        Mario
-                        Kart. <br>
-                        Le podium est complété par Thomas Scalzitti qui coiffe sur le poteau Arnaud Mattern. Deux
-                        grandes
-                        surprises sont toutefois notables : la première, la descente aux enfers du vainqueur de
-                        l'édition
-                        2008, Bao Bab, dont le génie et la technique lui permettaient de viser des places plus hautes.
-                        Mais
-                        son plus grand défaut, son absence d'enzyme, a su être exploité par ses adversaires alors que le
-                        podium lui était promis. <br>
-                        L'autre surprise est la place très modeste de Yann Genton, venu d'après ses
-                        déclarations "chercher la victoire", mais qui a dû batailler dans la deuxième partie de tableau
-                        avec
-                        Alejandro Del Monte, Arnaud Cavecchia et Pascal Cousto. Beaucoup voyait en ce jeune challenger,
-                        le
-                        champion de demain, mais son manque d'expérience et son aversion pour les courses sans chute ont
-                        anéanti les espoirs placés en lui. <br>
-                        Merci à tous, et à l'année prochaine !
-
-
-                    <ul> <b>Format :</b>
-                        <li>3 Gamecubes</li>
-                        <li>Montés-Descentes entre 3 poules.</li>
-                        <li>Poule 1 : (7pts, 6pts, 5 pts, 4pts), Poule 2 : (4pts, 3pts, 2pts), Poule 3 : (2pts, 1pt,
-                            0pt)</li>
-                        <li>J0 pour former les poules, mais points non pris en compte</li>
-                        <li>Egalité non départagée (moité des points chacun)</li>
-                    </ul>
-
-
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-            <!-- Article 2010 -->
-            <article>
-                <h3>Résultat de l'édition 2010 </h3>
-                <div class="image-container">
-                    <img src="resultats/MK10Resultats.png" alt="Image 1" />
-                </div>
-                <p class="justifie">
-
-                <ul> <b>Format :</b>
-                    <li>3 Gamecubes</li>
-                    <li>Montés-Descentes entre 3 poules.</li>
-                    <li>Poule 1 : (7pts, 6pts, 5 pts, 4pts), Poule 2 : (4pts, 3pts, 2pts), Poule 3 : (2pts, 1pt, 0pt)
-                    </li>
-                    <li>J0 pour former les poules</li>
-                    <li>Egalité non départagée (moité des points chacun)</li>
-                </ul>
-                </p>
-            </article>
-
-            <!-- Article 2009 -->
-            <article id="2009">
-                <h3>Résultat de l'édition 2009 <span style="color: red;"> - INCOMPLETS</span> </h3>
-
-                <div class="image-container-small">
-                    <img src="resultats/MK09Resultats.png" alt="Image 1" />
-                </div>
-                <p class="justifie">
-                    Ce que l'on sait sur cette édition :<br>
-                <ul>
-                    <li>Sro #1 et Bao #2 (<a
-                            href="https://www.facebook.com/photo?fbid=10163673315959394&set=pcb.10163673399334394"
-                            style=" color: goldenrod;">Hall of Fame sur Facebook</a>)</li>
-                    <li>Aurélien #3 (<a
-                            href="https://www.facebook.com/abechler/posts/pfbid0DSxHdhG7q3x599HNr3nAsqxnnW8TQoNtjou2MN9RN2hBdauprkT6YaUhrFGEHJDel?rdid=oRcfRZzmr3nvhtKQ#"
-                            style=" color: goldenrod;">Post Facebook</a>)</li>
-                    <li>Goldschmidt dernier, Courtot antépénultième (<a
-                            href="https://www.facebook.com/abechler/posts/pfbid0DSxHdhG7q3x599HNr3nAsqxnnW8TQoNtjou2MN9RN2hBdauprkT6YaUhrFGEHJDel?rdid=oRcfRZzmr3nvhtKQ#"
-                            style=" color: goldenrod;">Commentaire Facebook</a>)</li>
-                    <li>Stéphane, Scal présents (<a
-                            href="https://www.facebook.com/abechler/posts/pfbid0DSxHdhG7q3x599HNr3nAsqxnnW8TQoNtjou2MN9RN2hBdauprkT6YaUhrFGEHJDel?rdid=oRcfRZzmr3nvhtKQ#"
-                            style=" color: goldenrod;">Commentaire Facebook</a>)</li>
-                    <li>La Touz présent (<a
-                            href="https://www.facebook.com/events/823621494374117/permalink/848221451914121/"
-                            style=" color: goldenrod;">Commentaire Facebook sur l'événement l'année d'après</a>)</li>
-                    <li>Janssen était présent (SMS Aurélien->Stéphane) </li>
-                    <li>On était 12 (SMS Aurélien->Stéphane)</li>
-                </ul>
-                A ce stade, on a donc la confirmation de 9 participants sur les 12. Pour les 3 manquants, cela doit se
-                jouer entre :
-                <ul>
-                    <li>Carlino qui était là en 2006, 2007 puis en 2010</li>
-                    <li>Alej qui était là de 2010 à 2013</li>
-                    <li>Hamdoune dont certains souvenir indiquent sa présence </li>
-                    <li>Wanack, Weibel (2003-2006) ou Alex </li>
-
-
-                </ul>
-
-                </p>
-            </article>
-
-
-            <!-- Article 2008 -->
-            <article id="2008">
-                <h3>Résultat de l'édition 2008<span style="color: red;"> - INCOMPLETS</span> </h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK08Resultats.png" alt="Image 1" />
-                </div>
-                <p class="justifie">
-
-                </p>
-            </article>
-
-
-            <!-- Article 2007 -->
-            <article id="2007">
-                <h3>Résultat de l'édition 2007</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK07Resultats.png" alt="Image 1" />
-                </div>
-                <p class="justifie">
-                <ul> <b>Format :</b>
-                    <li>2 Gamecubes</li>
-                    <li>3 Journées avec Groupe puis phase finale</li>
-                    <li>Personnages tirés aux sort</li>
-                    <li>Egalité non départagée (points max aux deux)</li>
-                </ul>
-                </p>
-            </article>
-
-            <!-- Article 2006 -->
-            <article>
-                <h3>Résultat de l'édition 2006</h3>
-
-                <div class="image-container-3">
-                    <img src="resultats/MK06Resultats.png" alt="Image 1" />
-                </div>
-                <p class="justifie">
-                <ul> <b>Format :</b>
-                    <li>2 Gamecubes</li>
-                    <li>3 Journées avec Groupe puis phase finale</li>
-                    <li>Personnages tirés aux sort</li>
-                    <li>Egalité non départagée (points max aux deux)</li>
-                </ul>
-                </p>
-            </article>
-
-            <!-- Article 2005 -->
-            <article>
-                <h3>Résultat de l'édition 2005</h3>
-
-                <div class="image-container-3">
-                    <img src="resultats/MK05Resultats.png" alt="Image 1" />
-                </div>
-                <p class="justifie">
-                <ul> <b>Format :</b>
-                    <li>2 Gamecubes</li>
-                    <li>3 Journées avec Groupe puis phase finale</li>
-                    <li>Personnages tirés aux sort</li>
-                    <li>Egalité non départagée (points max aux deux)</li>
-                </ul>
-                </p>
-            </article>
-
-            <!-- Article 2004 -->
-            <article>
-                <h3>Résultat de l'édition 2004</h3>
-                <div class="image-container-3">
-                    <img src="resultats/MK04Resultats.png" alt="Image 1" />
-                </div>
-                <p class="justifie">
-                <ul> <b>Format :</b>
-                    <li>2 Gamecubes</li>
-                    <li>3 Journées avec Groupe puis phase finale</li>
-                    <li>Personnages tirés aux sort</li>
-                    <li>Egalité non départagée (points max aux deux)</li>
-                </ul>
-
-                </p>
-            </article>
-
-            <!-- Article 2003 -->
-            <article>
-                <h3>Résultat de l'édition 2003</h3>
-
-                <div class="image-container-3">
-                    <img src="resultats/MK03Resultats.png" alt="Image 1" />
-                </div>
-                <p class="justifie">
-                <ul> <b>Format :</b>
-                    <li>2 Gamecubes</li>
-                    <li>3 Journées avec Groupe puis phase finale</li>
-                    <li>Personnages tirés aux sort</li>
-                    <li>Egalité non départagée (points max aux deux)</li>
-                </ul>
-                </p>
-            </article>
-
-        </section>
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button id="btnTop" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #DAA520;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    display: none;
+" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+        ↑
+    </button>
+
+    <script>
+        window.onscroll = function () {
+            const btn = document.getElementById('btnTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+    </script>
+
+    <script src="sidebar.js" defer></script>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+        <span id="lightbox-close">&times;</span>
+        <span id="lightbox-prev">&#8249;</span>
+        <img id="lightbox-img" src="" alt="Photo agrandie" />
+        <span id="lightbox-next">&#8250;</span>
+        <div id="lightbox-caption"></div>
     </div>
-
-    <script src="script.js" defer></script>
 
 </body>
 

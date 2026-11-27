@@ -4,19 +4,396 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page d'accueil</title>
+    <title>Accueil - Tournoi Mario Kart</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ✅ Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS personnalisé -->
     <link rel="stylesheet" href="style.css">
 </head>
 
-<img src="banane.jpg" class="coin top-left" />
-<img src="banane.jpg" class="coin top-right" />
-<!-- <img src="banane.jpg" class="coin bottom-left" />
-<img src="banane.jpg" class="coin bottom-right" /> -->
-
-
 <body>
+    <!-- Bananes décoratives -->
+    <img src="banane.jpg" class="coin top-left" alt="Banane décorative" />
+    <img src="banane.jpg" class="coin top-right" alt="Banane décorative" />
+
+    <!-- Header dynamique -->
     <div id="header"></div>
 
+    <!-- Contenu principal avec Bootstrap Grid -->
+    <div class="container-fluid py-4">
+        <div class="row g-4">
+
+            <!-- ✅ Sidebar : en bas sur mobile, à gauche sur desktop -->
+            <aside class="col-12 col-lg-3 order-2 order-lg-1">
+
+                <!-- Classement dernière édition -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0" id="classement-sidebar-titre">🏆 Classement 2025</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classement-sidebar-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Hall of Fame -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">🏆 Hall of Fame</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Nom</th>
+                                    <th>Titres</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hall-of-fame-body">
+                                <!-- Chargé dynamiquement par sidebar.js -->
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted small py-3">
+                                        Chargement...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ✅ Contenu principal : en haut sur mobile, à droite sur desktop -->
+            <section class="col-12 col-lg-9 order-1 order-lg-2">
+
+                <h2 class="mb-4">📰 Actualités</h2>
+
+                <!-- Article 1 : Lancement du site -->
+                <article class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Lancement du site internet !</h3>
+                        <div class="card-text">
+                            <p>
+                                Après des années à utiliser des feuilles de papier pour les résultats, puis celles
+                                passées à écrire
+                                les débriefs sur Facebook, on bascule dans la modernité avec le lancement d'un site
+                                internet dédié
+                                au tournoi Mario Kart du Sro Day.
+                            </p>
+                            <p>
+                                Il a pour vocation de réunir tous les précédents résultats, les débriefs, et d'archiver
+                                plus de 20
+                                ans de courses endiablées.
+                            </p>
+                            <p>La structure est la suivante :</p>
+                            <ul>
+                                <li><em><a href="index.html">Actualités</a></em> : comme son nom l'indique, les
+                                    dernières informations et résultats y seront publiés.</li>
+                                <li><em><a href="historique.html">Historique</a></em> : l'endroit où retrouver les
+                                    résultats et les debriefs de toutes les éditions.</li>
+                                <li><em><a href="participants.html">Participants</a></em> : la liste de tous les joueurs
+                                    et joueuses ayant participé au moins une fois au tournoi, ainsi qu'un résumé de
+                                    leurs performances.</li>
+                                <li><em><a href="MKBet.html">MKBet</a></em> : l'onglet réservé à la compétition de paris
+                                    (annexe du tournoi) avec la publication des côtes, un simulateur de côtes et les
+                                    résultats des précédentes années.</li>
+                                <li><em><a href="statistiques.html">Statistiques</a></em> : des statistiques détaillées
+                                    sur les précédents tournois et les performances individuelles de chaque participant.
+                                </li>
+                                <li><em><a href="plannings.html">Plannings</a></em> : les différents plannings du
+                                    tournoi à télécharger avec pour chacun les garanties associées</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2 : Archives -->
+                <article class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Des archives presque complètes !!</h3>
+                        <div class="card-text text-justify">
+                            <p>
+                                Contre toute attente, l'ami Sro a retrouvé la fameuse enveloppe (encore une !) contenant
+                                le détail
+                                de la compétition pendant les années 2003-2011, époque où les résultats n'étaient pas
+                                publiés sur internet.
+                            </p>
+                            <p>
+                                Cela permet de compléter notre base de données. Néanmoins, il manque encore les
+                                résultats détaillés
+                                des années 2008 et 2009, pour lesquels nous arrivons à reconstituer des bouts de
+                                classements grâce à
+                                des bribes d'informations provenant de post Facebook, messages et souvenirs. Si vous
+                                avez des infos, des
+                                souvenirs de ces éditions, n'hésitez pas à nous en faire part.
+                            </p>
+                            <p>
+                                Tous les résultats sont consultables dans l'onglet <em><a
+                                        href="historique.html">Historique</a></em>, avec en particulier les
+                                années incomplètes <em><a href="historique.html#2008">2008</a></em> et <em><a
+                                        href="historique.html#2009">2009</a></em>.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3 : Résultats 2025 -->
+                <article class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Résultat de l'édition 2025</h3>
+
+                        <!-- Image des résultats -->
+                        <!-- <div class="image-container mb-3">
+                            <img src="resultats/MK25Resultats.png" alt="Résultats 2025" class="img-fluid rounded" />
+                        </div> -->
+
+                        <!-- ✅ Conteneur pour le tableau (sera rempli dynamiquement) -->
+                        <div id="tableau-2025"></div>
+
+
+                        <br>
+
+                        <div class="article-content article-collapsed">
+                            <p class="text-justify">
+                                Voici les résultats (tant attendus !) du traditionnel tournoi Mario Kart organisé
+                                cette fois encore chez l'ami Sro. Nous avons d'ailleurs renoué avec nos anciennes
+                                habitudes puisque nous avons été
+                                assez nombreux pour faire un foot le matin (8 + 2 enfants du coin^^), signe des progrès
+                                constants de la médecine. Puis la soirée a donné lieu à une compétition sur les
+                                activités multi-jeux
+                                (fléchette, billard japonais, pétanque-oranges et mini-ping-pong) inaugurées l'an
+                                dernier. Cette compétition
+                                annexe a vu la victoire de Ludo qui a réalisé un quasi-sans-faute.
+                            </p>
+                            <p class="text-justify">
+                                Mais revenons au tournoi Mario Kart : au programme, 11 participants répartis sur 4
+                                consoles
+                                (N64, Gamecube, DS, Wii) avec des contraintes assurant que chacun joue à peu près le
+                                même nombre de
+                                fois sur chaque console et contre chaque adversaire au cours de l'après-midi.
+                            </p>
+                            <p class="text-justify">
+                                Et la victoire revient à Clément qui a réalisé un parcours remarquable sur toutes les
+                                consoles.
+                                Il s'est quand même infligé une ultime frayeur sur les deux dernières journées alors
+                                qu'il voyait
+                                le redoutable polonais grignoter son retard et être à deux doigts de le pousser aux
+                                prolongations
+                                sur les routes arc-en-ciel. Mais il a tenu bon et s'est donc offert une deuxième
+                                couronne 19 ans (
+                                !!) après son premier sacre. Inutile de préciser que c'est le plus grand écart d'années
+                                entre deux
+                                titres (consécutifs ou non).
+                            </p>
+                            <p class="text-justify">
+                                Son dauphin n'est autre que l'ami Sro qui confirme son regain de forme en décrochant un
+                                3ème
+                                podium lors des 4 dernières éditions. Ses performances moyennes sur N64 lui auront coûté
+                                la victoire.
+                                Cela reste une très belle seconde place pour le Poulidor polonais qui détient le record
+                                en la matière
+                                avec 8 médailles d'argent en 20 participations.
+                            </p>
+                            <p class="text-justify">
+                                Le podium est complété par un autre habitué des honneurs à savoir La Touz. Après un
+                                départ
+                                diesel, il a réalisé un quasi-sans-faute dans la dernière ligne droite pour finir à
+                                égalité de points
+                                avec Sro (avec notamment 100% des points sur N64 et Gamecube). Les confrontations
+                                directes étant
+                                faveur de ce dernier, cela ne sera pas l'année du premier titre pour La Touz qui reste
+                                le joueur avec
+                                le plus de participations (15) à n'avoir aucune étoile sur son maillot (l'inverse de son
+                                club de
+                                foot de cœur ❤).
+                            </p>
+                            <p class="text-justify">
+                                Vient ensuite une belle brochette de 3 joueurs à égalité à 19 points et départagés aux
+                                confrontations directes et nombre de premières places.
+                                Au pied du podium donc, nous retrouvons Courtot qui égale ses meilleures performances de
+                                2023 et
+                                2012. Comme à son habitude, il a été brillant sur DS et Wii (18 pts gagnés) et très
+                                moyen, pour
+                                ne pas dire autre chose, sur N64 et GC (1 pt de gagné).
+                            </p>
+                            <p class="text-justify">
+                                A la cinquième position, Carlino a un profil un peu similaire avec une affection
+                                prononcée pour
+                                la N64, sur laquelle il a pu jouer 4 fois et récolter 9 pts. Mais cette année il a
+                                réussi à aller
+                                chercher des points ailleurs, en particulier sur DS et Wii pour accrocher son meilleur
+                                résultat
+                                en carrière !
+                            </p>
+                            <p class="text-justify">
+                                A la sixième place, c'est moi, qui réussit à relever la tête après la performance
+                                calamiteuse de
+                                2024. Des résultats corrects dans l'ensemble malgré des fautes bêtes sur les deux
+                                dernières
+                                journées qui me coûtent des points importants. Mais je pense qu'en continuant avec des
+                                performances comme
+                                celle-là, la routourne va vite tourner comme disait le philosophe boulonnais.
+                            </p>
+                            <p class="text-justify">
+                                A la septième place, c'est Ludo qui domine la seconde partie de tableau. Malgré des bons
+                                résultats sur N64 (habituel) et sur Wii (beaucoup moins habituel), il a été plombé par
+                                ses résultats sur
+                                DS et GC. Certains attendaient plus de cet ancien vainqueur qui n'a plus été sur le
+                                podium depuis
+                                2019.
+                            </p>
+                            <p class="text-justify">
+                                Bao suit à la huitième position. Quelle désillusion pour le triple vainqueur de la
+                                compétition
+                                qui obtient là son plus mauvais rang. Ses performances sur N64 ont été bonnes mais que
+                                dire de
+                                celles sur DS, Wii et même Gamecube, console sur laquelle il fût jadis si dominateur.
+                            </p>
+                            <p class="text-justify">
+                                Arrivé à ce stade, le lecteur doit être en train de s'interroger : « tiens, Scal n'a pas
+                                dû
+                                participer cette année, impossible que le tenant du titre soit tombé si bas ». Et bien
+                                que
+                                nenni, il était bel et bien là et a échoué à une piteuse 9ème place… Jamais on n'avait
+                                vu un tenant du
+                                titre si mal placé, de surcroît l'année succédant à son sacre. D'ailleurs vous
+                                remarquerez sur la
+                                photo, que même les projecteurs l'ont fui pour le laisser dans l'ombre… A lui de tout
+                                faire pour
+                                revenir dans la lumière dès l'année prochaine !
+                            </p>
+                            <p class="text-justify">
+                                Dixième et avant-dernier, notre Vix national qui récupère sa place de 2023, l'année où
+                                il avait
+                                renoué avec la compétition après 15 ans de trêve. La DS semble être une console qui lui
+                                convient
+                                puisqu'il est positif dessus en ayant même remporté une journée dessus.
+                            </p>
+                            <p class="text-justify">
+                                Pour clore ce classement, puisqu'il faut qu'il y en ait un, c'est Mathieu un
+                                nouveau
+                                venu. Faisant partie de la famille de Scal, ce dernier lui avait parlé de l'événement
+                                lors d'un repas
+                                pendant les fêtes de fin d'année (et vantant sans doute ses mérites personnels par la
+                                même
+                                occasion). Intrigué, il est venu la fleur au fusil (ou plutôt au kart) et a appris à ses
+                                dépens
+                                qu'on ne s'improvise pas joueur de Mario Kart du jour au lendemain, notamment sur les
+                                consoles
+                                les plus anciennes. Mais il a pris ses marques au fur et à mesure de la journée, en en
+                                remportant
+                                notamment une sur la fin. En espérant que ce baptême du feu ne l'a pas dégoûté, et qu'il
+                                sera
+                                partant pour confirmer, les prochaines années, les promesses aperçues lors des dernières
+                                courses.
+                            </p>
+                            <p class="text-justify">
+                                En parallèle, plusieurs nouveautés ont été introduites dans cette édition.
+                                A commencer par des peluches récompenses à conserver par respectivement le gagnant et le
+                                perdant
+                                jusqu'à l'année prochaine pour les remettre en jeu. De plus, tous les gagnants
+                                historiques ont
+                                reçu un porte-clé Mario Kart collector (David Janssen, il y en a un qui t'attend) et à
+                                partir de
+                                cette édition chaque nouveau gagnant en obtiendra un (Clément est donc le seul à en
+                                avoir 2 !!). Autre
+                                nouveauté, un concours de paris en amont de la compétition dont les côtes sont basées
+                                sur les
+                                résultats deux dernières éditions. Et si certaines côtes semblaient réalistes et
+                                acceptés de
+                                tous (notamment la victoire de Clément à 2.04), d'autres ont fait plus jaser (la côte
+                                podium de Ludo
+                                à 29 ou celle de Vix à +infini pour la victoire finale 😃). Et c'est Heddy Arab qui
+                                remporte cette
+                                compétition (à défaut d'avoir participé au tournoi en lui-même) en ayant misé sur le bon
+                                cheval,
+                                en l'occurrence Sro sur le podium (côte à 5.73).
+                            </p>
+                            <p class="text-justify">
+                                Bref, merci à tous pour cette journée bien remplie et rendez-vous l'année prochaine 😊
+                            </p>
+                            <div class="format-box alert alert-info mt-3">
+                                <h4>📋 Format</h4>
+                                <ul class="mb-0">
+                                    <li>4 consoles : N64, Gamecube, DS, Wii</li>
+                                    <li>Seulement 3 consoles utilisées par journée</li>
+                                    <li>11 journées de 4 courses</li>
+                                    <li>Groupes tirés au sort avec garantie de jouer entre 2 et 4 fois sur chaque
+                                        console. </li>
+                                    <li>Egalités départagées par le nombre de 1ère place + 1 Course </li>
+                                    <li>Egalités classement final : confrontations directe et courses arc-en-ciel pour
+                                        la première place </li>
+                                </ul>
+                            </div>
+                            <div class="galerie-photos">
+                                <img src="resultats/MK2025_photo.JPG" alt="Photo groupe - Tournoi 2025" />
+                                <img src="resultats/MK25_tableau.jpg" alt="Tableau - Tournoi 2025" />
+                                <img src="resultats/MK25_DynamicResultats.jpg" alt="Evolution dynamique du classement - Tournoi 2025" />
+                                <img src="resultats/MKBet25_tableau.jpeg" alt="Résultats - MKbet 2025" />
+
+                                <!-- Ajoutez autant de photos que vous voulez -->
+                            </div>
+                        </div>
+                        <!-- Galerie photos 2025 -->
+
+
+                        <div class="button-container">
+                            <button class="btn btn-primary toggleButton">Lire plus</button>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script personnalisé -->
+    <script src="script.js" defer></script>
+
+    <!-- ✅ Script générique pour charger les tableaux -->
+    <script src="charger_tableau.js" defer></script>
+
+    <!-- ✅ Chargement des tableaux des éditions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Charger tous les tableaux en séquence
+            await chargerTableauEdition(2025, 'tableau-2025');
+
+            // ✅ Initialiser la lightbox APRÈS le chargement
+            initLightbox();
+
+            // ✅ Scroller vers l'ancre APRÈS que tous les tableaux sont chargés
+            scrollToAnchor();
+        });
+
+    </script>
+
+    <!-- Chargement du header -->
     <script>
         fetch('header.html')
             .then(response => response.text())
@@ -24,497 +401,48 @@
                 document.getElementById('header').innerHTML = data;
             });
     </script>
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button id="btnTop" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #DAA520;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    display: none;
+" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+        ↑
+    </button>
 
+    <script>
+        window.onscroll = function () {
+            const btn = document.getElementById('btnTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+    </script>
+    <script src="sidebar.js" defer></script>
 
-
-
-    <div class="main-content">
-        <!-- Colonne de classement -->
-        <aside class="classement">
-            <h2>Classement 2025</h2>
-            <table border="1" cellpadding="5" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>Rang</th>
-                        <th>Nom</th>
-                        <th>Points</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>🏆</td>
-                        <td><a href="participants.html#clement"
-                                style="text-decoration: none; color: inherit;">Clément</a> *</td>
-                        <td>27</td>
-                    </tr>
-                    <tr>
-                        <td>2.</td>
-                        <td><a href="participants.html#sro" style="text-decoration: none; color: inherit;">Sro</a> ***
-                        </td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>3.</td>
-                        <td><a href="participants.html#touz" style="text-decoration: none; color: inherit;">La Touz</a>
-                        </td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>4.</td>
-                        <td><a href="participants.html#courtot"
-                                style="text-decoration: none; color: inherit;">Courtot</a></td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>5.</td>
-                        <td><a href="participants.html#carlino"
-                                style="text-decoration: none; color: inherit;">Carlino</a></td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>6.</td>
-                        <td><a href="participants.html#aurelien"
-                                style="text-decoration: none; color: inherit;">Aurélien</a> *********</td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>7.</td>
-                        <td><a href="participants.html#ludo" style="text-decoration: none; color: inherit;">Ludo</a> *
-                        </td>
-                        <td>17</td>
-                    </tr>
-                    <tr>
-                        <td>8.</td>
-                        <td><a href="participants.html#bao" style="text-decoration: none; color: inherit;">Bao</a> ***
-                        </td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td>9.</td>
-                        <td><a href="participants.html#scal" style="text-decoration: none; color: inherit;">Scal</a> **
-                        </td>
-                        <td>14</td>
-                    </tr>
-                    <tr>
-                        <td>10.</td>
-                        <td><a href="participants.html#vix" style="text-decoration: none; color: inherit;">Vix</a></td>
-                        <td>10</td>
-                    </tr>
-                    <tr>
-                        <td>11.</td>
-                        <td><a href="participants.html#mathieu"
-                                style="text-decoration: none; color: inherit;">Mathieu</a></td>
-                        <td>9</td>
-                    </tr>
-                </tbody>
-            </table>
-            <br>
-            <br>
-            <br>
-            <h2>Hall of Fame</h2>
-            <table border="1" cellpadding="5" cellspacing="0">
-                <tr>
-                    <th>Rang</th>
-                    <th>Nom</th>
-                    <th>Titres</th>
-                </tr>
-                <tr>
-                    <td>1.</td>
-                    <td><a href="participants.html#aurelien" style="text-decoration: none; color: inherit;">Aurélien</a>
-                    </td>
-                    <td>9</td>
-                </tr>
-                <tr>
-                    <td>2.</td>
-                    <td><a href="participants.html#sro" style="text-decoration: none; color: inherit;">Sro</a></td>
-                    <td>3</td>
-                </tr>
-                <tr>
-                    <td>3.</td>
-                    <td><a href="participants.html#bao" style="text-decoration: none; color: inherit;">Bao</a></td>
-                    <td>3</td>
-                </tr>
-                <tr>
-                    <td>4.</td>
-                    <td><a href="participants.html#scal" style="text-decoration: none; color: inherit;">Scal</a></td>
-                    <td>2</td>
-                </tr>
-                <tr>
-                    <td>4.</td>
-                    <td><a href="participants.html#clement" style="text-decoration: none; color: inherit;">Clément</a>
-                    </td>
-                    <td>2 🔝 </td>
-                </tr>
-                <tr>
-                    <td>5.</td>
-                    <td><a href="participants.html#janssen" style="text-decoration: none; color: inherit;">Janssen</a>
-                    </td>
-                    <td>1</td>
-                </tr>
-                <tr>
-                    <td>6.</td>
-                    <td><a href="participants.html#ludo" style="text-decoration: none; color: inherit;">Ludo</a></td>
-                    <td>1</td>
-                </tr>
-            </table>
-
-            <!-- <a href="https://www.compteurdevisite.com" title="compteur site"><img src="https://counter1.optistats.ovh/private/compteurdevisite.php?c=99w27yw21l941bcpxzbq1d96gj11mh8k" border="0" title="compteur site" alt="compteur site"></a> -->
-
-        </aside>
-
-        <!-- Section Actualité -->
-        <section class="actualite">
-            <h2>Actualités</h2>
-            <!-- Article 1 -->
-            <article>
-                <h3>Lancement du site internet !</h3>
-                <p>
-                    Après des années à utiliser des feuilles de papier pour les résultats, puis celles passées à écrire
-                    les débriefs sur Facebook, on bascule dans la modernité avec le lancement d'un site internet dédié
-                    au tournoi Mario Kart du Sro Day. <br>
-                    Il a pour vocation de réunir tous les précédents résultats, les débriefs, et d'archiver plus de 20
-                    ans de courses endiablées.
-                </p>
-
-                <p> La structure est la suivante : <br>
-                <ul>
-                    <li><em><a href="index.html" style="text-decoration: none; color: inherit;">Actualités</a></em> :
-                        comme son nom l'indique, les dernières informations et résultats y seront publiés.
-                    </li>
-                    <li><em><a href="historique.html" style="text-decoration: none; color: inherit;">Historique</a></em>
-                        :
-                        l'endroit où retrouver les résultats et les debriefs de toutes les éditions.</li>
-                    <li><em><a href="participants.html"
-                                style="text-decoration: none; color: inherit;">Participants</a></em> : la
-                        liste de tous les joueurs et joueuses ayant participé au moins une fois au
-                        tournoi, ainsi qu'un résumé de leurs performances.</li>
-                    <li><em><a href="MKBet.html" style="text-decoration: none; color: inherit;">MKBet</a></em> :
-                        l'onglet réservé
-                        à la compétition de paris (annexe du tournoi) avec la publication des
-                        côtes ainsi que les résultats.</li>
-                    <li><em><a href="reglement.html" style="text-decoration: none; color: inherit;">Règlement</a></em> :
-                        les
-                        (R)ègles de la compétition, ainsi que des informations sur la manières dont les
-                        plannings des tournois sont construits.</li>
-                </ul>
-
-                </p>
-            </article>
-
-            <!-- Article 2 -->
-            <article>
-                <h3>Des archives presque complètes ! !</h3>
-                <p class="justifie">
-                    Contre toute attente, l'ami Sro a retrouvé la fameuse enveloppe (encore une !) contenant le détail
-                    de la compétition pendant les
-                    années 2003-2011, époque où les résultats n'étaient pas publiés sur internet. <br>
-                    Cela permet de compléter notre base de données. Néanmoins, il manque encore les résultats détaillés
-                    des années 2008 et 2009, pour lesquels nous arrivons à reconstituer des bouts de classements grâce à
-                    des bribes d'informations provenant de post Facebook (voir ici, ici). Si vous avez des infos, des
-                    souvenirs de ces éditions (en particulier vous concernant, n'hésitez pas à nous en faire part). <br>
-                    <br>
-                    Tous les résultats sont consultables dans l'onglet <em><a href="historique.html"
-                            style="text-decoration: none; color: inherit;">Historique</a></em>, avec en particulier les
-                    années incomplètes <em><a href="historique.html#2008"
-                            style="text-decoration: none; color: inherit;">2008</a></em> et <em><a
-                            href="historique.html#2009" style="text-decoration: none; color: inherit;">2009</a></em>.
-
-                </p>
-            </article>
-
-            <!-- Article 1 -->
-            <article>
-                <h3>Résultat de l'édition 2025</h3>
-                <div class="image-container">
-                    <img src="resultats/MK25Resultats.png" alt="Image 1" />
-                </div>
-                <!-- <table border="2" cellspacing="0" cellpadding="5"
-                    style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif;">
-                    <thead>
-                        <tr>
-                            <th rowspan="2" style="text-align: center;"> </th>
-                            <th rowspan="2" style="text-align: center;"> </th>
-                            <th rowspan="2" style="text-align: center;">Points</th>
-                            <th colspan="8" style="text-align: center;">DETAILS</th>
-                        </tr>
-                        <tr>
-                            <th colspan="2"  style="text-align: center;">N64</th>
-                            <th colspan="2"  style="text-align: center;">GC</th>
-                            <th colspan="2"  style="text-align: center;">DS</th>
-                            <th colspan="2" style="text-align: center;">Wii</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="text-align: center;">1</td>
-                            <td style="text-align: center;">Clément *</td>
-                            <td style="text-align: center;">27</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                            <td style="text-align: center;color: blue;">11/12</td>
-                            <td style="text-align: center;color: blue;">92%</td>
-                            <td style="text-align: center;color: blue;">5/6</td>
-                            <td style="text-align: center;color: blue;">83%</td>
-                            <td style="text-align: center; color: orange;">6/6</td>
-                            <td style="text-align: center; color: orange;">100%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">2</td>
-                            <td style="text-align: center;">Sro ***</td>
-                            <td style="text-align: center;">25</td>
-                            <td style="text-align: center;">3/6</td>
-                            <td style="text-align: center;">50%</td>
-                            <td style="text-align: center;color: blue;">7/9</td>
-                            <td style="text-align: center;color: blue;">78%</td>
-                            <td style="text-align: center;color: orange;">6/6</td>
-                            <td style="text-align: center;color: orange;">100%</td>
-                            <td style="text-align: center;color: blue;">9/12</td>
-                            <td style="text-align: center;color: blue;">75%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">3</td>
-                            <td style="text-align: center;">La Touz</td>
-                            <td style="text-align: center;">25</td>
-                            <td style="text-align: center;color: orange;">9/9</td>
-                            <td style="text-align: center;color: orange;">100%</td>
-                            <td style="text-align: center;color: orange;">6/6</td>
-                            <td style="text-align: center;color: orange;">100%</td>
-                            <td style="text-align: center;color: blue;">6/9</td>
-                            <td style="text-align: center;color: blue;">66%</td>
-                            <td style="text-align: center; color: red;">4/9</td>
-                            <td style="text-align: center; color: red;">44%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">4</td>
-                            <td style="left">Courtot</td>
-                            <td style="text-align: center;">19</td>
-                            <td style="text-align: center;color: red;">0/6</td>
-                            <td style="text-align: center;color: red;">0%</td>
-                            <td style="text-align: center;color: red;">1/6</td>
-                            <td style="text-align: center;color: red;">17%</td>
-                            <td style="text-align: center;color: blue;">10/12</td>
-                            <td style="text-align: center;color: blue;">83%</td>
-                            <td style="text-align: center;color: blue;">8/9</td>
-                            <td style="text-align: center;color: blue;">89%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">5</td>
-                            <td style="text-align: center;">Carlino</td>
-                            <td style="text-align: center;">19</td>
-                            <td style="text-align: center;color: blue;">9/12</td>
-                            <td style="text-align: center;color: blue;">75%</td>
-                            <td style="text-align: center;color: red;">1/6</td>
-                            <td style="text-align: center;color: red;">17%</td>
-                            <td style="text-align: center;color: blue;">4/6</td>
-                            <td style="text-align: center;color: blue;">66%</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">6</td>
-                            <td style="text-align: center;">Aurélien ********</td>
-                            <td style="text-align: center;">19</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                            <td style="text-align: center;color: blue;">8/12</td>
-                            <td style="text-align: center;color: blue;">75%</td>
-                            <td style="text-align: center;">3/6</td>
-                            <td style="text-align: center;">50%</td>
-                            <td style="text-align: center;">3/6</td>
-                            <td style="text-align: center;">50%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">7</td>
-                            <td style="text-align: center;">Ludo *</td>
-                            <td style="text-align: center;">17</td>
-                            <td style="text-align: center;color: blue;">6/9</td>
-                            <td style="text-align: center;color: blue;">67%</td>
-                            <td style="text-align: center;color: red;">3/9</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                            <td style="text-align: center;color: red;">3/9</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                            <td style="text-align: center;color: blue;">5/6</td>
-                            <td style="text-align: center;color: blue;">83%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">8</td>
-                            <td style="text-align: center;">Bao ***</td>
-                            <td style="text-align: center;">14</td>
-                            <td style="text-align: center;color: blue;">7/9</td>
-                            <td style="text-align: center;color: blue;">78%</td>
-                            <td style="text-align: center;">3/6</td>
-                            <td style="text-align: center;">50%</td>
-                            <td style="text-align: center;color: red;">1/6</td>
-                            <td style="text-align: center;color: red;">17%</td>
-                            <td style="text-align: center;color: red;">3/12</td>
-                            <td style="text-align: center;color: red;">25%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">9</td>
-                            <td style="text-align: center;">Scal **</td>
-                            <td style="text-align: center;">14</td>
-                            <td style="text-align: center;color: red;">2/6</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                            <td style="text-align: center;color: red;">2/9</td>
-                            <td style="text-align: center;color: red;">22%</td>
-                            <td style="text-align: center;color: blue;">5/9</td>
-                            <td style="text-align: center;color: blue;">56%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">10</td>
-                            <td style="text-align: center;">Vix</td>
-                            <td style="text-align: center;">10</td>
-                            <td style="text-align: center;color: red;">2/9</td>
-                            <td style="text-align: center;color: red;">22%</td>
-                            <td style="text-align: center;color: red;">1/9</td>
-                            <td style="text-align: center;color: red;">11%</td>
-                            <td style="text-align: center;color: blue;">4/6</td>
-                            <td style="text-align: center;color: blue;">66%</td>
-                            <td style="text-align: center;color: red;">3/9</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center;">11</td>
-                            <td style="text-align: center;">Mathieu</td>
-                            <td style="text-align: center;">9</td>
-                            <td style="text-align: center;color: red;">0/9</td>
-                            <td style="text-align: center;color: red;">0%</td>
-                            <td style="text-align: center;color: red;">2/6</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                            <td style="text-align: center;color: red;">4/9</td>
-                            <td style="text-align: center;color: red;">44%</td>
-                            <td style="text-align: center;color: red;">3/9</td>
-                            <td style="text-align: center;color: red;">33%</td>
-                        </tr>
-                    </tbody>
-                </table> -->
-
-                <div class="article-content article-collapsed">
-                    <p class="justifie">Voici les résultats (tant attendus !) du traditionnel tournoi Mario Kart
-                        organisé
-                        cette fois encore
-                        chez l’ami Sro. Nous avons d’ailleurs renoué avec nos anciennes habitudes puisque nous avons été
-                        assez nombreux pour faire un foot le matin (8 + 2 enfants du coin^^), signe des progrès
-                        constants de
-                        la médecine. Puis la soirée a donné lieu à une compétition sur les activités multi-jeux
-                        (fléchette,
-                        billard japonais, pétanque-oranges et mini-ping-pong) inaugurées l’an dernier. Cette compétition
-                        annexe a vu la victoire de Ludo qui a réalisé un quasi-sans-faute.<br>
-                        Mais revenons au tournoi Mario Kart : au programme, 11 participants répartis sur 4 consoles
-                        (N64,
-                        Gamecube, DS, Wii) avec des contraintes assurant que chacun joue à peu près le même nombre de
-                        fois
-                        sur chaque console et contre chaque adversaire au cours de l’après-midi.<br>
-                        Et la victoire revient à Clément qui a réalisé un parcours remarquable sur toutes les consoles.
-                        Il
-                        s’est quand même infligé une ultime frayeur sur les deux dernières journées alors qu’il voyait
-                        le
-                        redoutable polonais grignoter son retard et être à deux doigts de le pousser aux prolongations
-                        sur
-                        les routes arc-en-ciel. Mais il a tenu bon et s’est donc offert une deuxième couronne 19 ans (
-                        !!)
-                        après son premier sacre. Inutile de préciser que c’est le plus grand écart d’années entre deux
-                        titres (consécutifs ou non).<br>
-                        Son dauphin n’est autre que l’ami Sro qui confirme son regain de forme en décrochant un 3ème
-                        podium
-                        lors des 4 dernières éditions. Ses performances moyennes sur N64 lui auront coûté la victoire.
-                        Cela
-                        reste une très belle seconde place pour le Poulidor polonais qui détient le record en la matière
-                        avec 8 médailles d’argent en 20 participations.<br>
-                        Le podium est complété par un autre habitué des honneurs à savoir La Touz. Après un départ
-                        diesel,
-                        il a réalisé un quasi-sans-faute dans la dernière ligne droite pour finir à égalité de points
-                        avec
-                        Sro (avec notamment 100% des points sur N64 et Gamecube). Les confrontations directes étant
-                        faveur
-                        de ce dernier, cela ne sera pas l’année du premier titre pour La Touz qui reste le joueur avec
-                        le
-                        plus de participations (15) à n’avoir aucune étoile sur son maillot (l’inverse de son club de
-                        foot
-                        de cœur ❤).<br>
-                        Vient ensuite une belle brochette de 3 joueurs à égalité à 19 points et départagés aux
-                        confrontations directes et nombre de premières places.
-                        Au pied du podium donc, nous retrouvons Courtot qui égale ses meilleures performances de 2023 et
-                        2012. Comme à son habitude, il a été brillant sur DS et Wii (18 pts gagnés) et très moyen, pour
-                        ne
-                        pas dire autre chose, sur N64 et GC (1 pt de gagné).
-                        A la cinquième position, Carlino a un profil un peu similaire avec une affection prononcée pour
-                        la
-                        N64, sur laquelle il a pu jouer 4 fois et récolter 9 pts. Mais cette année il a réussi à aller
-                        chercher des points ailleurs, en particulier sur DS et Wii pour accrocher son meilleur résultat
-                        en
-                        carrière !
-                        A la sixième place, c’est moi, qui réussit à relever la tête après la performance calamiteuse de
-                        2024. Des résultats corrects dans l’ensemble malgré des fautes bêtes sur les deux dernières
-                        journées
-                        qui me coûtent des points importants. Mais je pense qu’en continuant avec des performances comme
-                        celle-là, la routourne va vite tourner comme disait le philosophe boulonnais.
-                        A la septième place, c’est Ludo qui domine la seconde partie de tableau. Malgré des bons
-                        résultats
-                        sur N64 (habituel) et sur Wii (beaucoup moins habituel), il a été plombé par ses résultats sur
-                        DS et
-                        GC. Certains attendaient plus de cet ancien vainqueur qui n’a plus été sur le podium depuis
-                        2019.
-                        Bao suit à la huitième position. Quelle désillusion pour le triple vainqueur de la compétition
-                        qui
-                        obtient là son plus mauvais rang. Ses performances sur N64 ont été bonnes mais que dire de
-                        celles
-                        sur DS, Wii et même Gamecube, console sur laquelle il fût jadis si dominateur.
-                        Arrivé à ce stade, le lecteur doit être en train de s’interroger : « tiens, Scal n’a pas dû
-                        participer cette année, impossible que le tenant du titre soit tombé si bas ». Et bien que
-                        nenni, il
-                        était bel et bien là et a échoué à une piteuse 9ème place… Jamais on n’avait vu un tenant du
-                        titre
-                        si mal placé, de surcroît l’année succédant à son sacre. D’ailleurs vous remarquerez sur la
-                        photo,
-                        que même les projecteurs l’ont fui pour le laisser dans l’ombre… A lui de tout faire pour
-                        revenir
-                        dans la lumière dès l’année prochaine !
-                        Dixième et avant-dernier, notre Vix national qui récupère sa place de 2023, l’année où il avait
-                        renoué avec la compétition après 15 ans de trêve. La DS semble être une console qui lui convient
-                        puisqu’il est positif dessus en ayant même remporté une journée dessus.
-                        Pour clore ce classement, puisqu’il faut qu’il y en ait un, c’est Mathieu Lehmann un nouveau
-                        venu.
-                        Faisant partie de la famille de Scal, ce dernier lui avait parlé de l’événement lors d’un repas
-                        pendant les fêtes de fin d’année (et vantant sans doute ses mérites personnels par la même
-                        occasion). Intrigué, il est venu la fleur au fusil (ou plutôt au kart) et a appris à ses dépens
-                        qu’on ne s’improvise pas joueur de Mario Kart du jour au lendemain, notamment sur les consoles
-                        les
-                        plus anciennes. Mais il a pris ses marques au fur et à mesure de la journée, en en remportant
-                        notamment une sur la fin, En espérant que ce baptême du feu ne l’a pas dégoûté, et qu’il sera
-                        partant pour confirmer, les prochaines années, les promesses aperçues lors des dernières
-                        courses.
-                        En parallèle, plusieurs nouveautés ont été introduites dans cette édition.
-                        <br>
-                        A commencer par des peluches récompenses à conserver par respectivement le gagnant et le perdant
-                        jusqu’à l’année prochaine pour les remettre en jeu. De plus, tous les gagnants historiques ont
-                        reçu
-                        un porte-clé Mario Kart collector (David Janssen, il y en a un qui t’attend) et à partir de
-                        cette
-                        édition chaque nouveau gagnant en obtiendra un (Clément est donc le seul à en avoir 2 !!). Autre
-                        nouveauté, un concours de paris en amont de la compétition dont les côtes sont basées sur les
-                        résultats deux dernières éditions. Et si certaines côtes semblaient réalistes et acceptés de
-                        tous
-                        (notamment la victoire de Clément à 2.04), d’autres ont fait plus jaser (la côte podium de Ludo
-                        à 29
-                        ou celle de Vix à +infini pour la victoire finale 😃). Et c’est Heddy Arab qui remporte cette
-                        compétition (à défaut d’avoir participé au tournoi en lui-même) en ayant misé sur le bon cheval,
-                        en
-                        l’occurrence Sro sur le podium (côte à 5.73).
-                        Bref, merci à tous pour cette journée bien remplie et rendez-vous l’année prochaine 😊
-                    </p>
-                </div>
-                <div class="button-container">
-                    <button class="toggleButton">Lire plus</button>
-                </div>
-            </article>
-
-        </section>
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+        <span id="lightbox-close">&times;</span>
+        <span id="lightbox-prev">&#8249;</span>
+        <img id="lightbox-img" src="" alt="Photo agrandie" />
+        <span id="lightbox-next">&#8250;</span>
+        <div id="lightbox-caption"></div>
     </div>
 
-    <script src="script.js" defer></script>
 </body>
 
 </html>
