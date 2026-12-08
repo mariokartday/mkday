@@ -77,7 +77,7 @@ INSERT INTO mkbet_options (pari_id, texte_option, cote, est_gagnant, ordre) VALU
 (@pari3_id, 'Ludo', 83, FALSE, 3),
 (@pari3_id, 'Aurélien', 625, FALSE, 4),
 (@pari3_id, 'Sro', 1429, TRUE, 5),
-(@pari3_id, 'La Touz', 2500, TRUE, 6),
+(@pari3_id, 'La Touz', 2500, FALSE, 6),
 (@pari3_id, 'Courtot', 10000, FALSE, 7),
 (@pari3_id, 'Scal', 10000, FALSE, 8),
 (@pari3_id, 'Bao', 10000, FALSE, 9),
