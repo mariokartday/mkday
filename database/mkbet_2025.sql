@@ -21,7 +21,7 @@ INSERT INTO mkbet_options (pari_id, texte_option, cote, est_gagnant, ordre) VALU
 (@pari1_id, 'Vix', 10000, FALSE, 10);
 
 -- Exemple de votes (à adapter selon vos IDs participants)
-INSERT INTO mkbet_votes (pari_id, option_id, participant_id) VALUES
+INSERT INTO mkbet_votes (pari_id, option_id, mkbet_participant_id) VALUES
 (@pari1_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari1_id AND texte_option = 'Clément'), 2),
 (@pari1_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari1_id AND texte_option = 'Clément'), 4),
 (@pari1_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari1_id AND texte_option = 'Clément'), 12),
@@ -52,7 +52,7 @@ INSERT INTO mkbet_options (pari_id, texte_option, cote, est_gagnant, ordre) VALU
 (@pari2_id, 'Vix', 10000, FALSE, 10);
 
 -- Exemple de votes (à adapter selon vos IDs participants)
-INSERT INTO mkbet_votes (pari_id, option_id, participant_id) VALUES
+INSERT INTO mkbet_votes (pari_id, option_id, mkbet_participant_id) VALUES
 (@pari2_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari2_id AND texte_option = 'Aurélien'), 6),
 (@pari2_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari2_id AND texte_option = 'Aurélien'), 11),
 (@pari2_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari2_id AND texte_option = 'Aurélien'), 12),
@@ -76,7 +76,7 @@ INSERT INTO mkbet_options (pari_id, texte_option, cote, est_gagnant, ordre) VALU
 (@pari3_id, 'Carlino', 50, FALSE, 2),
 (@pari3_id, 'Ludo', 83, FALSE, 3),
 (@pari3_id, 'Aurélien', 625, FALSE, 4),
-(@pari3_id, 'Sro', 1429, TRUE, 5),
+(@pari3_id, 'Sro', 1429, FALSE, 5),
 (@pari3_id, 'La Touz', 2500, FALSE, 6),
 (@pari3_id, 'Courtot', 10000, FALSE, 7),
 (@pari3_id, 'Scal', 10000, FALSE, 8),
@@ -84,7 +84,7 @@ INSERT INTO mkbet_options (pari_id, texte_option, cote, est_gagnant, ordre) VALU
 (@pari3_id, 'Clément', 10000, FALSE, 10);
 
 -- Exemple de votes (à adapter selon vos IDs participants)
-INSERT INTO mkbet_votes (pari_id, option_id, participant_id) VALUES
+INSERT INTO mkbet_votes (pari_id, option_id, mkbet_participant_id) VALUES
 (@pari3_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari3_id AND texte_option = 'Vix'), 1),
 (@pari3_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari3_id AND texte_option = 'Vix'), 2),
 (@pari3_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari3_id AND texte_option = 'Vix'), 3),
@@ -108,15 +108,15 @@ INSERT INTO mkbet_options (pari_id, texte_option, cote, est_gagnant, ordre) VALU
 (@pari4_id, 'Carlino', 1.39, FALSE, 2),
 (@pari4_id, 'Ludo', 1.70, FALSE, 3),
 (@pari4_id, 'Aurélien', 4.71, FALSE, 4),
-(@pari4_id, 'Sro', 5.14, TRUE, 5),
-(@pari4_id, 'La Touz', 7.16, TRUE, 6),
+(@pari4_id, 'Sro', 5.14, FALSE, 5),
+(@pari4_id, 'La Touz', 7.16, FALSE, 6),
 (@pari4_id, 'Courtot', 11.57, FALSE, 7),
-(@pari4_id, 'Scal', 32.47, FALSE, 8),
-(@pari4_id, 'Bao', 39.06, FALSE, 9),
+(@pari4_id, 'Scal', 32.47, TRUE, 8),
+(@pari4_id, 'Bao', 39.06, TRUE, 9),
 (@pari4_id, 'Clément', 161, FALSE, 10);
 
 -- Exemple de votes (à adapter selon vos IDs participants)
-INSERT INTO mkbet_votes (pari_id, option_id, participant_id) VALUES
+INSERT INTO mkbet_votes (pari_id, option_id, mkbet_participant_id) VALUES
 (@pari4_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari4_id AND texte_option = 'Carlino'), 1),
 (@pari4_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari4_id AND texte_option = 'Carlino'), 3),
 (@pari4_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari4_id AND texte_option = 'Carlino'), 6),
@@ -142,7 +142,7 @@ INSERT INTO mkbet_options (pari_id, texte_option, cote, est_gagnant, ordre) VALU
 (@pari5_id, 'Nouveau vainqueur (Courtot, La Touz, Carlino, Vix)', 11.36, FALSE, 5);
 
 -- Exemple de votes (à adapter selon vos IDs participants)
-INSERT INTO mkbet_votes (pari_id, option_id, participant_id) VALUES
+INSERT INTO mkbet_votes (pari_id, option_id, mkbet_participant_id) VALUES
 (@pari5_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari5_id AND texte_option = 'Le vainqueur sera désigné avant la dernière journée'), 1),
 (@pari5_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari5_id AND texte_option = 'Le vainqueur sera désigné avant la dernière journée'), 4),
 (@pari5_id, (SELECT id FROM mkbet_options WHERE pari_id = @pari5_id AND texte_option = 'Le vainqueur sera désigné avant la dernière journée'), 5),
