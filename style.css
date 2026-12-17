@@ -2293,3 +2293,14 @@ button:focus {
     transform: scale(1.05);
     box-shadow: 0 6px 20px rgba(0,0,0,0.4);
 }
+
+.option-deja-vote {
+    background-color: #e0c3fc !important;
+    border: 2px solid #8e44ad !important;
+    box-shadow: 0 0 8px rgba(142, 68, 173, 0.5);
+}
+
+.option-selectionnee {
+    background-color: #d4edda !important;
+    border: 2px solid #28a745 !important;
+}

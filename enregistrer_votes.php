@@ -9,9 +9,11 @@ $input = json_decode(file_get_contents('php://input'), true);
 $participant_id = $input['participant_id'] ?? null;
 $participant_nom = $input['participant_nom'] ?? null;
 $votes = $input['votes'] ?? [];
+$votes_a_supprimer = $input['votes_a_supprimer'] ?? [];   // ⬅️ NOUVEAU
 $annee = $input['annee'] ?? null;
 
-if (empty($votes) || !$annee) {
+// ⬅️ MODIFIÉ : on accepte même si "votes" est vide, tant qu'il y a quelque chose à faire
+if ((empty($votes) && empty($votes_a_supprimer)) || !$annee) {
     echo json_encode(['success' => false, 'error' => 'Données manquantes']);
     exit;
 }
@@ -19,75 +21,77 @@ if (empty($votes) || !$annee) {
 try {
     $pdo = getDB();
     $pdo->beginTransaction();
-    
-    // Gérer le participant
+
+    // Gérer le participant (inchangé)
     if ($participant_nom) {
-        // 1. Chercher dans la table participants principale
         $stmt = $pdo->prepare("SELECT id FROM participants WHERE nom = ?");
         $stmt->execute([$participant_nom]);
         $participantPrincipal = $stmt->fetch();
-        
+
         if ($participantPrincipal) {
-            // Le participant existe dans la table principale
             $participant_id = $participantPrincipal['id'];
-            
-            // Vérifier s'il existe déjà dans mkbet_participants
+
             $stmt = $pdo->prepare("SELECT id FROM mkbet_participants WHERE id = ?");
             $stmt->execute([$participant_id]);
             $existingMkbet = $stmt->fetch();
-            
+
             if (!$existingMkbet) {
-                // Créer dans mkbet_participants avec le MÊME ID
                 $stmt = $pdo->prepare("INSERT INTO mkbet_participants (id, nom) VALUES (?, ?)");
                 $stmt->execute([$participant_id, $participant_nom]);
             }
         } else {
-            // Le participant n'existe pas dans participants
-            // Vérifier s'il existe dans mkbet_participants
             $stmt = $pdo->prepare("SELECT id FROM mkbet_participants WHERE nom = ?");
             $stmt->execute([$participant_nom]);
             $existingMkbet = $stmt->fetch();
-            
+
             if ($existingMkbet) {
-                // Il existe déjà dans mkbet_participants
                 $participant_id = $existingMkbet['id'];
             } else {
-                // Créer UNIQUEMENT dans mkbet_participants
                 $stmt = $pdo->prepare("INSERT INTO mkbet_participants (nom) VALUES (?)");
                 $stmt->execute([$participant_nom]);
                 $participant_id = $pdo->lastInsertId();
             }
         }
     }
-    
+
     if (!$participant_id) {
         throw new Exception('Participant non identifié');
     }
-    
-    // Supprimer les anciens votes du participant pour cette année
-    $stmt = $pdo->prepare("
-        DELETE v FROM mkbet_votes v
-        INNER JOIN mkbet_paris p ON v.pari_id = p.id
-        WHERE v.mkbet_participant_id = ? AND p.annee = ?
-    ");
-    $stmt->execute([$participant_id, $annee]);
-    
-    // Insérer les nouveaux votes
-    $stmt = $pdo->prepare("
-        INSERT INTO mkbet_votes (pari_id, option_id, mkbet_participant_id)
-        VALUES (?, ?, ?)
-    ");
-    
-    foreach ($votes as $pari_id => $option_id) {
-        $stmt->execute([$pari_id, $option_id, $participant_id]);
+
+    // ✅ UPSERT : ajoute ou remplace le vote pour chaque pari sélectionné
+    if (!empty($votes)) {
+        $stmt = $pdo->prepare("
+            INSERT INTO mkbet_votes (pari_id, option_id, mkbet_participant_id)
+            VALUES (?, ?, ?)
+            ON DUPLICATE KEY UPDATE 
+                option_id = VALUES(option_id),
+                date_vote = CURRENT_TIMESTAMP
+        ");
+
+        foreach ($votes as $pari_id => $option_id) {
+            $stmt->execute([$pari_id, $option_id, $participant_id]);
+        }
     }
+
+    // ✅ NOUVEAU : supprime les votes désélectionnés (sans remplacement)
+    if (!empty($votes_a_supprimer)) {
+        $placeholders = implode(',', array_fill(0, count($votes_a_supprimer), '?'));
+        $stmt = $pdo->prepare("
+            DELETE FROM mkbet_votes 
+            WHERE mkbet_participant_id = ? 
+            AND pari_id IN ($placeholders)
+        ");
+        $stmt->execute(array_merge([$participant_id], $votes_a_supprimer));
+    }
+
     
     $pdo->commit();
     
     echo json_encode([
         'success' => true,
         'participant_id' => $participant_id,
-        'nb_votes' => count($votes)
+        'nb_votes' => count($votes),
+        'nb_supprimes' => count($votes_a_supprimer)
     ]);
     
 } catch (Exception $e) {

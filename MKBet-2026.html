@@ -90,15 +90,23 @@
 
                 <h2 class="mb-4">🎯 MKBets</h2>
                 <p class="text-justify">
-                    Chaque participant se voit attribuer autant de jetons que de paris (7 ici), chacun d'une
+                    Chaque participant se voit attribuer autant de jetons que de paris (5 ici), chacun d'une
                     valeur de 1pt. Pour valider sa participation, il faut effectuer au moins un pari,
                     mais il n'est pas nécessaire de miser dans toutes les catégories (on peut conserver ses
                     jetons). Néanmoins, on ne peut pas miser plus qu'un jeton par pari.
                 </p>
-                <p class="text-justify">Pour participer, sélectionner votre nom dans le menu déroulant (si vous avez déjà participé au tournoi ou aux paris) ou taper votre nom/pseudo dans le 
+                <p class="text-justify">Pour participer, sélectionner votre nom dans le menu déroulant (si vous avez
+                    déjà participé au tournoi ou aux paris) ou taper votre nom/pseudo dans le
                     champ correspondant (si c'est votre première fois).
                 </p>
-                <p class="text-justify"> Il y a pour l'instant 3 parieurs ayant placé un total de 4 paris</p>
+                <p class="text-justify" id="stats-paris-2026">
+                    Il y a pour l'instant
+                    <span id="nb-parieurs-2026">...</span> parieurs ayant placé un total de
+                    <span id="nb-votes-2026">...</span> paris.
+                    <br>
+                    <strong>Liste des parieurs :</strong> <span id="liste-parieurs-2026">...</span>
+                </p>
+
                 <div class="mkbet-identification card shadow-sm mb-4">
                     <div class="card-body">
                         <h4 class="card-title mb-3">👤 Identification</h4>
@@ -159,6 +167,37 @@
                     .then(data => {
                         document.getElementById('header').innerHTML = data;
                     });
+            </script>
+
+             <!-- BOUTON RETOUR EN HAUT -->
+        <button id="btnTop" style="
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #DAA520;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            display: none;
+        " onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+                    ↑
+                </button>
+                    <script>
+                window.onscroll = function () {
+                    const btn = document.getElementById('btnTop');
+                    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                        btn.style.display = 'block';
+                    } else {
+                        btn.style.display = 'none';
+                    }
+                };
             </script>
 
             <script src="sidebar.js" defer></script>

@@ -13,6 +13,10 @@ try {
         case 'paris_annee':
             getParisByAnnee($pdo, $annee);
             break;
+
+        case 'stats_annee':          // ⬅️ AJOUT
+            getStatsByAnnee($pdo, $annee);
+            break;
         
         default:
             echo json_encode(['success' => false, 'message' => 'Action non reconnue']);
@@ -21,6 +25,45 @@ try {
 } catch (Exception $e) {
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
+function getStatsByAnnee($pdo, $annee) {
+    try {
+        // Stats globales (inchangé)
+        $stmt = $pdo->prepare("
+            SELECT 
+                COUNT(DISTINCT v.mkbet_participant_id) AS nb_parieurs,
+                COUNT(v.id) AS nb_votes_total
+            FROM mkbet_votes v
+            INNER JOIN mkbet_paris p ON v.pari_id = p.id
+            WHERE p.annee = ?
+        ");
+        $stmt->execute([$annee]);
+        $stats = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        // ✅ NOUVEAU : liste des noms des parieurs distincts
+        $stmtNoms = $pdo->prepare("
+            SELECT DISTINCT mp.nom
+            FROM mkbet_votes v
+            INNER JOIN mkbet_paris p ON v.pari_id = p.id
+            INNER JOIN mkbet_participants mp ON v.mkbet_participant_id = mp.id
+            WHERE p.annee = ?
+            ORDER BY mp.nom ASC
+        ");
+        $stmtNoms->execute([$annee]);
+        $parieurs = $stmtNoms->fetchAll(PDO::FETCH_COLUMN);
+
+        echo json_encode([
+            'success' => true,
+            'annee' => (int)$annee,
+            'nb_parieurs' => (int)$stats['nb_parieurs'],
+            'nb_votes_total' => (int)$stats['nb_votes_total'],
+            'liste_parieurs' => $parieurs   // ⬅️ AJOUT
+        ], JSON_UNESCAPED_UNICODE);
+
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
+}
+
 
 function getParisByAnnee($pdo, $annee) {
     try {

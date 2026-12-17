@@ -3,6 +3,9 @@
 // ========================================
 
 let participantActuel = null;
+let votesEnCours = {};     // Votes actuels (modifiables)
+let votesInitiaux = {};    // Votes chargés depuis la BDD à l'identification
+
 
 // Charger la liste des participants
 async function chargerParticipants() {
@@ -35,42 +38,50 @@ document.addEventListener('DOMContentLoaded', () => {
     const nomSpan = document.getElementById('participant-nom');
     
     // Sélection dans la liste
-    select.addEventListener('change', () => {
-        if (select.value) {
-            customInput.value = '';
-            customInput.disabled = true;
-            
-            participantActuel = {
-                id: select.value,
-                nom: select.options[select.selectedIndex].text
-            };
-            
-            afficherParticipant();
-        } else {
-            customInput.disabled = false;
-            participantActuel = null;
-            info.classList.add('d-none');
-        }
-    });
-    
-    // Saisie manuelle
-    customInput.addEventListener('input', () => {
-        if (customInput.value.trim()) {
-            select.value = '';
-            select.disabled = true;
-            
-            participantActuel = {
-                id: null,
-                nom: customInput.value.trim()
-            };
-            
-            afficherParticipant();
-        } else {
-            select.disabled = false;
-            participantActuel = null;
-            info.classList.add('d-none');
-        }
-    });
+select.addEventListener('change', () => {
+    if (select.value) {
+        customInput.value = '';
+        customInput.disabled = true;
+        
+        participantActuel = {
+            id: select.value,
+            nom: select.options[select.selectedIndex].text
+        };
+        
+        afficherParticipant();
+        chargerEtAppliquerVotesExistants();   // ⬅️ AJOUT
+    } else {
+        customInput.disabled = false;
+        participantActuel = null;
+        votesInitiaux = {};
+        votesEnCours = {};
+        retirerSurbrillanceVotes();           // ⬅️ AJOUT
+        info.classList.add('d-none');
+    }
+});
+
+customInput.addEventListener('input', () => {
+    if (customInput.value.trim()) {
+        select.value = '';
+        select.disabled = true;
+        
+        participantActuel = {
+            id: null,
+            nom: customInput.value.trim()
+        };
+        
+        afficherParticipant();
+        chargerEtAppliquerVotesExistants();   // ⬅️ AJOUT
+    } else {
+        select.disabled = false;
+        participantActuel = null;
+        votesInitiaux = {};
+        votesEnCours = {};
+        retirerSurbrillanceVotes();           // ⬅️ AJOUT
+        info.classList.add('d-none');
+    }
+});
+
     
     function afficherParticipant() {
         nomSpan.textContent = participantActuel.nom;
@@ -95,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     containers.forEach(container => {
         const annee = container.getAttribute('data-annee');
         chargerParisMKBet(annee, container);
+        chargerStatsMKBet(annee);
     });
 });
 
@@ -272,21 +284,23 @@ function formatDate(dateStr) {
 // GESTION DES VOTES
 // ========================================
 
-let votesEnCours = {}; // Stocke les votes : { pari_id: option_id }
-
 // Gérer le clic sur une option
 function gererClicOption(pariId, optionId, element) {
-    // Si déjà sélectionné, désélectionner
+    pariId = String(pariId);
+    optionId = String(optionId);
+
+    // Si déjà sélectionné (violet ou normal), on retire le vote
     if (votesEnCours[pariId] === optionId) {
         delete votesEnCours[pariId];
-        element.classList.remove('option-selectionnee');
+        element.classList.remove('option-selectionnee', 'option-deja-vote');
     } else {
-        // Désélectionner l'ancienne option du même pari
+        // Désélectionner l'ancienne option du même pari (violet OU sélection normale)
         const ancienneOption = document.querySelector(
-            `.mkbet-option[data-pari-id="${pariId}"].option-selectionnee`
+            `.mkbet-option[data-pari-id="${pariId}"].option-selectionnee, 
+             .mkbet-option[data-pari-id="${pariId}"].option-deja-vote`
         );
         if (ancienneOption) {
-            ancienneOption.classList.remove('option-selectionnee');
+            ancienneOption.classList.remove('option-selectionnee', 'option-deja-vote');
         }
         
         // Sélectionner la nouvelle option
@@ -294,23 +308,26 @@ function gererClicOption(pariId, optionId, element) {
         element.classList.add('option-selectionnee');
     }
     
-    // Afficher/masquer le bouton de validation
     afficherBoutonValidation();
 }
 
 // Afficher le bouton de validation si au moins un vote
 function afficherBoutonValidation() {
     const container = document.getElementById('validation-container');
-    const nbVotes = Object.keys(votesEnCours).length;
     
-    if (nbVotes > 0) {
+    const aChange = Object.keys(votesEnCours).length !== Object.keys(votesInitiaux).length ||
+        Object.entries(votesEnCours).some(([k, v]) => votesInitiaux[k] !== v);
+    
+    if (aChange) {
         container.style.display = 'block';
+        const nbModifs = Object.keys(votesEnCours).length;
         document.getElementById('btn-valider-votes').textContent = 
-            `✅ Valider mes ${nbVotes} pari${nbVotes > 1 ? 's' : ''}`;
+            `✅ Valider ${nbModifs} pari${nbModifs > 1 ? 's' : ''}`;
     } else {
         container.style.display = 'none';
     }
 }
+
 
 // Valider tous les votes
 async function validerVotes() {
@@ -319,8 +336,21 @@ async function validerVotes() {
         return;
     }
     
-    if (Object.keys(votesEnCours).length === 0) {
-        afficherMessage('Aucun pari sélectionné', 'warning');
+    // Calculer les votes à supprimer (présents initialement, absents maintenant)
+    const votesASupprimer = Object.keys(votesInitiaux).filter(
+        pariId => !(pariId in votesEnCours)
+    );
+
+    // Calculer les votes réellement nouveaux/modifiés
+    const votesAEnvoyer = {};
+    Object.entries(votesEnCours).forEach(([pariId, optionId]) => {
+        if (votesInitiaux[pariId] !== optionId) {
+            votesAEnvoyer[pariId] = optionId;
+        }
+    });
+
+    if (Object.keys(votesAEnvoyer).length === 0 && votesASupprimer.length === 0) {
+        afficherMessage('Aucune modification à enregistrer', 'warning');
         return;
     }
     
@@ -337,7 +367,8 @@ async function validerVotes() {
             body: JSON.stringify({
                 participant_id: participantActuel.id,
                 participant_nom: participantActuel.nom,
-                votes: votesEnCours,
+                votes: votesAEnvoyer,
+                votes_a_supprimer: votesASupprimer,
                 annee: 2026
             })
         });
@@ -346,16 +377,7 @@ async function validerVotes() {
         
         if (data.success) {
             afficherMessage('✅ Vos paris ont été enregistrés avec succès !', 'success');
-            votesEnCours = {};
             
-            // Désélectionner toutes les options
-            document.querySelectorAll('.option-selectionnee').forEach(el => {
-                el.classList.remove('option-selectionnee');
-            });
-            
-            afficherBoutonValidation();
-            
-            // Recharger les paris pour afficher les votes
             setTimeout(() => {
                 location.reload();
             }, 2000);
@@ -371,6 +393,35 @@ async function validerVotes() {
         btnValider.textContent = '✅ Valider mes paris';
     }
 }
+
+// ----------------------------------------
+// CHARGER LES STATISTIQUES D'UNE ANNÉE
+// ----------------------------------------
+async function chargerStatsMKBet(annee) {
+    try {
+        const response = await fetch(`get_mkbet.php?action=stats_annee&annee=${annee}`);
+        const data = await response.json();
+
+        if (data.success) {
+            const spanParieurs = document.getElementById(`nb-parieurs-${annee}`);
+            const spanVotes = document.getElementById(`nb-votes-${annee}`);
+            const spanListe = document.getElementById(`liste-parieurs-${annee}`);   // ⬅️ AJOUT
+
+            if (spanParieurs) spanParieurs.textContent = data.nb_parieurs;
+            if (spanVotes) spanVotes.textContent = data.nb_votes_total;
+
+            if (spanListe) {                                                        // ⬅️ AJOUT
+                spanListe.textContent = (data.liste_parieurs && data.liste_parieurs.length > 0)
+                    ? data.liste_parieurs.join(', ')
+                    : 'Aucun pour l\'instant';
+            }
+        }
+    } catch (error) {
+        console.error('Erreur chargement stats:', error);
+    }
+}
+
+
 
 // Afficher un message
 function afficherMessage(texte, type) {
@@ -391,3 +442,70 @@ document.addEventListener('DOMContentLoaded', () => {
         btnValider.addEventListener('click', validerVotes);
     }
 });
+
+// ----------------------------------------
+// CHARGER LES VOTES DÉJÀ EFFECTUÉS
+// ----------------------------------------
+async function chargerEtAppliquerVotesExistants() {
+    if (!participantActuel) return;
+
+    const containers = document.querySelectorAll('.mkbet-container[data-annee]');
+    
+    votesInitiaux = {};
+    votesEnCours = {};
+
+    for (const container of containers) {
+        const annee = container.getAttribute('data-annee');
+
+        const params = new URLSearchParams({ annee });
+        if (participantActuel.id) {
+            params.append('participant_id', participantActuel.id);
+        } else {
+            params.append('nom', participantActuel.nom);
+        }
+
+        try {
+            const response = await fetch(`get_votes_participant.php?${params}`);
+            const data = await response.json();
+
+            if (data.success && data.votes) {
+                // ✅ Conversion explicite en String pour cohérence des types
+                Object.entries(data.votes).forEach(([pariId, optionId]) => {
+                    votesInitiaux[String(pariId)] = String(optionId);
+                    votesEnCours[String(pariId)] = String(optionId);
+                });
+            }
+        } catch (error) {
+            console.error('Erreur chargement votes existants:', error);
+        }
+    }
+
+    appliquerSurbrillanceVotes();
+}
+
+
+// ----------------------------------------
+// AFFICHER EN VIOLET LES OPTIONS DÉJÀ VOTÉES
+// ----------------------------------------
+function appliquerSurbrillanceVotes() {
+    retirerSurbrillanceVotes();
+
+    Object.entries(votesEnCours).forEach(([pariId, optionId]) => {
+        const optionEl = document.querySelector(
+            `.mkbet-option[data-pari-id="${pariId}"][data-option-id="${optionId}"]`
+        );
+        if (optionEl) {
+            optionEl.classList.add('option-deja-vote');
+        }
+    });
+
+    afficherBoutonValidation();
+}
+
+function retirerSurbrillanceVotes() {
+    document.querySelectorAll('.option-deja-vote, .option-selectionnee').forEach(el => {
+        el.classList.remove('option-deja-vote', 'option-selectionnee');
+    });
+    afficherBoutonValidation();
+}
+
