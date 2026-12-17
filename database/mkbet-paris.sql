@@ -9,6 +9,10 @@ CREATE TABLE mkbet_participants (
     date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=101;
 
+-- Si vide, insérer les participants
+INSERT INTO mkbet_participants (id, nom) 
+SELECT id, nom FROM participants;
+
 -- ========================================
 -- TABLE DES PARIS (QUESTIONS)
 -- ========================================
@@ -32,7 +36,7 @@ CREATE TABLE mkbet_options (
     id INT AUTO_INCREMENT PRIMARY KEY,
     pari_id INT NOT NULL,
     texte_option VARCHAR(255) NOT NULL,
-    cote DECIMAL(7,2) NOT NULL,
+    cote DECIMAL(10,2) NOT NULL,
     est_gagnant BOOLEAN DEFAULT FALSE,
     ordre INT DEFAULT 0,
     FOREIGN KEY (pari_id) REFERENCES mkbet_paris(id) ON DELETE CASCADE,
@@ -57,3 +61,5 @@ CREATE TABLE mkbet_votes (
     INDEX idx_option (option_id),
     INDEX idx_participant (mkbet_participant_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ALTER TABLE mkbet_paris AUTO_INCREMENT = 10;

@@ -172,7 +172,7 @@ INSERT INTO participations (participant_id, annee, rang) VALUES
 
 -- Courtot (id=6)
 INSERT INTO participations (participant_id, annee, rang) VALUES
-(6, 2009, 10),  -- 3eme en partant de la fin
+(6, 2009, 8),  -- 3eme en partant de la fin
 (6, 2010, 10),
 (6, 2011, 9),
 (6, 2012, 4),
@@ -192,7 +192,6 @@ INSERT INTO participations (participant_id, annee, rang) VALUES
 (7, 2006, 8),
 (7, 2007, 6),
 (7, 2008, NULL),  -- ?
-(7, 2009, NULL),  -- >3
 (7, 2010, 8),
 (7, 2012, 8),
 (7, 2015, 9),
@@ -323,7 +322,7 @@ INSERT INTO participations (participant_id, annee, rang) VALUES
 
 -- Le Gold (id=24)
 INSERT INTO participations (participant_id, annee, rang) VALUES
-(24, 2009, 12);  -- dernier
+(24, 2009, 10);  -- dernier
 
 -- Stéphane (id=25)
 INSERT INTO participations (participant_id, annee, rang) VALUES

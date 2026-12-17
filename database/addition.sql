@@ -1,3 +1,4 @@
+--- 2006
 INSERT INTO editions (annee, vainqueur_id, nombre_participants) 
 VALUES (
     2026,
@@ -15,3 +16,6 @@ INSERT INTO participations (participant_id, annee, rang) VALUES
 ((SELECT id FROM participants WHERE nom = 'Courtot'), 2026, 8),
 ((SELECT id FROM participants WHERE nom = 'Carlino'), 2026, 9),
 ((SELECT id FROM participants WHERE nom = 'Vix'), 2026, 10);
+
+INSERT INTO editions (annee, nombre_participants, lieu, date) VALUES
+(2026, 12, 'Sro-Wattwiller','2027-01-02');
